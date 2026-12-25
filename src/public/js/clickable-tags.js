@@ -404,6 +404,7 @@ function getOrCreateSuggestions(container) {
         dd.style.boxShadow = '0 4px 8px rgba(0,0,0,0.08)';
         dd.style.maxHeight = '200px';
         dd.style.overflow = 'auto';
+        dd.style.boxSizing = 'border-box';
         dd.style.display = 'none';
         dd.style.minWidth = '150px';
         dd.style.fontSize = '0.95em';
@@ -481,6 +482,41 @@ function highlightMatchingTags(searchTerm, _attempt = 0) {
 window.highlightMatchingTags = highlightMatchingTags;
 
 /**
+ * Place the open suggestions dropdown right under the tag input, inside the
+ * note column and above the on-screen keyboard. Its coordinates are those of
+ * its offsetParent (.innernote), not of the tags container, which is not
+ * positioned.
+ * @param {HTMLElement} dd - The suggestions dropdown, already displayed
+ * @param {HTMLInputElement} inputEl - The tag input it belongs to
+ */
+function placeTagSuggestions(dd, inputEl) {
+    const parent = dd.offsetParent;
+    if (!parent) return;
+
+    const margin = 8;
+    const viewport = window.visualViewport;
+    const column = document.getElementById('right_col');
+    const columnRect = column ? column.getBoundingClientRect() : null;
+    const minLeft = Math.max(columnRect ? columnRect.left : 0, 0) + margin;
+    const maxRight = Math.min(columnRect ? columnRect.right : window.innerWidth, window.innerWidth) - margin;
+    const visibleBottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+
+    const inputRect = inputEl.getBoundingClientRect();
+    const parentRect = parent.getBoundingClientRect();
+    const top = inputRect.bottom + 4;
+
+    // At least three rows, even when the keyboard leaves less than that
+    dd.style.maxHeight = Math.max(100, Math.min(200, visibleBottom - margin - top)) + 'px';
+    dd.style.maxWidth = (maxRight - minLeft) + 'px';
+    // Measured from the left edge, where nothing narrows the list
+    dd.style.left = '0px';
+    const left = Math.max(minLeft, Math.min(inputRect.left, maxRight - dd.offsetWidth));
+
+    dd.style.left = (left - parentRect.left - parent.clientLeft + parent.scrollLeft) + 'px';
+    dd.style.top = (top - parentRect.top - parent.clientTop + parent.scrollTop) + 'px';
+}
+
+/**
  * Show suggestions filtered by prefix
  * @param {HTMLInputElement} inputEl - The input element for tag entry
  * @param {HTMLElement} container - The container holding the tags
@@ -516,6 +552,9 @@ function showTagSuggestions(inputEl, container, workspace, noteId) {
             item.textContent = tag;
             item.style.padding = '6px 8px';
             item.style.cursor = 'pointer';
+            item.style.whiteSpace = 'nowrap';
+            item.style.overflow = 'hidden';
+            item.style.textOverflow = 'ellipsis';
             item.addEventListener('mousedown', function (e) {
                 e.preventDefault();
                 // The dropdown is deliberately left visible here: see the click
@@ -539,21 +578,7 @@ function showTagSuggestions(inputEl, container, workspace, noteId) {
 
         // Position the dropdown under the input
         dd.style.display = 'block';
-
-        // Check if we're in mobile view (horizontal scrolling container)
-        const isMobile = window.innerWidth <= 800;
-
-        if (isMobile) {
-            // Mobile: calculate position relative to container with scroll offset
-            const containerRect = container.getBoundingClientRect();
-            const inputRect = inputEl.getBoundingClientRect();
-            dd.style.left = (inputRect.left - containerRect.left + container.scrollLeft) + 'px';
-            dd.style.top = (inputRect.bottom - containerRect.top + container.scrollTop + 4) + 'px';
-        } else {
-            // Desktop: use simple offset positioning
-            dd.style.left = inputEl.offsetLeft + 'px';
-            dd.style.top = (inputEl.offsetTop + inputEl.offsetHeight + 4) + 'px';
-        }
+        placeTagSuggestions(dd, inputEl);
         // Note: No item is highlighted by default, user must use arrow keys to highlight
         // Reset highlight index whenever suggestions are rebuilt
         inputEl._highlightedIdx = -1;
