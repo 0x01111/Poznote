@@ -1234,7 +1234,8 @@
     "action": {
       "color": "Farbe",
       "rename": "Umbenennen",
-      "delete": "Löschen"
+      "delete": "Löschen",
+      "remove": "Tag entfernen"
     },
     "color": {
       "modal_title": "Tag-Farbe",

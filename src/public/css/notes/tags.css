@@ -275,21 +275,6 @@
     flex: 0 0 auto;
 }
 
-/* Tag Delete Button */
-.tag-delete-button {
-    color: var(--pz-text-subtle);
-    padding: 4px 6px 4px 2px;
-    font-size: calc(var(--tags-font-size, 13px) + 1px);
-    font-weight: var(--pz-weight-bold);
-    cursor: pointer;
-    transition: color 0.2s ease;
-    line-height: 1;
-}
-
-.tag-delete-button:hover {
-    color: var(--pz-danger-text);
-}
-
 /* Tag Highlight state: the tag keeps its shape, only its inside turns orange */
 .clickable-tag-wrapper.tag-highlight {
     padding: 0;
@@ -298,8 +283,7 @@
     background: var(--pz-mark);
 }
 
-.clickable-tag-wrapper.tag-highlight .clickable-tag,
-.clickable-tag-wrapper.tag-highlight .tag-delete-button {
+.clickable-tag-wrapper.tag-highlight .clickable-tag {
     color: var(--pz-text);
 }
 

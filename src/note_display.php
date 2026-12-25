@@ -558,14 +558,12 @@
                     $tags_list = array_values(array_filter(preg_split('/[,\s]+/', trim($tags_value)) ?: [], static fn($tag) => $tag !== ''));
                     $tags_html = '<span class="tags-scroll-btn tags-scroll-prev" aria-hidden="true"><i class="lucide lucide-chevron-left"></i></span>'
                         . '<div class="editable-tags-list">';
-                    $tag_remove_title = t_h('tags.action.remove', [], 'Remove tag');
                     foreach ($tags_list as $tag_name) {
                         // Same lookup as PoznoteTagActions.resolveHex() (js/tag-actions.js)
                         $tag_hex = function_exists('resolveTagColorHex') ? (string)resolveTagColorHex($tag_name) : '';
                         $tag_dot = $tag_hex !== '' ? '<span class="tag-color-dot" style="background: ' . htmlspecialchars($tag_hex, ENT_QUOTES) . ';"></span>' : '';
                         $tags_html .= '<span class="clickable-tag-wrapper"><span class="clickable-tag" data-tag="' . htmlspecialchars($tag_name, ENT_QUOTES) . '">'
-                            . $tag_dot . htmlspecialchars($tag_name, ENT_QUOTES) . '</span>'
-                            . '<span class="tag-delete-button" title="' . $tag_remove_title . '">×</span></span>';
+                            . $tag_dot . htmlspecialchars($tag_name, ENT_QUOTES) . '</span></span>';
                     }
                     $tags_html .= '</div><span class="tags-scroll-btn tags-scroll-next" aria-hidden="true"><i class="lucide lucide-chevron-right"></i></span>';
                     $tags_placeholder = !empty($tags_list)

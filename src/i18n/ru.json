@@ -698,7 +698,8 @@
     "action": {
       "color": "Цвет",
       "rename": "Переименовать",
-      "delete": "Удалить"
+      "delete": "Удалить",
+      "remove": "Удалить тег"
     },
     "color": {
       "modal_title": "Цвет тега",

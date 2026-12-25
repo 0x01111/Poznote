@@ -1234,7 +1234,8 @@
     "action": {
       "color": "Cor",
       "rename": "Renomear",
-      "delete": "Excluir"
+      "delete": "Excluir",
+      "remove": "Remover etiqueta"
     },
     "color": {
       "modal_title": "Cor da tag",

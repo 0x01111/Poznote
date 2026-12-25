@@ -720,18 +720,7 @@ function addTagElement(container, tagText, noteId) {
         redirectToTag(tagText);
     });
 
-    const deleteButton = document.createElement('span');
-    deleteButton.className = 'tag-delete-button';
-    deleteButton.innerHTML = '×';
-    deleteButton.title = typeof window.t === 'function' ? window.t('tags.action.remove', null, 'Remove tag') : 'Remove tag';
-    deleteButton.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        removeTagElement(tagWrapper, noteId);
-    });
-
     tagWrapper.appendChild(tagElement);
-    tagWrapper.appendChild(deleteButton);
 
     container.querySelector('.editable-tags-list').appendChild(tagWrapper);
 }
@@ -856,7 +845,8 @@ function closeNoteTagMenu() {
 /**
  * Right-click menu on a tag in a note: rename it in this note, pick its
  * color, list all the note's tags (the dialog the tag icon opens, handy when
- * some are scrolled out of the tag strip), or open the tags page.
+ * some are scrolled out of the tag strip), open the tags page, or remove the
+ * tag from this note (the chip itself has no × for it).
  * @param {HTMLElement} tagElement - The right-clicked .clickable-tag
  * @param {number} x - Pointer position (viewport)
  * @param {number} y - Pointer position (viewport)
@@ -866,8 +856,8 @@ function openNoteTagMenu(tagElement, x, y) {
     const nameTags = tagElement.closest('.name_tags');
     const tagsInput = nameTags ? nameTags.querySelector('input[id^="tags"]') : null;
     const noteId = tagsInput ? tagsInput.id.replace('tags', '') : null;
-    // Renaming saves the note, which a note being edited elsewhere refuses
-    const canRename = !!noteId && !(typeof window.isNoteEditingLocked === 'function' && window.isNoteEditingLocked(noteId));
+    // Renaming or removing saves the note, which a note being edited elsewhere refuses
+    const canEdit = !!noteId && !(typeof window.isNoteEditingLocked === 'function' && window.isNoteEditingLocked(noteId));
 
     closeNoteTagMenu();
 
@@ -878,16 +868,17 @@ function openNoteTagMenu(tagElement, x, y) {
     menu.style.zIndex = '10000';
 
     const items = [
-        canRename ? ['rename', 'lucide-pencil', window.t ? window.t('tags.action.rename', null, 'Rename') : 'Rename'] : null,
+        canEdit ? ['rename', 'lucide-pencil', window.t ? window.t('tags.action.rename', null, 'Rename') : 'Rename'] : null,
         ['color', 'lucide-palette', window.t ? window.t('tags.action.color', null, 'Color') : 'Color'],
         noteId && typeof window.showNoteTagsModal === 'function'
             ? ['note-tags', 'lucide-tag', window.t ? window.t('tags.manage_note_tags', null, 'Manage note tags') : 'Manage note tags']
             : null,
-        ['list', 'lucide-tags', window.t ? window.t('tags.list_all', null, 'List all tags') : 'List all tags']
+        ['list', 'lucide-tags', window.t ? window.t('tags.list_all', null, 'List all tags') : 'List all tags'],
+        canEdit ? ['remove', 'lucide-trash-2', window.t ? window.t('tags.action.remove', null, 'Remove tag') : 'Remove tag', 'image-menu-item-danger'] : null
     ];
-    items.filter(Boolean).forEach(([action, icon, label]) => {
+    items.filter(Boolean).forEach(([action, icon, label, extraClass]) => {
         const item = document.createElement('div');
-        item.className = 'image-menu-item';
+        item.className = 'image-menu-item' + (extraClass ? ' ' + extraClass : '');
         item.setAttribute('role', 'menuitem');
         item.setAttribute('data-action', action);
         const i = document.createElement('i');
@@ -911,6 +902,10 @@ function openNoteTagMenu(tagElement, x, y) {
         else if (action === 'color') colorTagFromMenu(tagName);
         else if (action === 'note-tags') window.showNoteTagsModal(noteId);
         else if (action === 'list') openTagsListPage();
+        else if (action === 'remove') {
+            const wrapper = tagElement.closest('.clickable-tag-wrapper');
+            if (wrapper && wrapper.isConnected) removeTagElement(wrapper, noteId);
+        }
     });
 
     document.body.appendChild(menu);
@@ -1356,9 +1351,6 @@ window.triggerAutoSaveForNote = triggerAutoSaveForNote;
 
 // Listen for i18n loaded event to update tag input placeholders
 document.addEventListener('poznote:i18n:loaded', function () {
-    document.querySelectorAll('.tag-delete-button').forEach(function (button) {
-        button.title = typeof window.t === 'function' ? window.t('tags.action.remove', null, 'Remove tag') : 'Remove tag';
-    });
     // Update all tag input placeholders with translations
     document.querySelectorAll('.tag-input').forEach(function (input) {
         const container = input.closest('.editable-tags-container');
