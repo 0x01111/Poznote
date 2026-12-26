@@ -1232,7 +1232,8 @@
     "action": {
       "color": "颜色",
       "rename": "重命名",
-      "delete": "删除"
+      "delete": "删除",
+      "remove": "移除标签"
     },
     "color": {
       "modal_title": "标签颜色",

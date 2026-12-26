@@ -43,8 +43,7 @@ html[data-theme='dark'] .noteentry .search-highlight-active {
 }
 
 /* Ensure text color inside tags follows the active highlight style */
-.search-highlight-active .clickable-tag,
-.search-highlight-active .tag-delete-button {
+.search-highlight-active .clickable-tag {
     color: var(--pz-text);
 }
 

@@ -1245,6 +1245,54 @@ function findFencedCodeAt(state, pos) {
   return null
 }
 
+// The code of a fenced block as it was meant, for the copy button: in a list
+// item or a quote the grammar cuts it into one CodeText per line, so it is
+// read line by line, without the quote marks and without the indentation of
+// the opening fence (or what the line has of it), as in CommonMark
+function fencedCodeText(state, block) {
+  const doc = state.doc
+  const opening = doc.lineAt(block.from)
+  const closed = block.getChildren('CodeMark').length > 1
+  const last = doc.lineAt(block.to).number - (closed ? 1 : 0)
+  let quotes = 0
+  for (let node = block.parent; node; node = node.parent) {
+    if (node.name === 'Blockquote') quotes++
+  }
+  const columnAfter = (text, column) => {
+    for (const char of text) column += char === '\t' ? 4 - column % 4 : 1
+    return column
+  }
+  const pastQuotes = (text, mark) => {
+    let at = 0
+    for (let depth = 0; depth < quotes; depth++) {
+      const match = mark.exec(text.slice(at))
+      if (!match) break
+      at += match[0].length
+    }
+    return at
+  }
+
+  const before = opening.text.slice(0, block.from - opening.from)
+  const quoted = pastQuotes(before, /^[^>]*> ?/)
+  const start = columnAfter(before.slice(0, quoted), 0)
+  const width = columnAfter(before.slice(quoted), start) - start
+
+  const lines = []
+  for (let number = opening.number + 1; number <= last; number++) {
+    const text = doc.line(number).text
+    let at = pastQuotes(text, /^[ \t]*> ?/)
+    let column = columnAfter(text.slice(0, at), 0)
+    const target = column + width
+    while (column < target && (text[at] === ' ' || text[at] === '\t')) {
+      column = columnAfter(text[at], column)
+      at++
+    }
+    // A tab that ends past the fence leaves its last columns to the code
+    lines.push(' '.repeat(Math.max(0, column - target)) + text.slice(at))
+  }
+  return lines.join('\n')
+}
+
 // The language picker the preview uses (js/code-block-language.js), for the
 // fence of a block: from its badge, or from the label entry of its "..." menu
 function openCodeLanguagePicker(view, block) {
@@ -8144,11 +8192,10 @@ const livePreviewPlugin = ViewPlugin.fromClass(class {
       const copy = target.closest('.cm-live-code-copy')
       if (copy) {
         const block = findFencedCodeAt(view.state, view.posAtDOM(copy))
-        const text = block ? block.getChild('CodeText') : null
         // A line of code starting with ``` carries a zero-width space that
         // keeps it from closing the block (html_to_markdown.php): the copy
         // gets the code as it was written
-        let code = text ? view.state.doc.sliceString(text.from, text.to).replace(/^(\s*)​(?=```)/gm, '$1') : ''
+        let code = block ? fencedCodeText(view.state, block).replace(/^(\s*)​(?=```)/gm, '$1') : ''
         // A plain block copies its text, not its formatting markers
         const info = block ? block.getChild('CodeInfo') : null
         if (block && isPlainCodeLanguage(info ? view.state.doc.sliceString(info.from, info.to).trim().split(/\s+/)[0] : '')) {

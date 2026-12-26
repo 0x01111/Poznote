@@ -1234,7 +1234,8 @@
     "action": {
       "rename": "Renommer",
       "delete": "Supprimer",
-      "color": "Couleur"
+      "color": "Couleur",
+      "remove": "Supprimer le tag"
     },
     "rename": {
       "title": "Renommer le tag",

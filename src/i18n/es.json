@@ -1234,7 +1234,8 @@
     "action": {
       "color": "Color",
       "rename": "Renombrar",
-      "delete": "Eliminar"
+      "delete": "Eliminar",
+      "remove": "Quitar etiqueta"
     },
     "color": {
       "modal_title": "Color de la etiqueta",
