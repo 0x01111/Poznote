@@ -41,5 +41,5 @@ test('text right under the code of a nested item is text, not more code', functi
     // A tab after the indentation of the fence
     assertContains('after</p>', parseMarkdown("- a\n  ```\n  x\n  ```\n  \tafter"));
     // Four columns more than the fence is preformatted text, as everywhere
-    assertContains('<pre class="indented-pre" data-line="1">x</pre>', parseMarkdown("```\ncode\n```\n    x"));
+    assertContains('<pre class="indented-pre" data-line="3">x</pre>', parseMarkdown("```\ncode\n```\n    x"));
 });
