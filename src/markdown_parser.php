@@ -1379,9 +1379,49 @@ function parseMarkdown($text, array $options = []) {
                 $protectedCodeBlocks[$codeBlockIndex] = '<pre><code>' . $escapedCode . '</code></pre>';
             }
         }
+        // Line breaks of the source the placeholder stands for, taken out below
+        $protectedCodeBlocks['lineBreaks'][$codeBlockIndex] = substr_count($matches[2], "\n");
         $codeBlockIndex++;
         return $matches[1] . $placeholder;
     }, $text);
+
+    // The placeholders below do not always keep the line breaks of what they
+    // stand for, nor stay on its line: the difference is kept for each one,
+    // to map the lines back to the source for data-line (sourceLineNumbers in
+    // js/markdown-parser.js). A public share writes a ticked box back to that
+    // line, so a wrong number ticks another task.
+    $placeholderLineBreaks = [];
+    foreach ($protectedCodeBlocks['lineBreaks'] ?? [] as $index => $lineBreaks) {
+        $placeholderLineBreaks["\x00CODEBLOCK" . $index . "\x00"] = $lineBreaks;
+    }
+    unset($protectedCodeBlocks['lineBreaks']);
+    $countLineBreaks = function (string $part) use (&$placeholderLineBreaks): int {
+        $count = substr_count($part, "\n");
+        if (strpos($part, "\x00") !== false) {
+            preg_match_all('/\x00[A-Z]+\d+\x00/', $part, $found);
+            foreach ($found[0] as $placeholder) {
+                $count += $placeholderLineBreaks[$placeholder] ?? 0;
+            }
+        }
+        return $count;
+    };
+    // preg_replace_callback() for what puts placeholders in the text
+    $protectWith = function (string $pattern, callable $callback, ?string $text, int $flags = 0) use (&$placeholderLineBreaks, $countLineBreaks): ?string {
+        return preg_replace_callback($pattern, function ($matches) use ($callback, &$placeholderLineBreaks, $countLineBreaks) {
+            $source = is_array($matches[0]) ? $matches[0][0] : $matches[0];
+            $output = $callback($matches);
+            $missing = $countLineBreaks($source) - $countLineBreaks($output);
+            if ($missing !== 0 && preg_match_all('/\x00[A-Z]+\d+\x00/', $output, $found)) {
+                foreach ($found[0] as $placeholder) {
+                    if (strpos($source, $placeholder) === false) {
+                        $placeholderLineBreaks[$placeholder] = $missing;
+                        break;
+                    }
+                }
+            }
+            return $output;
+        }, (string)$text, -1, $count, $flags);
+    };
 
     // Markdown source of each inline placeholder, so a task line can be handed
     // back as editable text (data-text) instead of leaking the NUL markers.
@@ -1408,7 +1448,7 @@ function parseMarkdown($text, array $options = []) {
     $protectedMathBlocks = [];
     $mathBlockIndex = 0;
     
-    $text = preg_replace_callback('/(?<!\\\\)\$\$(.+?)(?<!\\\\)\$\$/s', function($matches) use (&$protectedMathBlocks, &$mathBlockIndex) {
+    $text = $protectWith('/(?<!\\\\)\$\$(.+?)(?<!\\\\)\$\$/s', function($matches) use (&$protectedMathBlocks, &$mathBlockIndex) {
         $math = trim($matches[1]);
         $placeholder = "\x00MATHBLOCK" . $mathBlockIndex . "\x00";
         $protectedMathBlocks[$mathBlockIndex] = $math;
@@ -1424,7 +1464,7 @@ function parseMarkdown($text, array $options = []) {
     // and if not followed by a space (opening) and content doesn't end with a space (closing)
     // also ensures it's not followed by a digit to avoid matching currency like $10 and $20.
     // An escaped \$ never closes a formula (it cannot open one either, see the lookbehind).
-    $text = preg_replace_callback('/(?<![\\\\$])\$(?!\\$)([^\s$](?:[^$]*?[^\s$\\\\])?)\$(?!\\d)/', function($matches) use (&$protectedMathInline, &$mathInlineIndex, &$placeholderSources) {
+    $text = $protectWith('/(?<![\\\\$])\$(?!\\$)([^\s$](?:[^$]*?[^\s$\\\\])?)\$(?!\\d)/', function($matches) use (&$protectedMathInline, &$mathInlineIndex, &$placeholderSources) {
         $math = trim($matches[1]);
         $placeholder = "\x00MATHINLINE" . $mathInlineIndex . "\x00";
         $placeholderSources[$placeholder] = $matches[0];
@@ -1450,10 +1490,10 @@ function parseMarkdown($text, array $options = []) {
         $protectedIndex++;
         return $placeholder;
     };
-    $text = preg_replace_callback(POZNOTE_MARKDOWN_BLOCK_ID_LINE, function ($matches) use ($protectBlockId) {
+    $text = $protectWith(POZNOTE_MARKDOWN_BLOCK_ID_LINE, function ($matches) use ($protectBlockId) {
         return markdownIsBlockId($matches[1]) ? $protectBlockId($matches[1], $matches[0]) : $matches[0];
     }, $text) ?? $text;
-    $text = preg_replace_callback(POZNOTE_MARKDOWN_BLOCK_ID_END, function ($matches) use ($protectBlockId) {
+    $text = $protectWith(POZNOTE_MARKDOWN_BLOCK_ID_END, function ($matches) use ($protectBlockId) {
         if (!markdownIsBlockId($matches[2])) {
             return $matches[0];
         }
@@ -1464,7 +1504,7 @@ function parseMarkdown($text, array $options = []) {
     // its line is drawn as a card too, the source keeping its link. One in a
     // sentence stays a link.
     if ($attachmentCards === true) {
-        $text = preg_replace_callback(POZNOTE_MARKDOWN_ATTACHMENT_LINK_LINE, function($matches) use (&$protectedElements, &$protectedIndex, $protectedEscapes) {
+        $text = $protectWith(POZNOTE_MARKDOWN_ATTACHMENT_LINK_LINE, function($matches) use (&$protectedElements, &$protectedIndex, $protectedEscapes) {
             // Its backslash escapes are placeholders by now, HTML once restored
             $label = html_entity_decode(restoreMarkdownBackslashEscapes($matches[1], $protectedEscapes), ENT_QUOTES, 'UTF-8');
             $card = sanitizeMarkdownAttachmentCard(['', poznoteAttachmentCardKind($label), $matches[2], htmlspecialchars($label, ENT_QUOTES, 'UTF-8')]);
@@ -1479,7 +1519,7 @@ function parseMarkdown($text, array $options = []) {
     }
     
     // Protect images first: ![alt](url "title") with optional {.img-with-border width=320} attributes
-    $text = preg_replace_callback('/!\[(' . MARKDOWN_LINK_TEXT_PATTERN . ')\]\((' . MARKDOWN_LINK_URL_PATTERN . ')(?:\s+"([^"]+)")?\)(?:\{((?=[^}]*(?:\.img-with-border(?:-no-padding)?(?=\s|})|\bwidth\s*=))[^}]*)\})?/', function($matches) use (&$protectedElements, &$protectedIndex, &$placeholderSources) {
+    $text = $protectWith('/!\[(' . MARKDOWN_LINK_TEXT_PATTERN . ')\]\((' . MARKDOWN_LINK_URL_PATTERN . ')(?:\s+"([^"]+)")?\)(?:\{((?=[^}]*(?:\.img-with-border(?:-no-padding)?(?=\s|})|\bwidth\s*=))[^}]*)\})?/', function($matches) use (&$protectedElements, &$protectedIndex, &$placeholderSources) {
         $alt = $matches[1];
         $url = $matches[2];
         $title = isset($matches[3]) ? $matches[3] : '';
@@ -1496,7 +1536,7 @@ function parseMarkdown($text, array $options = []) {
     }, $text);
     
     // Protect links [text](url "title"), the address also written <url>
-    $text = preg_replace_callback('/\[((?!\])' . MARKDOWN_LINK_TEXT_PATTERN . ')\]\((?:<([^<>\n]*)>|(' . MARKDOWN_LINK_URL_PATTERN . '))(?:\s+"([^"]+)")?\)/', function($matches) use (&$protectedElements, &$protectedIndex, &$placeholderSources, $protectedEscapes) {
+    $text = $protectWith('/\[((?!\])' . MARKDOWN_LINK_TEXT_PATTERN . ')\]\((?:<([^<>\n]*)>|(' . MARKDOWN_LINK_URL_PATTERN . '))(?:\s+"([^"]+)")?\)/', function($matches) use (&$protectedElements, &$protectedIndex, &$placeholderSources, $protectedEscapes) {
         $linkText = $matches[1];
         $url = (isset($matches[3]) && $matches[3] !== '') ? $matches[3] : $matches[2];
         $title = isset($matches[4]) ? $matches[4] : '';
@@ -1538,7 +1578,7 @@ function parseMarkdown($text, array $options = []) {
     }, $text);
 
     // Protect Poznote-generated Excalidraw containers as safe block HTML.
-    $text = preg_replace_callback('#<div\b(?=[^>]*\bclass\s*=\s*(["\'])[^"\']*\bexcalidraw-container\b[^"\']*\1)[^>]*>[\s\S]*?</div>#i', function($matches) use (&$protectedElements, &$protectedIndex) {
+    $text = $protectWith('#<div\b(?=[^>]*\bclass\s*=\s*(["\'])[^"\']*\bexcalidraw-container\b[^"\']*\1)[^>]*>[\s\S]*?</div>#i', function($matches) use (&$protectedElements, &$protectedIndex) {
         $placeholder = "\x00PEXCALIDRAW" . $protectedIndex . "\x00";
         $protectedElements[$protectedIndex] = sanitizeMarkdownExcalidrawContainer($matches[0]);
         $protectedIndex++;
@@ -1547,7 +1587,7 @@ function parseMarkdown($text, array $options = []) {
 
     // Protect embedded task-list markers as safe block HTML (rendered as the
     // fallback link server-side; the app hydrates them into widgets)
-    $text = preg_replace_callback('#<div\b(?=[^>]*\bdata-task-embed\s*=\s*(["\'])\d+\1)[^>]*>[\s\S]*?</div>#i', function($matches) use (&$protectedElements, &$protectedIndex) {
+    $text = $protectWith('#<div\b(?=[^>]*\bdata-task-embed\s*=\s*(["\'])\d+\1)[^>]*>[\s\S]*?</div>#i', function($matches) use (&$protectedElements, &$protectedIndex) {
         $placeholder = "\x00PTASKEMBED" . $protectedIndex . "\x00";
         $protectedElements[$protectedIndex] = sanitizeMarkdownTaskListEmbed($matches[0]);
         $protectedIndex++;
@@ -1565,15 +1605,15 @@ function parseMarkdown($text, array $options = []) {
         $protectedIndex++;
         return "\n" . $placeholder . "\n";
     };
-    $text = preg_replace_callback(POZNOTE_MARKDOWN_NOTE_EMBED_LINE, function ($matches) use ($protectNoteEmbed) {
+    $text = $protectWith(POZNOTE_MARKDOWN_NOTE_EMBED_LINE, function ($matches) use ($protectNoteEmbed) {
         return $protectNoteEmbed($matches[0], sanitizeMarkdownNoteEmbed($matches[0]));
     }, $text);
-    $text = preg_replace_callback(POZNOTE_MARKDOWN_NOTE_EMBED_WIKI_LINE, function ($matches) use ($protectNoteEmbed) {
+    $text = $protectWith(POZNOTE_MARKDOWN_NOTE_EMBED_WIKI_LINE, function ($matches) use ($protectNoteEmbed) {
         return $protectNoteEmbed($matches[0], markdownNoteEmbedFromWikiLine($matches[1], $matches[2] ?? ''));
     }, $text);
 
     // Attachment cards, block HTML of their own (sanitizeMarkdownAttachmentCard())
-    $text = preg_replace_callback(POZNOTE_MARKDOWN_ATTACHMENT_CARD_LINE, function($matches) use (&$protectedElements, &$protectedIndex, $attachmentCards) {
+    $text = $protectWith(POZNOTE_MARKDOWN_ATTACHMENT_CARD_LINE, function($matches) use (&$protectedElements, &$protectedIndex, $attachmentCards) {
         $card = sanitizeMarkdownAttachmentCard($matches, $attachmentCards);
         // Not an attachment: the line stays, and is escaped as text
         if ($card === null) {
@@ -1595,7 +1635,7 @@ function parseMarkdown($text, array $options = []) {
     // is placeholders, and a single pass left the outer one as escaped text.
     $spanTagPattern = '/<span\s+style="([^"]+)">((?:(?!<\/?span\b).)*)<\/span>/is';
     for ($spanPass = 0; $spanPass < 16 && preg_match($spanTagPattern, $text); $spanPass++) {
-        $text = preg_replace_callback($spanTagPattern, function($matches) use (&$protectedElements, &$protectedIndex, &$placeholderSources) {
+        $text = $protectWith($spanTagPattern, function($matches) use (&$protectedElements, &$protectedIndex, &$placeholderSources) {
             $openTag = '<span style="' . htmlspecialchars($matches[1], ENT_QUOTES, 'UTF-8') . '">';
             $openTagSource = substr($matches[0], 0, strpos($matches[0], '>') + 1);
             $content = $matches[2];
@@ -1633,7 +1673,7 @@ function parseMarkdown($text, array $options = []) {
 
     // Protect details, summary, br, and underline tags
     $passthroughSource = $text;
-    $text = preg_replace_callback('/<(details|summary|br|u)(?=[\s\/>])([^>]*)>/i', function($matches) use (&$protectedElements, &$protectedIndex, &$placeholderSources, $passthroughSource) {
+    $text = $protectWith('/<(details|summary|br|u)(?=[\s\/>])([^>]*)>/i', function($matches) use (&$protectedElements, &$protectedIndex, &$placeholderSources, $passthroughSource) {
         $tag = strtolower($matches[1][0]);
         $attrs = $matches[2][0];
         $placeholder = "\x00PTAG" . $protectedIndex . "\x00";
@@ -1657,9 +1697,9 @@ function parseMarkdown($text, array $options = []) {
         }
         $protectedIndex++;
         return $placeholder;
-    }, $text, -1, $passthroughCount, PREG_OFFSET_CAPTURE);
+    }, $text, PREG_OFFSET_CAPTURE);
 
-    $text = preg_replace_callback('/<\/(details|summary|u)>/i', function($matches) use (&$protectedElements, &$protectedIndex, &$placeholderSources) {
+    $text = $protectWith('/<\/(details|summary|u)>/i', function($matches) use (&$protectedElements, &$protectedIndex, &$placeholderSources) {
         $tag = $matches[1];
         $placeholder = "\x00PTAG" . $protectedIndex . "\x00";
         $placeholderSources[$placeholder] = $matches[0];
@@ -1706,18 +1746,18 @@ function parseMarkdown($text, array $options = []) {
 
     // Protect iframe tags (the enabled embed providers, and Poznote's own
     // audio player).
-    $text = preg_replace_callback('/<iframe\s+([^>]+)>\s*<\/iframe>/is', function($matches) use ($protectIframeTag) {
+    $text = $protectWith('/<iframe\s+([^>]+)>\s*<\/iframe>/is', function($matches) use ($protectIframeTag) {
         return $protectIframeTag($matches[1], $matches[0]);
     }, $text);
 
     // Some saved/draft Markdown content can contain escaped media HTML.
     // Decode only validated iframe tags; everything else remains escaped below.
-    $text = preg_replace_callback('/&lt;iframe\s+([\s\S]*?)&gt;\s*&lt;\/iframe&gt;/i', function($matches) use ($protectIframeTag) {
+    $text = $protectWith('/&lt;iframe\s+([\s\S]*?)&gt;\s*&lt;\/iframe&gt;/i', function($matches) use ($protectIframeTag) {
         return $protectIframeTag($matches[1], $matches[0]);
     }, $text);
 
     // Protect video tags (for MP4 embeds and other video formats)
-    $text = preg_replace_callback('/<video\s+([^>]*)>\s*<\/video>/is', function($matches) use (&$protectedElements, &$protectedIndex) {
+    $text = $protectWith('/<video\s+([^>]*)>\s*<\/video>/is', function($matches) use (&$protectedElements, &$protectedIndex) {
         $attrs = $matches[1];
         if (!markdownMediaSourceAllowed($attrs)) {
             return $matches[0];
@@ -1735,7 +1775,7 @@ function parseMarkdown($text, array $options = []) {
     }, $text);
 
     // Protect audio tags (for MP3, WAV, and other audio formats)
-    $text = preg_replace_callback('/<audio\s+([^>]*)>\s*<\/audio>/is', function($matches) use (&$protectedElements, &$protectedIndex) {
+    $text = $protectWith('/<audio\s+([^>]*)>\s*<\/audio>/is', function($matches) use (&$protectedElements, &$protectedIndex) {
         $attrs = $matches[1];
         if (!markdownMediaSourceAllowed($attrs)) {
             return $matches[0];
@@ -2049,6 +2089,14 @@ function parseMarkdown($text, array $options = []) {
 
     // STEP 7: Process block-level elements (headers, lists, tables, etc.)
     $lines = explode("\n", $html);
+    // Line of the Markdown source each line comes from, for data-line. (The
+    // line of a block placeholder, which has no data-line, reads one too many.)
+    $sourceLines = [];
+    $lineShift = 0;
+    foreach ($lines as $index => $line) {
+        $sourceLines[$index] = $index + $lineShift;
+        $lineShift += $countLineBreaks($line);
+    }
     $result = [];
     // Widths read on the line above the table being rendered
     $pendingColumnWidths = null;
@@ -2107,7 +2155,7 @@ function parseMarkdown($text, array $options = []) {
                 array_pop($indentedLines);
             }
             $i--; // The for loop will increment
-            $result[] = '<pre class="indented-pre" data-line="' . $indentedStartLine . '">'
+            $result[] = '<pre class="indented-pre" data-line="' . $sourceLines[$indentedStartLine] . '">'
                 . $restorePlaceholderSources(implode("\n", $indentedLines)) . '</pre>';
             continue;
         }
@@ -2117,7 +2165,7 @@ function parseMarkdown($text, array $options = []) {
         if (preg_match('/^\s*\x00PBLOCKID(\d+)\x00\s*$/', $line, $matches)
             && preg_match('/data-block-id="([^"]*)"/', $protectedElements[(int)$matches[1]] ?? '', $idMatch)) {
             $flushParagraph();
-            $result[] = '<div class="md-block-id-line" data-block-id="' . $idMatch[1] . '" data-line="' . $i . '" hidden></div>';
+            $result[] = '<div class="md-block-id-line" data-block-id="' . $idMatch[1] . '" data-line="' . $sourceLines[$i] . '" hidden></div>';
             continue;
         }
 
@@ -2142,7 +2190,7 @@ function parseMarkdown($text, array $options = []) {
         // Same markup as the player between two blank lines.
         if (preg_match('/^\s*\x00P(?:IFRAME|VIDEO|AUDIO)\d+\x00\s*$/', $line)) {
             $flushParagraph();
-            $result[] = '<p data-line="' . $i . '">' . $applyInlineStyles(trim($line, " \t\r")) . '</p>';
+            $result[] = '<p data-line="' . $sourceLines[$i] . '">' . $applyInlineStyles(trim($line, " \t\r")) . '</p>';
             continue;
         }
 
@@ -2250,7 +2298,7 @@ function parseMarkdown($text, array $options = []) {
         if (preg_match($alignedLineRegex, $line, $matches)) {
             $flushParagraph();
             $alignValue = strtolower($matches[1]);
-            $alignedStartLine = $i;
+            $alignedStartLine = $sourceLines[$i];
             $alignedLines = [$applyInlineStyles($matches[2])];
             while ($i + 1 < count($lines) && preg_match($alignedLineRegex, $lines[$i + 1], $next) && strtolower($next[1]) === $alignValue) {
                 $alignedLines[] = $applyInlineStyles($next[2]);
@@ -2268,7 +2316,7 @@ function parseMarkdown($text, array $options = []) {
             $flushParagraph();
             $level = strlen($matches[1]);
             $content = $applyInlineStyles($matches[2]);
-            $result[] = '<h' . $level . ' data-line="' . $i . '">' . $content . '</h' . $level . '>';
+            $result[] = '<h' . $level . ' data-line="' . $sourceLines[$i] . '">' . $content . '</h' . $level . '>';
             continue;
         }
         
@@ -2407,7 +2455,7 @@ function parseMarkdown($text, array $options = []) {
         };
 
         // Helper: Parse nested lists (supports task lists, ordered, and unordered)
-        $parseNestedList = function($startIndex, $isTaskList = false) use (&$lines, $applyInlineStyles, &$parseNestedList, $taskListLinePattern, $taskSourceText) {
+        $parseNestedList = function($startIndex, $isTaskList = false) use (&$lines, $sourceLines, $applyInlineStyles, &$parseNestedList, $taskListLinePattern, $taskSourceText) {
             $listItems = [];
             $currentIndex = $startIndex;
             $baseIndent = null;
@@ -2637,10 +2685,10 @@ function parseMarkdown($text, array $options = []) {
                     // Same level item
                     if ($isTaskList) {
                         $isChecked = strtolower($matches[2]) === 'x';
-                        $checkbox = '<input type="checkbox" class="markdown-task-checkbox" data-line="' . $currentIndex . '" ' . ($isChecked ? 'checked ' : '') . '>';
-                        $itemHtml = '<li class="task-list-item" data-line="' . $currentIndex . '">' . $checkbox . ' <span class="task-text" data-text="' . htmlspecialchars($taskSourceText($content), ENT_QUOTES, 'UTF-8') . '">' . $applyInlineStyles($content) . '</span>';
+                        $checkbox = '<input type="checkbox" class="markdown-task-checkbox" data-line="' . $sourceLines[$currentIndex] . '" ' . ($isChecked ? 'checked ' : '') . '>';
+                        $itemHtml = '<li class="task-list-item" data-line="' . $sourceLines[$currentIndex] . '">' . $checkbox . ' <span class="task-text" data-text="' . htmlspecialchars($taskSourceText($content), ENT_QUOTES, 'UTF-8') . '">' . $applyInlineStyles($content) . '</span>';
                     } else {
-                        $itemHtml = '<li data-line="' . $currentIndex . '">' . ($content === '' ? MARKDOWN_EMPTY_LIST_ITEM_HTML : $applyInlineStyles($content));
+                        $itemHtml = '<li data-line="' . $sourceLines[$currentIndex] . '">' . ($content === '' ? MARKDOWN_EMPTY_LIST_ITEM_HTML : $applyInlineStyles($content));
                     }
                     
                     // Check if next items are more indented (nested)
@@ -2825,7 +2873,7 @@ function parseMarkdown($text, array $options = []) {
         
         // Regular text - add to current paragraph
         if ($paragraphStartLine === -1) {
-            $paragraphStartLine = $i;
+            $paragraphStartLine = $sourceLines[$i];
         }
         $currentParagraph[] = $line;
     }
