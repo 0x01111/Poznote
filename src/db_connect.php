@@ -363,6 +363,15 @@ try {
             FOREIGN KEY(note_id) REFERENCES entries(id) ON DELETE CASCADE
         )');
 
+        // Card previews of the dashboard, a cache (lib/card-previews.php):
+        // not in the backups, made again when missing
+        $con->exec('CREATE TABLE IF NOT EXISTS note_previews (
+            note_id INTEGER PRIMARY KEY,
+            stamp TEXT NOT NULL,
+            preview TEXT NOT NULL,
+            FOREIGN KEY(note_id) REFERENCES entries(id) ON DELETE CASCADE
+        )');
+
         // === COLUMN MIGRATIONS ===
 
         // Add missing columns to entries if they don't exist (migration for old backups)

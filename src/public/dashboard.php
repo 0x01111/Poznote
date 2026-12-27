@@ -4,6 +4,7 @@
  */
 require_once __DIR__ . '/../page_bootstrap.php';
 require_once __DIR__ . '/../lib/page-width.php';
+require_once __DIR__ . '/../lib/card-previews.php';
 
 $pageWorkspace = trim(getWorkspaceFilter());
 $currentLang = getUserLanguage();
@@ -26,12 +27,18 @@ try {
 }
 
 /**
- * Build a short plain-text excerpt (or task preview) for a board card.
- * @return array{text: string, tasks: ?array, search: string}
+ * The short plain-text excerpts (or task previews) of the board cards, kept
+ * from one load to the next (lib/card-previews.php).
  */
-function dashboardBuildNotePreview($noteId, $type) {
-    // No full text: the board does not embed it (see dashboardBuildNoteData)
-    return buildNoteCardPreview($noteId, $type, false);
+function dashboardCardPreviews(PDO $con): PoznoteCardPreviews {
+    static $previews = null;
+    return $previews ??= new PoznoteCardPreviews(
+        $con,
+        // No full text: the board does not embed it (see dashboardBuildNoteData)
+        static fn(int $noteId, string $type): array => buildNoteCardPreview($noteId, $type, false),
+        static fn(int $noteId, string $type): string => getEntryFilename($noteId, $type),
+        poznoteCardPreviewCodeStamp()
+    );
 }
 
 function dashboardFolderHasNotes(int $id, array &$folders): bool {
@@ -45,9 +52,9 @@ function dashboardFolderHasNotes(int $id, array &$folders): bool {
     return false;
 }
 
-function dashboardBuildNoteData(array $note, string $pageWorkspace): array {
+function dashboardBuildNoteData(array $note, string $pageWorkspace, PoznoteCardPreviews $previews): array {
     $noteId  = (int)$note['id'];
-    $preview = dashboardBuildNotePreview($noteId, (string)($note['type'] ?? 'markdown'));
+    $preview = $previews->get($noteId, (string)($note['type'] ?? 'markdown'));
     $heading = trim((string)($note['heading'] ?? ''));
     if ($heading === '') $heading = t('common.untitled', [], 'Untitled');
     $tags = array_values(array_filter(array_map('trim', explode(',', (string)($note['tags'] ?? '')))));
@@ -130,20 +137,20 @@ function dashboardSortPinnedFirst(array $notes): array {
     return array_merge($pinned, $rest);
 }
 
-function dashboardBuildTree(int $folderId, array &$folders, array $insertOrder, string $pageWorkspace): array {
+function dashboardBuildTree(int $folderId, array &$folders, array $insertOrder, string $pageWorkspace, PoznoteCardPreviews $previews): array {
     $f       = $folders[$folderId];
     $childIds = $f['children'];
     usort($childIds, fn($a, $b) => ($insertOrder[$a] ?? 0) - ($insertOrder[$b] ?? 0));
 
     $notes = dashboardSortPinnedFirst(
-        array_map(fn($n) => dashboardBuildNoteData($n, $pageWorkspace), dashboardSortRows($f['notes']))
+        array_map(fn($n) => dashboardBuildNoteData($n, $pageWorkspace, $previews), dashboardSortRows($f['notes']))
     );
 
     $childFolders = [];
     foreach ($childIds as $childId) {
         if (!isset($folders[$childId])) continue;
         if (!dashboardFolderHasNotes($childId, $folders)) continue;
-        $childFolders[] = dashboardBuildTree($childId, $folders, $insertOrder, $pageWorkspace);
+        $childFolders[] = dashboardBuildTree($childId, $folders, $insertOrder, $pageWorkspace, $previews);
     }
 
     return [
@@ -343,7 +350,9 @@ function dashboardBuildWorkspaceBoard(PDO $con, string $pageWorkspace, bool $fav
     // folder. The filtered board mixes notes from the whole tree, so it
     // needs this tree-wide rank rather than the per-folder one.
     $globalOrder = 0;
+    $noteIds = [];
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $noteIds[] = (int)$row['id'];
         $row['globalOrder'] = $globalOrder++;
         $fid = $row['folder_id'] !== null ? (int)$row['folder_id'] : null;
         if ($fid !== null && isset($folders[$fid])) {
@@ -353,18 +362,22 @@ function dashboardBuildWorkspaceBoard(PDO $con, string $pageWorkspace, bool $fav
         }
     }
 
+    $previews = dashboardCardPreviews($con);
+    $previews->load($noteIds);
+
     $rootIds = array_filter(array_keys($folders), fn($id) => $folders[$id]['parent'] === null);
     usort($rootIds, fn($a, $b) => ($folderInsertOrder[$a] ?? 0) - ($folderInsertOrder[$b] ?? 0));
 
     foreach ($rootIds as $rootId) {
         if (!dashboardFolderHasNotes($rootId, $folders)) continue;
-        $board['folders'][] = dashboardBuildTree($rootId, $folders, $folderInsertOrder, $pageWorkspace);
+        $board['folders'][] = dashboardBuildTree($rootId, $folders, $folderInsertOrder, $pageWorkspace, $previews);
     }
 
     foreach (dashboardSortRows($noFolderNotes) as $note) {
-        $board['notes'][] = dashboardBuildNoteData($note, $pageWorkspace);
+        $board['notes'][] = dashboardBuildNoteData($note, $pageWorkspace, $previews);
     }
     $board['notes'] = dashboardSortPinnedFirst($board['notes']);
+    $previews->save();
 
     return $board;
 }

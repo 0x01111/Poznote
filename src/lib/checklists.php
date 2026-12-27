@@ -19,6 +19,123 @@ function collapseNoteCardWhitespace($text) {
     return trim((string)$text);
 }
 
+/** HTML tags a card leaves out of a Markdown note's text. Anything else between "<" and ">" is text. */
+const POZNOTE_CARD_HTML_TAGS = 'a|abbr|audio|b|big|blockquote|br|center|cite|code|col|colgroup|dd|del|details|dfn|div|dl|dt|em|figcaption'
+    . '|figure|font|h[1-6]|hr|i|iframe|img|ins|kbd|label|li|mark|ol|p|pre|q|s|samp|section|small|source|span|strike|strong|sub|summary'
+    . '|sup|table|tbody|td|tfoot|th|thead|tr|tt|u|ul|var|video|wbr';
+
+/**
+ * Characters of a Markdown source kept from being read as markup: each one
+ * becomes \x04<hex>, turned back once the markup is gone (buildNoteCardPreview).
+ */
+function holdNoteCardMarkup(string $text, string $characters = '\\\\<>&*_~=`\[\]!#|^+\-'): string {
+    return (string)preg_replace_callback('/[' . $characters . ']/', static fn($m) => "\x04" . bin2hex($m[0]), $text);
+}
+
+/**
+ * The text of a Markdown note without its syntax, line by line, for a card.
+ *
+ * Each step keeps the text it had when PCRE gives up (a huge note): a card
+ * with some syntax left is better than an empty one. A heading line starts
+ * with \x01<level>, held characters are \x04<hex> and, with $withLinks, each
+ * link's text sits between \x02 and \x03, its target added to $links.
+ *
+ * @param array<int, string> $links
+ */
+function noteCardMarkdownText(string $raw, bool $withLinks, array &$links): string {
+    $text = str_replace(["\x01", "\x04", "\r\n", "\r"], ['', '', "\n", "\n"], $raw);
+    $replace = static function (string $pattern, $with) use (&$text): void {
+        $text = (is_string($with) ? preg_replace($pattern, $with, $text) : preg_replace_callback($pattern, $with, $text)) ?? $text;
+    };
+
+    // Code is shown as it was typed. A block without a language (or "code",
+    // "normal") may be formatted, as in the note: only its other characters
+    // are held, save those of the colour and underline tags.
+    $replace('/^((?:[ \t]*>)*)([ \t]*(?:(?:[-*+]|\d+[.)])[ \t]+)?)```([^`\n]*)\n(.*?)^(?:[ \t]*>)*[ \t]*```[ \t]*$/ms', static function ($m) {
+        $code = $m[1] === '' ? $m[4] : (string)preg_replace('/^(?:[ \t]*>)+ ?/m', '', $m[4]);
+        if (!in_array(strtolower(trim($m[3])), ['', 'code', 'normal'], true)) {
+            return $m[2] . "\n" . holdNoteCardMarkup($code);
+        }
+        return $m[2] . "\n" . preg_replace_callback('/<\/?(?:span|u)\b[^<>\n]*>|[^<]+|</', static function ($part) {
+            return $part[0][0] === '<' && isset($part[0][1]) ? $part[0] : holdNoteCardMarkup($part[0], '\\\\<>&`\[\]!#|^+\-');
+        }, $code);
+    });
+    $replace('/(?<![`\\\\])(`+)(?!`)([^\n]*?[^`\n])\1(?!`)/', static fn($m) => holdNoteCardMarkup($m[2]));
+
+    // An escaped character ("\-", "\*") is shown alone
+    $replace('/\\\\([!-\/:-@\[-`{-~])/', static fn($m) => "\x04" . bin2hex($m[1]));
+
+    // Addresses: "_", "*" or "~" inside one is not emphasis
+    $replace('/<((?:https?:\/\/|mailto:)[^\s<>]+)>/i', '$1');
+    $replace('/\bhttps?:\/\/[^\s<>]*[^\s<>*_~=]/i', static fn($m) => holdNoteCardMarkup($m[0], '*_~=^'));
+
+    // Quotes, and the "[!NOTE]" that makes one a callout (its title stays)
+    $replace('/^(?:[ \t]*>)+[ \t]*(?:\[![a-z][\w-]*\][+-]?[ \t]*)?/im', '');
+
+    // Lines that are drawn, not read: rules, and the one under a table header
+    $replace('/^[ \t]*([-*_])(?:[ \t]*\1){2,}[ \t]*$/m', '');
+    $replace('/^[ \t]*(?=[^\n]*\|)\|?(?:[ \t]*:?-+:?[ \t]*(?:\||$))+[ \t]*$/m', '');
+
+    // Block references: " ^id" at the end of a line, or alone on it. Not on a
+    // heading nor a table row (POZNOTE_MARKDOWN_BLOCK_ID_END).
+    $replace('/^(?! {0,3}#{1,6}[ \t])(?![ \t]*\|)(.*?)(?:^|[ \t]+)\^(?=[0-9-]*[a-z])[a-z0-9-]{1,64}[ \t]*$/im', '$1');
+
+    // A heading line keeps its level as \x01<level> until the excerpt is
+    // cut, see 'headings' in buildNoteCardPreview().
+    $replace('/^ {0,3}(#{1,6})[^\S\n]+(?=\S)/m', static fn($m) => "\x01" . strlen($m[1]));
+    $replace('/^ {0,3}#{1,6}[^\S\n]*$/m', '');
+
+    // Checkboxes, and one mark for all bullets
+    $replace('/^([ \t]*)(?:[-*+]|\w{1,6}[.)])[ \t]+\[([ x])\][ \t]+/im', static fn($m) => $m[1] . ($m[2] === ' ' ? '☐ ' : '☑ '));
+    $replace('/^([ \t]*)[*+][ \t]+/m', '$1- ');
+
+    // Images, then links. Pairs of brackets are allowed in the text, pairs of
+    // parentheses in the address ("https://en.wikipedia.org/wiki/Foo_(bar)").
+    $linkText = '[^\[\]]*+(?:\[[^\[\]]*+\](?!\()[^\[\]]*+)*+';
+    $address = '(?:[^()\n]++|\([^()\n]*+\))*+';
+    $replace("/!\[$linkText\]\($address\)(?:\{[^{}\\n]*\})?/", ' ');
+    $replace("/\[($linkText)\]\(($address)\)/", static function ($m) use ($withLinks, &$links) {
+        if (!$withLinks) return $m[1];
+        // [text](<url> "title"): the target is the first word
+        $parts = preg_split('/\s+/', trim($m[2]));
+        $links[] = releaseNoteCardMarkup(trim((string)($parts[0] ?? ''), '<>'));
+        return "\x02" . $m[1] . "\x03";
+    });
+    // [[Title]], [[Title|shown]], ![[Title#Section]]
+    $replace('/!?\[\[([^\[\]|\n]+)(?:\|([^\[\]\n]+))?\]\]/', static function ($m) {
+        if (isset($m[2])) return $m[2];
+        $parts = explode('#', $m[1], 2);
+        return trim($parts[0]) . (isset($parts[1]) && ($parts[1][0] ?? '^') !== '^' ? ' › ' . trim($parts[1]) : '');
+    });
+
+    // HTML of the note. A tag is a known name with well-formed attributes,
+    // so "a <b" or "<your-url>" stay.
+    $replace('/<!--.*?-->/s', '');
+    $replace('/<br\s*\/?>/i', "\n");
+    $replace('/<\/?(?:' . POZNOTE_CARD_HTML_TAGS . ')(?:\s++[a-z_:@][\w:.@-]*+(?:\s*+=\s*+(?:"[^"]*+"|\'[^\']*+\'|[^\s"\'=<>`]++))?+)*+\s*+\/?>/i', '');
+
+    // Emphasis, within a paragraph. The marks go, nothing takes their place.
+    if (strpbrk($text, '*_~=') !== false) {
+        $paragraphs = preg_split('/\n(?=[ \t]*\n)/', $text) ?: [$text];
+        foreach ($paragraphs as &$paragraph) {
+            foreach (['\*\*\*', '\*\*', '(?<!\*)\*(?!\*)', '~~', '=='] as $mark) {
+                $paragraph = preg_replace("/$mark(?=[^\s=])(.*?)(?<=\S)$mark/s", '$1', $paragraph) ?? $paragraph;
+            }
+            foreach (['___', '__', '_'] as $mark) {
+                $paragraph = preg_replace("/(?<![A-Za-z0-9_])$mark(?=\S)(.*?)(?<=\S)$mark(?![A-Za-z0-9_])/s", '$1', $paragraph) ?? $paragraph;
+            }
+        }
+        unset($paragraph);
+        $text = implode("\n", $paragraphs);
+    }
+    return $text;
+}
+
+/** The characters held by holdNoteCardMarkup(), back as they were. */
+function releaseNoteCardMarkup(string $text): string {
+    return preg_replace_callback('/\x04([0-9a-f]{2})/', static fn($m) => (string)hex2bin($m[1]), $text) ?? $text;
+}
+
 /**
  * Build a short plain-text excerpt (or task preview) for a note card.
  * Shared by the dashboard and diary board views.
@@ -100,30 +217,7 @@ function buildNoteCardPreview($noteId, $type, $withSearch = true, $withLinks = f
     }
 
     if ($type === 'markdown') {
-        // Backslash escapes ("\-" at the start of a line, "\*"...) show their
-        // character alone, as the rendered note does. The character is held
-        // as \x04<hex> until the markup is stripped, so an escaped "#" or "["
-        // is not read as markup; code keeps its backslashes.
-        $text = preg_replace_callback('/(```[\s\S]*?```|`[^`\n]*`)|\\\\([!-\/:-@\[-`{-~])/', function ($m) {
-            return ($m[1] ?? '') !== '' ? $m[0] : "\x04" . bin2hex($m[2]);
-        }, str_replace(["\x01", "\x04"], '', $raw));
-        $text = preg_replace('/```[^\n]*\n([\s\S]*?)```/', ' $1 ', $text);
-        // A heading line keeps its level as \x01<level> until the excerpt is
-        // cut, see 'headings' below.
-        $text = preg_replace_callback('/^ {0,3}(#{1,6})[^\S\n]+(?=\S)/m', function ($m) {
-            return "\x01" . strlen($m[1]);
-        }, $text);
-        $text = preg_replace('/^ {0,3}#{1,6}\s+/m', '', $text);
-        // (balanced parentheses in the address: "https://en.wikipedia.org/wiki/Foo_(bar)")
-        $text = preg_replace('/!\[[^\]]*\]\((?:[^()]|\([^()]*\))*\)(?:\{[^{}\n]*\})?/', ' ', $text);
-        $text = preg_replace_callback('/\[([^\]]*)\]\(((?:[^()]|\([^()]*\))*)\)/', function ($m) use ($withLinks, &$links) {
-            if (!$withLinks) return $m[1];
-            // [text](<url> "title"): the target is the first word
-            $parts = preg_split('/\s+/', trim($m[2]));
-            $links[] = trim((string)($parts[0] ?? ''), '<>');
-            return "\x02" . $m[1] . "\x03";
-        }, $text);
-        $text = str_replace(['**', '__', '*', '`', '> '], ' ', $text);
+        $text = noteCardMarkdownText($raw, $withLinks, $links);
     } else {
         // Other notes: turn line-breaking tags into newlines before stripping
         // so the excerpt keeps the note's line structure.
@@ -150,13 +244,15 @@ function buildNoteCardPreview($noteId, $type, $withSearch = true, $withLinks = f
         $text = preg_replace('/<\/?(p|div|li|h[1-6]|tr|blockquote|pre|ul|ol|table)(\s[^>]*)?>/i', "\n", $text);
     }
 
-    $text = strip_tags($text);
+    // A Markdown note had its own tags removed above: strip_tags() takes any
+    // "<" for one and drops what follows ("I <3 you", "<your-url>")
+    if ($type !== 'markdown') {
+        $text = strip_tags($text);
+    }
     $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
     $text = str_replace("\r", '', $text);
     if ($type === 'markdown') {
-        $text = preg_replace_callback('/\x04([0-9a-f]{2})/', function ($m) {
-            return hex2bin($m[1]);
-        }, $text);
+        $text = releaseNoteCardMarkup($text);
     }
     if ($withSearch) {
         $text = collapseNoteCardWhitespace($text);
