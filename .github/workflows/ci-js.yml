@@ -21,12 +21,16 @@ on:
       - '**.js'
       - '**.jsx'
       - '.oxlintrc.json'
+      # Read by the parser tests
+      - 'tests/fixtures/**'
       - '.github/workflows/ci-js.yml'
   pull_request:
     paths:
       - '**.js'
       - '**.jsx'
       - '.oxlintrc.json'
+      # Read by the parser tests
+      - 'tests/fixtures/**'
       - '.github/workflows/ci-js.yml'
 
 # ==========================================================================
@@ -60,8 +64,8 @@ on:
 # editing one without the other leaves the shipped bundle out of sync.
 #
 # --- Upgrading node-version ----------------------------------------------
-# Only affects which Node runs npx. Any maintained LTS works; it has no
-# bearing on what the linted code targets.
+# Only affects which Node runs npx and the tests in tests/js. Any maintained
+# LTS works; it has no bearing on what the linted code targets.
 # ==========================================================================
 env:
   OXLINT_VERSION: 1.55.0
@@ -87,3 +91,9 @@ jobs:
         run: |
           npx --yes "oxlint@${OXLINT_VERSION}" \
             src poznote-chrome-extension build
+
+      # The Markdown parser of the app, run without a browser by Node's own test
+      # runner. It shares its cases with the PHP parser (tests/fixtures), whose
+      # half runs in ci-php.yml.
+      - name: Unit tests
+        run: node --test tests/js/*.test.js

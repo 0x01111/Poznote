@@ -1,0 +1,107 @@
+[
+    {
+        "name": "paragraphs and line breaks",
+        "markdown": "One\ntwo\n\nthree",
+        "html": "<p data-line=\"0\">One<br>two</p>\n<p data-line=\"3\">three</p>"
+    },
+    {
+        "name": "headings",
+        "markdown": "# Title\n\nText\n\n### Sub *part*",
+        "html": "<h1 data-line=\"0\">Title</h1>\n<p data-line=\"2\">Text</p>\n<h3 data-line=\"4\">Sub <em>part</em></h3>"
+    },
+    {
+        "name": "inline formatting",
+        "markdown": "**bold** *italic* ~~gone~~ ==marked== `a < b` \\*plain\\*",
+        "html": "<p data-line=\"0\"><strong>bold</strong> <em>italic</em> <del>gone</del> <mark>marked</mark> <code>a &lt; b</code> *plain*</p>"
+    },
+    {
+        "name": "links",
+        "markdown": "[Site](https://example.com) and https://example.com/a?b=1&c=2",
+        "html": "<p data-line=\"0\"><a href=\"https://example.com\" target=\"_blank\" rel=\"noopener\">Site</a> and <a href=\"https://example.com/a?b=1&amp;c=2\" target=\"_blank\" rel=\"noopener\">https://example.com/a?b=1&amp;c=2</a></p>"
+    },
+    {
+        "name": "a link to a note",
+        "markdown": "See [Plan](index.php?note=12).",
+        "html": "<p data-line=\"0\">See <a href=\"index.php?note=12\" class=\"note-internal-link\" data-note-id=\"12\" data-note-reference=\"true\">Plan</a>.</p>",
+        "html_php": "<p data-line=\"0\">See <a href=\"index.php?note=12\" class=\"note-internal-link\" data-note-id=\"12\" data-note-reference=\"true\" target=\"_blank\" rel=\"noopener\">Plan</a>.</p>"
+    },
+    {
+        "name": "nested bullets",
+        "markdown": "- a\n  - b\n  - c\n- d",
+        "html": "<ul><li data-line=\"0\">a<ul><li data-line=\"1\">b</li><li data-line=\"2\">c</li></ul></li><li data-line=\"3\">d</li></ul>"
+    },
+    {
+        "name": "a numbered list that starts at 12",
+        "markdown": "12. twelve\n13. thirteen",
+        "html": "<ol start=\"12\" style=\"counter-reset: item 11;\"><li data-line=\"0\">twelve</li><li data-line=\"1\">thirteen</li></ol>"
+    },
+    {
+        "name": "a lettered list",
+        "markdown": "a) Passport\nb) Tickets",
+        "html": "<ol type=\"a\" class=\"md-ol md-ol-lower-alpha md-ol-paren\"><li data-line=\"0\">Passport</li><li data-line=\"1\">Tickets</li></ol>"
+    },
+    {
+        "name": "a roman list",
+        "markdown": "i. one\nii. two\niii. three",
+        "html": "<ol type=\"i\" class=\"md-ol md-ol-lower-roman\"><li data-line=\"0\">one</li><li data-line=\"1\">two</li><li data-line=\"2\">three</li></ol>"
+    },
+    {
+        "name": "a name is not a lettered list",
+        "markdown": "M. Dupont\n\nc. 1900",
+        "html": "<p data-line=\"0\">M. Dupont</p>\n<p data-line=\"2\">c. 1900</p>"
+    },
+    {
+        "name": "an empty item",
+        "markdown": "- a\n-\n- c",
+        "html": "<ul><li data-line=\"0\">a</li><li data-line=\"1\"><span class=\"md-empty-item\"></span></li><li data-line=\"2\">c</li></ul>"
+    },
+    {
+        "name": "a line continuing an item",
+        "markdown": "- first\n  more of it\n- second",
+        "html": "<ul><li data-line=\"0\">first<br>more of it</li><li data-line=\"2\">second</li></ul>"
+    },
+    {
+        "name": "tasks",
+        "markdown": "- [ ] open\n- [x] done\n  - [ ] sub",
+        "html": "<ul class=\"task-list\"><li class=\"task-list-item\" data-line=\"0\"><input type=\"checkbox\" class=\"markdown-task-checkbox\" data-line=\"0\" > <span>open</span></li><li class=\"task-list-item\" data-line=\"1\"><input type=\"checkbox\" class=\"markdown-task-checkbox\" data-line=\"1\" checked > <span>done</span><ul class=\"task-list\"><li class=\"task-list-item\" data-line=\"2\"><input type=\"checkbox\" class=\"markdown-task-checkbox\" data-line=\"2\" > <span>sub</span></li></ul></li></ul>",
+        "html_php": "<ul class=\"task-list\"><li class=\"task-list-item\" data-line=\"0\"><input type=\"checkbox\" class=\"markdown-task-checkbox\" data-line=\"0\" > <span class=\"task-text\" data-text=\"open\">open</span></li><li class=\"task-list-item\" data-line=\"1\"><input type=\"checkbox\" class=\"markdown-task-checkbox\" data-line=\"1\" checked > <span class=\"task-text\" data-text=\"done\">done</span><ul class=\"task-list\"><li class=\"task-list-item\" data-line=\"2\"><input type=\"checkbox\" class=\"markdown-task-checkbox\" data-line=\"2\" > <span class=\"task-text\" data-text=\"sub\">sub</span></li></ul></li></ul>"
+    },
+    {
+        "name": "a quote with a list",
+        "markdown": "> said\n>\n> - a\n> - b",
+        "html": "<blockquote>said<ul><li>a</li><li>b</li></ul></blockquote>"
+    },
+    {
+        "name": "a code block with a language",
+        "markdown": "```bash\n# not a heading\necho \"**x**\"\n```\n\nAfter",
+        "html": "<pre data-line=\"0\" data-language=\"bash\"><code class=\"language-bash\"># not a heading\necho &quot;**x**&quot;</code></pre>\n<p data-line=\"5\">After</p>",
+        "html_php": "<pre data-language=\"bash\"><code class=\"language-bash\"># not a heading\necho &quot;**x**&quot;</code></pre>\n<p data-line=\"5\">After</p>"
+    },
+    {
+        "name": "a code block under an item",
+        "markdown": "1. Step\n   ```bash\n   run\n   ```\n2. Next",
+        "html": "<ol><li data-line=\"0\">Step</li></ol>\n<pre data-line=\"1\" data-language=\"bash\"><code class=\"language-bash\">run</code></pre>\n<ol start=\"2\" style=\"counter-reset: item 1;\"><li data-line=\"4\">Next</li></ol>",
+        "html_php": "<ol><li data-line=\"0\">Step</li></ol>\n<pre data-language=\"bash\"><code class=\"language-bash\">run</code></pre>\n<ol start=\"2\" style=\"counter-reset: item 1;\"><li data-line=\"4\">Next</li></ol>"
+    },
+    {
+        "name": "indented code",
+        "markdown": "Text\n\n    a = 1\n    b = 2\n\nAfter",
+        "html": "<p data-line=\"0\">Text</p>\n<pre class=\"indented-pre\" data-line=\"2\">a = 1\nb = 2</pre>\n<p data-line=\"5\">After</p>"
+    },
+    {
+        "name": "a table",
+        "markdown": "| a | b |\n| --- | ---: |\n| 1 | **2** |",
+        "html": "<div class=\"markdown-table-scroll\"><table data-start-line=\"0\"><tr><th>a</th><th style=\"text-align: right;\">b</th></tr><tr><td>1</td><td style=\"text-align: right;\"><strong>2</strong></td></tr></table></div>",
+        "html_php": "<table><tr><th>a</th><th style=\"text-align: right;\">b</th></tr><tr><td>1</td><td style=\"text-align: right;\"><strong>2</strong></td></tr></table>"
+    },
+    {
+        "name": "a rule",
+        "markdown": "Above\n\n---\n\nBelow",
+        "html": "<p data-line=\"0\">Above</p>\n<hr>\n<p data-line=\"4\">Below</p>"
+    },
+    {
+        "name": "HTML is shown as text",
+        "markdown": "<script>alert(1)</script> <b>x</b>",
+        "html": "<p data-line=\"0\">&lt;script&gt;alert(1)&lt;/script&gt; &lt;b&gt;x&lt;/b&gt;</p>"
+    }
+]

@@ -511,7 +511,8 @@
 
         if (String(type).toLowerCase() === 'markdown') {
             let inCodeBlock = false;
-            String(content).split('\n').forEach((line) => {
+            // The stored text, which can still have the \r\n of a file written on Windows
+            String(content).split(/\r?\n/).forEach((line) => {
                 if (panel.isMarkdownFence(line)) {
                     inCodeBlock = !inCodeBlock;
                     return;

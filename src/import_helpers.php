@@ -731,6 +731,9 @@ function importSingleNoteFile($con, $content, $fileName, $fileExtension, $worksp
     // read from (the folder chosen for the import), the workspace root by default.
     $useFrontMatterFolder = $options['front_matter_folder'] ?? true;
     $baseFolderId = isset($options['base_folder_id']) ? (int)$options['base_folder_id'] : null;
+    // A file written on Windows (or an old Mac) is stored with \n line ends,
+    // the ones the editor writes and everything reading the note looks for
+    $content = str_replace(["\r\n", "\r"], "\n", (string)$content);
     $quotaError = poznoteCheckNoteQuota($con)
         ?? poznoteCheckStorageQuota(strlen((string)$content));
     if ($quotaError !== null) {
