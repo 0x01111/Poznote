@@ -52,7 +52,7 @@ function poznoteCollectBacklinks(PDO $con, int $noteId, string $workspace, bool 
     $targetWorkspace = (string) ($targetNote['workspace'] ?? '');
     $diaryLinks = poznoteBacklinksDiaryResolver($con, $noteId, $targetHeading, $targetWorkspace, $targetNote['folder_id'] ?? null);
 
-    $candidateSql = "SELECT id, heading, type, workspace
+    $candidateSql = "SELECT id, heading, type, workspace, entry
            FROM entries
           WHERE trash = 0
             AND id != ?
@@ -65,12 +65,16 @@ function poznoteCollectBacklinks(PDO $con, int $noteId, string $workspace, bool 
 
     $stmt = $con->prepare($candidateSql);
     $stmt->execute($candidateParams);
-    $candidates = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     $entriesPath = getEntriesPath();
     $backlinks = [];
 
-    foreach ($candidates as $note) {
+    // One row at a time: the texts of a whole account are never held together
+    while ($note = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        if (!poznoteMayLinkToNote($note['entry'], $noteId, $targetHeading, $diaryLinks !== null)) {
+            continue;
+        }
+
         $ext = ($note['type'] === 'markdown') ? '.md' : '.html';
         $filePath = $entriesPath . '/' . $note['id'] . $ext;
 
@@ -155,6 +159,27 @@ function poznoteCollectBacklinks(PDO $con, int $noteId, string $workspace, bool 
     });
 
     return $backlinks;
+}
+
+/**
+ * Whether the text stored in the entry column may link to $noteId, so that
+ * opening a note does not open the file of every other note of the account.
+ *
+ * It only rules notes out: it is wider than the detection that follows (any
+ * diary.php link, note=1234 for note 12), which still reads the file and
+ * decides. The column holds the same text as the file; when it is empty, the
+ * file is left to answer. Searched here rather than with instr() in the
+ * query, which compares byte by byte and costs as much as reading the files.
+ */
+function poznoteMayLinkToNote(?string $entry, int $noteId, string $heading, bool $withDiaryLinks): bool
+{
+    if ($entry === null || $entry === '') {
+        return true;
+    }
+    return str_contains($entry, 'note=' . $noteId)
+        || str_contains($entry, 'data-note-id="' . $noteId . '"')
+        || ($heading !== '' && str_contains($entry, '[[' . $heading . ']]'))
+        || ($withDiaryLinks && str_contains($entry, 'diary.php?'));
 }
 
 /**

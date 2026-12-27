@@ -165,3 +165,42 @@ test('an underscore in a tag is a character, not a joker', function () {
 test('an empty tag list builds no condition', function () {
     assertSame(null, poznoteBuildTagsCondition([]));
 });
+
+// A search asks SQLite for the text of the same note once per word. The two
+// functions are wrapped in poznoteRememberLastAnswers() (db_connect.php), which
+// must save that work without ever changing which notes are found.
+
+test('the last answers are given again, older ones are computed again', function () {
+    $calls = [];
+    $upper = poznoteRememberLastAnswers(function ($text, $type = 'x') use (&$calls) {
+        $calls[] = $text;
+        return strtoupper((string)$text) . $type;
+    }, 2);
+    assertSame(['Ax', 'Bx', 'Ax', 'Bx'], [$upper('a'), $upper('b'), $upper('a'), $upper('b')]);
+    assertSame(['a', 'b'], $calls, 'two slots hold two answers');
+    assertSame('Ay', $upper('a', 'y'), 'another second argument is another question');
+    assertSame('Ax', $upper('a'), 'an answer that left its slot is still right');
+    assertSame(['x', '0x', 'x'], [$upper(null), $upper('0'), $upper('')], 'null, "0" and "" are not mixed up');
+});
+
+test('a search of several words renders each note once and finds the same notes', function () {
+    $con = searchQueryFixture();
+    $condition = poznoteBuildNoteTextCondition('deployment staging pipeline', 'all');
+    $expected = searchQueryIds($con, $condition);
+
+    $folded = 0;
+    $cleaned = 0;
+    $con->createFunction('remove_accents', poznoteRememberLastAnswers(function ($text) use (&$folded) {
+        $folded++;
+        return poznoteFoldAccents((string)$text);
+    }, 2), 1, Pdo\Sqlite::DETERMINISTIC);
+    $con->createFunction('search_clean_entry', poznoteRememberLastAnswers(function ($content, $type = 'markdown') use (&$cleaned) {
+        $cleaned++;
+        return strip_tags((string)$content);
+    }, 1), 2, Pdo\Sqlite::DETERMINISTIC);
+
+    assertSame([1, 2], $expected);
+    assertSame($expected, searchQueryIds($con, $condition));
+    assertTrue($cleaned <= 5, "five notes, $cleaned renderings");
+    assertTrue($folded <= 5 * 2 + 3 * 3, "title and body of five notes plus the words, $folded foldings");
+});

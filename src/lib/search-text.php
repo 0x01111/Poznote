@@ -61,6 +61,33 @@ function poznoteFoldAccents(string $text): string
 }
 
 /**
+ * $compute, answering again without computing when it is asked one of its
+ * last $slots questions.
+ *
+ * For the SQL functions of db_connect.php: a search asks for the same title
+ * and the same body once per word typed, one note after the other, and
+ * rendering a body is what a search spends its time on. Only the last few
+ * answers are held, never the notes of a whole account.
+ */
+function poznoteRememberLastAnswers(callable $compute, int $slots): callable
+{
+    $answers = [];
+    return static function (...$args) use ($compute, $slots, &$answers) {
+        foreach ($answers as [$askedArgs, $answer]) {
+            if ($askedArgs === $args) {
+                return $answer;
+            }
+        }
+        $answer = $compute(...$args);
+        $answers[] = [$args, $answer];
+        if (count($answers) > $slots) {
+            array_shift($answers);
+        }
+        return $answer;
+    };
+}
+
+/**
  * $html with each Excalidraw diagram replaced by $replacement, the way search
  * and snippets see a note.
  *
