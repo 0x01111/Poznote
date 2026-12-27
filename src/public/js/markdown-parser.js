@@ -1525,6 +1525,9 @@ function parseMarkdown(text) {
     // The parser's placeholders are made of NUL characters (\x00PIMG0\x00):
     // one typed in the note itself must not stand for a protected element.
     text = String(text).replace(/\x00/g, '');
+    // A file written on Windows ends its lines with \r\n, and a note read through
+    // the API still has them: the rules below look for \n alone.
+    text = text.replace(/\r\n/g, '\n');
 
     var escapeHtml = _mdEscapeHtml;
 
