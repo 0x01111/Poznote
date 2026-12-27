@@ -17,6 +17,7 @@ import { isolateHistory, redo, undo } from '@codemirror/commands'
 import { syntaxTree, forceParsing, syntaxTreeAvailable } from '@codemirror/language'
 import { LETTERED_MARKER_SOURCE, formatListMarker, liftEmptyItem, liftNestedLines, listItemOfLine, listItemOfNode, quotePrefix } from './lettered-list.js'
 import { listNumbersFilter } from './list-numbers.js'
+import { pasteListOverItem } from './list-selection.js'
 import { EditorSelection, EditorState, Prec, countColumn, findClusterBreak, findColumn, RangeSet, RangeValue, StateEffect, StateField } from '@codemirror/state'
 import { BlockType, BlockWrapper, Decoration, EditorView, ViewPlugin, WidgetType, keymap } from '@codemirror/view'
 
@@ -2013,7 +2014,12 @@ function buildLivePreviewDecorations(view, armedPair, pendingFormat) {
     const line = doc.lineAt(ranges[0].head)
     if (line.text.trim()) return null
     const separated = !!(tableNeighbourInsert(state, line.from, 'x') || quoteNeighbourInsert(state, line.from, 'x') || listNeighbourInsert(state, line.from, 'x'))
-    return { number: line.number, separated, tight: caretOnSecondEmptyLine(state, line.number) }
+    // Of the empty lines that open the note, each is a line of its own and
+    // the block under them keeps no space: the same with the caret on one of
+    // them until a letter is typed, or a click there moved the whole note
+    let opens = line.number < doc.lines
+    for (let number = line.number; opens && number >= 1; number--) opens = !doc.line(number).text.trim()
+    return { number: line.number, separated, opens, tight: opens || caretOnSecondEmptyLine(state, line.number) }
   })()
   function typedLineKind(line) {
     if (!typingLine.separated && line.number > 1) {
@@ -2101,11 +2107,11 @@ function buildLivePreviewDecorations(view, armedPair, pendingFormat) {
       const classes = []
       if (info.kind === 'blank') {
         const above = spacingNeighbour(number, -1)
-        const below = spacingNeighbour(typingLine && typingLine.tight && number === typingLine.number - 1 ? number + 1 : number, 1)
+        const below = spacingNeighbour(typingLine && typingLine.tight && !typingLine.opens && number === typingLine.number - 1 ? number + 1 : number, 1)
         // A second blank line in a row is an empty paragraph of the
         // preview (p.blank-line), and so is one before the first block
         // or after the last
-        if (!above || !below || (previous && previous.kind === 'blank')) {
+        if (!above || !below || (previous && previous.kind === 'blank') || (typingLine && typingLine.opens && number === typingLine.number + 1)) {
           classes.push('cm-live-gap-extra')
         } else {
           classes.push('cm-live-gap', 'cm-live-gap-a-' + above.kind, 'cm-live-gap-b-' + below.kind)
@@ -5942,6 +5948,41 @@ function caretOnSecondEmptyLine(state, number) {
   return !!run && run.last === run.first + 1 && number === run.last && caretEmptyLines(state, run).from === number
 }
 
+// Whether the lines on both sides of a run of empty lines are items of the
+// same kind of list, at the margin
+function listsJoin(state, run) {
+  const below = listItemOfLine(state, run.below)
+  if (!below || below.quote || below.indent) return false
+  let above = listItemAtLine(state, run.above)
+  above = above && above.item
+  while (above && listItemDepth(above)) above = above.parent.parent
+  const top = above && listItemOfNode(state, above)
+  return !!top && top.type === below.type && !top.node.getChild('Task') === !below.node.getChild('Task')
+}
+
+// Backspace on the line under a list, or a quote, that ends the note: Enter
+// left the list with two line breaks, one of them only the space under it, and
+// the first press took that one away with nothing to see.
+function leaveLinesUnderBlock(view, line) {
+  const { state } = view
+  const doc = state.doc
+  if (line.length || line.number < 3 || doc.line(line.number - 1).text.trim()) return false
+  const above = doc.line(line.number - 2)
+  if (!above.text.trim() || !/List$|^Blockquote$/.test(topBlockName(state, above)) || !isCaretBlockLine(state, above)) return false
+  for (let number = line.number + 1; number <= doc.lines; number++) {
+    if (doc.line(number).text.trim()) return false
+  }
+  // (with more empty lines under it, one of them becomes that space)
+  const to = line.number === doc.lines ? line.to : doc.line(line.number - 1).to
+  view.dispatch({
+    changes: { from: above.to, to },
+    selection: { anchor: drawnTextEdges(state, above).end },
+    userEvent: 'delete.backward',
+    scrollIntoView: true
+  })
+  return true
+}
+
 // Backspace or Delete on an empty line somebody added takes it away with the
 // empty line that kept it apart, and the caret goes to the text beside it. One
 // of the two stayed behind, with the caret on a line that is only a space.
@@ -5950,6 +5991,7 @@ function deleteEmptyLine(forward) {
     const { state } = view
     if (state.readOnly || isSyntaxRevealed() || !state.selection.main.empty || state.selection.ranges.length > 1) return false
     const line = state.doc.lineAt(state.selection.main.head)
+    if (!forward && leaveLinesUnderBlock(view, line)) return true
     const run = line.text.trim() ? null : emptyLinesAround(state, line.number)
     if (!run || run.first === run.last) return false
     const caret = caretEmptyLines(state, run)
@@ -5957,7 +5999,9 @@ function deleteEmptyLine(forward) {
     const target = forward ? run.below : run.above
     if (!isCaretBlockLine(state, target)) return false
     const from = run.above.to
-    const to = state.doc.line(run.last - run.first === 2 ? run.first + 1 : run.first).to
+    // (nothing keeps apart the two halves of a list cut in two: it is one list
+    // again, its numbers following on)
+    const to = state.doc.line(listsJoin(state, run) ? run.last : run.last - run.first === 2 ? run.first + 1 : run.first).to
     const edges = drawnTextEdges(state, target)
     view.dispatch({
       changes: { from, to },
@@ -8321,6 +8365,7 @@ export const livePreview = [
   // (filters run from the last to the first: the numbers of a list are put
   // right once the other filters have had their say)
   listNumbersFilter,
+  pasteListOverItem,
   literalTypingInput,
   richTextKeymap,
   alignedCaretFilter,
