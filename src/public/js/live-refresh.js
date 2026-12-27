@@ -1179,10 +1179,6 @@
         poll({ silent: false });
     });
 
-    window.pollLiveRefreshNow = function () {
-        poll({ silent: false });
-    };
-
     // --- hooks used by the autosave (js/notes.js, js/events-auto-save.js) ---
 
     // Server content version this tab is in sync with, or null when unknown
@@ -1318,15 +1314,6 @@
     }
 
     window.liveRefreshShowDraftBanner = showDraftRecoveryBanner;
-
-    // A short notice above the note (js/events-auto-save.js: a save that
-    // could not reach the server), leaving any change banner in place
-    window.liveRefreshShowNotice = function (noteId, text) {
-        noteId = normalizeNoteId(noteId);
-        if (noteId) {
-            showRefreshedNotice(noteId, text, true);
-        }
-    };
 
     // Reload the note on screen from the server (scroll kept), showing
     // noticeText above it once loaded. Returns false when no reload could be

@@ -398,10 +398,6 @@ function executeMoveAllFiles() {
         })
         .then(function (data) {
             if (data.success) {
-                // Update shared count if notes were shared/unshared
-                if (data.share_delta && typeof updateSharedCount === 'function') {
-                    updateSharedCount(data.share_delta);
-                }
                 // Successfully moved files - no notification needed
                 closeModal('moveFolderFilesModal');
                 // Show where the notes went, and keep them selected (#1441),

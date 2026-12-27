@@ -724,19 +724,9 @@
                     });
                 }
                 break;
-            case 'navigate-to-profile':
-                if (typeof navigateToDisplayOrSettings === 'function') {
-                    navigateToDisplayOrSettings('profile.php');
-                }
-                break;
             case 'toggle-create-menu':
                 if (typeof toggleCreateMenu === 'function') {
                     toggleCreateMenu();
-                }
-                break;
-            case 'toggle-sidebar-menu':
-                if (typeof toggleSidebarMenu === 'function') {
-                    toggleSidebarMenu(e);
                 }
                 break;
 
@@ -875,26 +865,6 @@
             case 'toggle-inline-code':
                 if (typeof toggleInlineCode === 'function') {
                     toggleInlineCode();
-                }
-                break;
-            case 'insert-excalidraw':
-                if (typeof insertExcalidrawDiagram === 'function') {
-                    insertExcalidrawDiagram();
-                }
-                break;
-            case 'toggle-emoji-picker':
-                if (typeof toggleEmojiPicker === 'function') {
-                    toggleEmojiPicker();
-                }
-                break;
-            case 'toggle-table-picker':
-                if (typeof toggleTablePicker === 'function') {
-                    toggleTablePicker(target);
-                }
-                break;
-            case 'open-note-reference-modal':
-                if (typeof openNoteReferenceModal === 'function') {
-                    openNoteReferenceModal();
                 }
                 break;
             case 'create-linked-note':
@@ -1752,8 +1722,6 @@
      * The menu itself lives in modals.php and is driven by js/utils-export-create.js.
      */
     window.toggleCreateMenu = function () {
-        closeSidebarMenu();
-
         var menu = document.getElementById('create-menu');
         var button = document.getElementById('sidebarCreateBtn');
         if (!menu || typeof window.openCreateMenu !== 'function') return;
@@ -1765,50 +1733,6 @@
         }
 
         window.openCreateMenu({ anchor: button });
-    };
-
-    /**
-     * Close the sidebar menu dropdown
-     */
-    function closeSidebarMenu() {
-        var menu = document.getElementById('sidebarMenu');
-        if (menu) {
-            menu.style.display = 'none';
-        }
-    }
-
-    /**
-     * Toggle the sidebar menu dropdown
-     */
-    window.toggleSidebarMenu = function (event) {
-        if (event) event.stopPropagation();
-
-        var menu = document.getElementById('sidebarMenu');
-        if (!menu) return;
-
-        var isVisible = menu.style.display !== 'none';
-
-        if (isVisible) {
-            menu.style.display = 'none';
-        } else {
-            // Close create menu if open
-            var createMenu = document.querySelector('.create-menu');
-            if (createMenu) {
-                createMenu.style.display = 'none';
-            }
-
-            menu.style.display = 'block';
-
-            // Close menu when clicking elsewhere
-            setTimeout(function () {
-                document.addEventListener('click', function closeSidebarMenuHandler(e) {
-                    if (!menu.contains(e.target) && !e.target.closest('.sidebar-menu-btn')) {
-                        menu.style.display = 'none';
-                        document.removeEventListener('click', closeSidebarMenuHandler);
-                    }
-                });
-            }, 10);
-        }
     };
 
     /**

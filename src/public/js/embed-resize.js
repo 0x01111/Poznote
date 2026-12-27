@@ -409,7 +409,6 @@
     }
 
     window.poznoteRefreshEmbedGrips = refreshResizeHandles;
-    window.poznoteRefreshResizeHandles = refreshResizeHandles;
 
     // Twice: the note is in the page at DOMContentLoaded, its frames may still
     // be arriving. Both passes are idempotent, and js/note-content-init.js

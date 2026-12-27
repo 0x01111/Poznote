@@ -12,13 +12,6 @@
 // ========================================
 
 /**
- * Download all notes as a ZIP file
- */
-function startDownload() {
-    window.location.href = 'api_export_entries.php';
-}
-
-/**
  * Download structured export (notes with folder structure) as a ZIP file
  * Exports the selected workspace or all workspaces if none selected
  */

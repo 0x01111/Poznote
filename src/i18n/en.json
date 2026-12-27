@@ -8,8 +8,7 @@
   },
   "markdown_syntax": {
     "menu_item": "Markdown syntax",
-    "page_title": "Markdown syntax",
-    "heading": "Markdown syntax supported by Poznote"
+    "page_title": "Markdown syntax"
   },
   "common": {
     "ok": "OK",
@@ -21,7 +20,6 @@
     "rename": "Rename",
     "move": "Move",
     "close": "Close",
-    "disable": "Disable",
     "enabled": "Enabled",
     "disabled": "Disabled",
     "not_defined": "Not defined",
@@ -29,17 +27,12 @@
     "back_to_notes": "Notes",
     "home": "Home",
     "back_to_home": "Dashboard",
-    "back_to_settings": "Back to Settings",
     "back": "Back",
     "error": "Error",
     "success": "Success",
     "warning": "Warning",
     "notification": "Notification",
     "information": "Information",
-    "caution": "Caution",
-    "tip": "Tip",
-    "important": "Important",
-    "note": "Note",
     "untitled": "Untitled",
     "access_denied": "Access Denied",
     "apply": "Apply",
@@ -65,11 +58,6 @@
     "calendar": "Calendar",
     "confirm_action": "Confirm Action",
     "confirmation": "Confirmation",
-    "date": {
-      "days_ago": "days ago",
-      "today": "Today",
-      "yesterday": "Yesterday"
-    },
     "duplicate": "Duplicate",
     "login": {
       "button": "Log in"
@@ -126,13 +114,10 @@
       "install_app": "Install Poznote as an application on your device (PWA).",
       "check_updates": "Check whether a newer version of Poznote is available.",
       "backup_export": "Download your notes, attachments and database as a backup.",
-      "restore_import": "Restore a backup or import notes into this instance.",
-      "storage_stats_user": "See how much storage your notes and attachments use.",
       "delete_account": "Permanently delete your account and all its data.",
       "login_display": "Customize the title displayed on the login page.",
       "language": "Change the language of the interface.",
       "main_font": "Choose the font used throughout the application.",
-      "markdown_font": "Choose the font used in the markdown editor.",
       "markdown_default_view_mode": "Choose whether notes open in preview, edit, live preview, rich text or split mode.",
       "markdown_new_note_view_mode": "Choose whether a new note opens in split, edit, live preview or rich text mode. With live preview or rich text, the other notes switch to that view too. On a phone a new note never opens in split mode.",
       "font_size": "Adjust the font size of notes, sidebar, code blocks, the folder path, tags, attachments and backlinks rows, the outline and the settings page.",
@@ -143,10 +128,7 @@
       "note_age_filter": "Only show notes updated within the chosen number of days.",
       "tasklist_insert_order": "Choose whether new tasks are added to the top or the bottom of task lists.",
       "diary_date_format": "Choose the date format used to title new diary entries.",
-      "show_created": "Show the creation date in the note header.",
-      "note_icons": "Show custom icons next to note titles in the list.",
       "note_color_palette": "Customize the color palette available for notes.",
-      "folder_counts": "Show the number of notes next to each folder.",
       "notes_without_folders": "Show notes without a folder after the folder list instead of before.",
       "folder_icon_opens_kanban": "A click on a folder icon in the notes list opens the folder's Kanban view instead of the icon picker. The icon can still be changed from the folder menu or from the Kanban view.",
       "folder_count_parentheses": "Show the number of notes of a folder in parentheses, like (12), instead of a small pill.",
@@ -187,7 +169,6 @@
       "orphan_scanner": "Find and clean up attachment files that no longer belong to any note.",
       "storage_stats": "See storage usage across all users of this instance.",
       "activity_log": "Review sensitive operations: account deletions, backups, restores, trash emptying and workspace deletions.",
-      "version": "Open the release notes of this version on GitHub.",
       "github": "Open the Poznote source code on GitHub.",
       "api_rest": "Show information about the Poznote REST API.",
       "website": "Open the official Poznote website.",
@@ -256,8 +237,6 @@
       "sidebar": "Sidebar",
       "note_content": "Note content",
       "diary": "Diary",
-      "other": "Other",
-      "about": "About",
       "documentation": "About"
     },
     "groups": {
@@ -288,19 +267,13 @@
       "backup_export": "Backup / Export",
       "restore_import": "Restore / Import",
       "git_sync": "Git Sync",
-      "check_updates": "Check for Updates",
       "version": "Version",
-      "api_docs": "API Documentation",
       "documentation": "Documentation GitHub",
       "discussions": "GitHub discussions",
-      "news": "Poznote Blog",
       "website": "Poznote Website",
       "tips": "Tips",
       "discord": "Discord",
-      "github_star": "Star on GitHub",
-      "guestbook": "Poznote Guestbook",
       "support": "Support Poznote",
-      "buy_me_a_coffee": "Buy me a coffee",
       "install_extension": "Install extension",
       "install_app": "Install application (PWA)",
       "custom_css": "Custom CSS path",
@@ -377,11 +350,7 @@
       "korean": "Korean",
       "japanese": "Japanese",
       "catalan": "Catalan",
-      "dutch": "Dutch",
-      "login_page": "Login page language:",
-      "saved": "Language saved",
-      "save_error": "Could not save language",
-      "reload_hint": "Reloading..."
+      "dutch": "Dutch"
     },
     "value_help": {
       "font_size_notes": "Note content",
@@ -450,7 +419,6 @@
       "name_and_target_required": "Workspace name and target required",
       "name_exists": "A workspace with this name already exists",
       "name_required": "Workspace name required",
-      "no_workspace_selected": "No workspace selected",
       "not_found": "Workspace not found",
       "source_target_must_differ": "Source and target workspaces must differ"
     },
@@ -556,7 +524,6 @@
     }
   },
   "display": {
-    "title": "Display",
     "cards": {
       "main_font": "App font",
       "markdown_font": "Markdown editor font",
@@ -577,8 +544,6 @@
       "notes_without_folders_after": "Show notes after folders",
       "folder_icon_opens_kanban": "Folder icon opens Kanban",
       "folder_count_parentheses": "Folder counts in parentheses",
-      "show_folder_actions": "Show folder actions",
-      "kanban_on_folder_click": "Open Kanban view on folder click",
       "index_icon_scale": "Index icon scaling",
       "icon_rail_scale": "Icon sidebar icon scaling",
       "note_content_width": "Note content width",
@@ -598,7 +563,6 @@
       "note_virtual_space": "Space below the note",
       "default_image_border_no_padding": "Default image border",
       "icon_sidebar_order": "Icon sidebar layout",
-      "notes_dashboard": "Notes board",
       "spellcheck_html_notes": "Spell check",
       "note_autocapitalize": "Auto-capitalisation",
       "slash_menu_trigger": "Command menu shortcut (computer)",
@@ -618,7 +582,6 @@
       "display_profiles": "Display profiles"
     },
     "badges": {
-      "font_size_default": "default ({{size}}px)",
       "note_font_size": "{{size}}px",
       "sidebar_font_size": "{{size}}px",
       "menus_font_size": "{{size}}px",
@@ -632,21 +595,11 @@
       "icon_sidebar_order_configure": "Configure",
       "slash_menu_alt_slash": "Alt + /",
       "slash_menu_slash": "/",
-      "toolbar_mode": {
-        "both": "Toolbar icons + slash command menu",
-        "full": "Toolbar only",
-        "slash": "Slash command only"
-      },
       "format_toolbar_mode_toolbar": "In the note toolbar",
       "format_toolbar_mode_floating": "Floating above the selection"
     },
     "alerts": {
       "error_saving_preference": "Error saving preference"
-    },
-    "timezone": {
-      "alerts": {
-        "update_error": "Error updating timezone"
-      }
     }
   },
   "tasklist": {
@@ -656,8 +609,6 @@
     "completed_section_one": "1 completed task",
     "completed_section_other": "{{count}} completed tasks",
     "drag_to_reorder": "Drag to reorder",
-    "add_to_top": "Add new tasks to top",
-    "add_to_bottom": "Add new tasks to bottom",
     "insert_order_top": "Top",
     "insert_order_bottom": "Bottom",
     "clear_completed": "Clear completed tasks",
@@ -670,8 +621,6 @@
     "due_remove": "Remove due date",
     "due_remove_time": "Remove time",
     "move_to_list": "Move to another list",
-    "mark_important": "Mark as important",
-    "unmark_important": "Remove important",
     "task_options": "Task options",
     "remind_me": "Remind me",
     "remind_me_hint": "A notification fires at the due date and time.",
@@ -760,7 +709,6 @@
       "characters": "Characters:",
       "words": "Words:",
       "lines": "Lines:",
-      "note_id": "Note ID:",
       "full_path": "Full Path:",
       "last_modified_from": "Last modified from:",
       "locked": "Locked:",
@@ -804,15 +752,12 @@
       "open_attachments": "Open attachments",
       "download": "Download {{filename}}",
       "open": "Open {{filename}}",
-      "copy_link": "Copy link",
       "move": "Move to another note"
     },
     "errors": {
       "select_file": "Please select a file to upload.",
       "no_note_selected": "No note selected.",
       "file_too_large": "The file is too large (max: {{maxSize}}).",
-      "http_error": "HTTP error: {{status}}",
-      "invalid_server_response": "Invalid server response.",
       "upload_failed": "Upload failed: {{error}}",
       "deletion_failed": "Deletion failed: {{error}}",
       "deletion_failed_generic": "Deletion failed.",
@@ -836,12 +781,9 @@
       "attached_one": "Attached: {{filename}}",
       "attached_many": "{{count}} files attached",
       "deleted_success": "Attachment deleted successfully",
-      "link_copied": "Link copied!",
       "moved_success": "Attachment moved to \"{{heading}}\""
     },
     "page": {
-      "title": "Manage attachments",
-      "subtitle": "Manage attachments for note:",
       "upload_section_title": "Choose a new attachment",
       "drag_drop_info": "You can drag and drop your files below:",
       "all_types_accepted": "All file types accepted (max 200 MB)",
@@ -851,8 +793,7 @@
       "preview_alt": "Preview",
       "uploaded_prefix": "Uploaded: ",
       "open_in_new_tab": "Open in new tab",
-      "pdf_label": "PDF",
-      "inline_images_hidden_notice": "Images inserted directly in the note content are still stored as attachments, but they are hidden here to avoid ambiguity."
+      "pdf_label": "PDF"
     },
     "modals": {
       "delete": {
@@ -869,21 +810,12 @@
       }
     },
     "list": {
-      "title": "Notes with attachments",
       "no_attachments": "No notes with attachments yet.",
-      "back_to_notes": "Notes",
-      "manage_attachments": "Manage attachments",
-      "attachment_count_singular": "1 attachment",
-      "attachment_count_plural": "{{count}} attachments",
-      "hint": "Add attachments to your notes using the paperclip button in the toolbar.",
       "filter_placeholder": "Filter by note title or attachment name...",
       "no_filter_results": "No notes match your search.",
       "show_thumbnails": "Show thumbnails in this list",
-      "show_inline_images": "Also show images already visible in the note content",
       "all_file_types": "All types",
       "file_type_filter": "Filter by file type",
-      "grid_view": "Grid view",
-      "list_view": "List view",
       "pager_status": "Page {{page}} of {{pages}}, {{total}} attachments"
     },
     "context_menu": {
@@ -950,17 +882,13 @@
       "backup_hint": "<strong>Settings > Backup</strong>",
       "current_version": "Current version:",
       "latest_available": "Latest available:",
-      "release_notes_button": "View release notes",
-      "self_hosted": "Self-Hosted Instructions",
-      "cloud": "Cloud Instructions"
+      "release_notes_button": "View release notes"
     },
     "update_check": {
       "title": "Checking for Updates...",
       "status": "Please wait while we check for updates..."
     },
     "login_display": {
-      "title": "Login display name",
-      "description": "Set the name shown on the login screen.",
       "placeholder": "Display name"
     },
     "custom_css": {
@@ -975,9 +903,7 @@
       "pending_replace": "Replaced on save",
       "delete_confirm": "Delete {{name}}? The file is removed from your data volume.",
       "upload": "Upload CSS file",
-      "validation": "Please select a CSS file.",
-      "placeholder": "custom.css",
-      "hint": "Docker users: place the file in your data/css/ volume folder (e.g. data/css/custom.css). Otherwise it is loaded from css/custom.css inside the image."
+      "validation": "Please select a CSS file."
     },
     "theme_list": {
       "title": "Theme list",
@@ -1030,13 +956,11 @@
       "code_block_delete": "Code block delete button",
       "share_restrict_users": "Share: restrict to specific users",
       "share_protocol_toggle": "Share: HTTPS toggle",
-      "share_shared_with_me": "Share: \"Shared with me\"",
       "filter_placeholder": "Filter items...",
       "no_results": "No matching items found.",
       "show_unchecked_only": "Show only unchecked items",
       "no_unchecked_results": "No unchecked items.",
       "sections": {
-        "home_cards": "Dashboard Cards",
         "create_cards": "Create Cards",
         "settings_cards": "Settings Cards",
         "toolbar": "Toolbar",
@@ -1079,7 +1003,6 @@
       "note_actions_hint": "Items of the ⋮ menu on each note in the sidebar. Unchecking them all hides the menu button.",
       "theme_toggle": "Theme toggle",
       "panel_title": "Element visibility",
-      "panel_button": "Customize the interface",
       "panel_hint": "Only the elements of this page are listed. Hide or show any element by checking or unchecking below.",
       "panel_all_options": "All options",
       "panel_saving": "Saving…",
@@ -1125,15 +1048,10 @@
       "add_divider": "Add separator",
       "remove_divider": "Remove separator"
     },
-    "language": {
-      "title": "Language Selection",
-      "description": "Select your preferred language:"
-    },
     "input": {
       "placeholder": "Enter text"
     },
     "main_font": {
-      "title": "App font",
       "description": "Choose the main interface font. Fonts other than Inter use the fonts installed on your device.",
       "options": {
         "inter": "Inter (default)",
@@ -1141,7 +1059,6 @@
       }
     },
     "markdown_font": {
-      "title": "Markdown editor font",
       "description": "Font used while editing a note. The rendered preview keeps the app font. Fonts use those installed on your device.",
       "options": {
         "inherit": "App font (default)",
@@ -1160,8 +1077,6 @@
       "backlinks_label": "Backlinks (px):",
       "outline_label": "Outline (px):",
       "settings_label": "Settings page (px):",
-      "default_value": "{{size}} px is the Default value",
-      "preview": "Preview",
       "reset": "Reset to defaults",
       "help": {
         "note": "The text of the notes, in the editor and the preview.",
@@ -1177,15 +1092,7 @@
       }
     },
     "note_width": {
-      "title": "Note Content Width",
-      "description": "Select the maximum width for your notes content, as a percentage of the note column (100 = full width):",
-      "label": "Maximum width (%):",
-      "full_width": "Full Width",
-      "default_value": "{{width}} % is the default value"
-    },
-    "index_icon_scale": {
-      "title": "Index icon scaling",
-      "description": "Adjust the size of icons on the index page (scale factor):"
+      "full_width": "Full Width"
     },
     "confirm": {
       "title": "Confirm Action",
@@ -1197,7 +1104,6 @@
       "new_title": "New Folder",
       "new_placeholder": "New folder name",
       "new_subfolder_placeholder": "New subfolder name",
-      "create": "Create",
       "rename_title": "Rename Folder",
       "rename_placeholder": "New folder name",
       "delete_title": "Delete Folder",
@@ -1205,7 +1111,6 @@
       "change_folder": "Change folder",
       "move_prefix": "Move",
       "move_suffix": "to:",
-      "move_prompt": "Move \"{{title}}\" to:",
       "no_folder": "No folder"
     },
     "move_note_folder": {
@@ -1243,7 +1148,6 @@
       "prompt_suffix": "into:",
       "select_target": "Select parent folder...",
       "root": "Root (Top Level)",
-      "hint": "This will move the folder and all its notes as a subfolder. Select \"Root\" to move it to the top level.",
       "move": "Move Folder",
       "workspace": "Target Workspace",
       "parent": "Target Parent Folder"
@@ -1266,8 +1170,6 @@
       "edit_profile_button": "Edit Profile"
     },
     "create": {
-      "title_in_folder": "Create in {{folder}}",
-      "folder_fallback": "folder",
       "markdown": {
         "title": "Note"
       },
@@ -1275,9 +1177,7 @@
         "title": "Task List"
       },
       "linked": {
-        "title": "Shortcut",
         "default_heading": "{{note}}",
-        "success": "Shortcut created successfully",
         "error": "Error creating shortcut"
       },
       "subfolder": {
@@ -1288,26 +1188,15 @@
       }
     },
     "folder_icon": {
-      "title": "Change Folder Icon",
       "default_icon": "Set default icon",
-      "reset": "Restore default behavior",
       "search_placeholder": "Search icons...",
       "default_color": "Default",
       "apply_to_folder_title": "Apply the color to the folder title",
       "apply_to_note_title": "Apply the color to the note title"
     },
-    "linked_selector": {
-      "title": "Create a Shortcut from a Note",
-      "description": "Create a shortcut from a note so you can reference it from another folder.",
-      "search_placeholder": "Search notes...",
-      "recent_label": "Recent notes"
-    },
     "linked_folder_selector": {
       "title": "Choose Folder for Shortcut",
-      "description": "Select the folder where the shortcut will be created:",
-      "search_label": "Filter folders",
       "search_placeholder": "Search folders...",
-      "folder_label": "Destination folder",
       "root": "Root (No folder)"
     },
     "delete_linked_note": {
@@ -1420,8 +1309,6 @@
       }
     },
     "timezone": {
-      "title": "Timezone",
-      "description": "Select your timezone:",
       "groups": {
         "europe": "Europe",
         "america": "America",
@@ -1443,7 +1330,6 @@
         "custom": "Custom"
       },
       "custom_placeholder": "YYYY-MM-DD HH:mm:ss",
-      "custom_hint": "Tokens: YYYY, MMMM, MMM, MM, dddd, ddd, DD, D, HH, h, hh, mm, ss, A",
       "custom_invalid": "Enter a valid custom format.",
       "tokens_title": "Tokens:",
       "tokens": {
@@ -1464,12 +1350,9 @@
       }
     },
     "markdown_default_view_mode": {
-      "title": "Default view mode",
-      "description": "Choose how notes open:",
       "options": {
         "preview": "Preview",
         "edit": "Edit",
-        "split": "Split (editor and preview side by side)",
         "split_short": "Split",
         "last": "Last used mode",
         "live": "Live preview",
@@ -1490,7 +1373,6 @@
         "custom": "Custom"
       },
       "custom_placeholder": "DD MMMM YYYY",
-      "custom_hint": "Tokens: YYYY, YY, MMMM, MMM, MM, dddd, ddd, DD, D. A year, a month and a day are required.",
       "custom_invalid": "Enter a valid custom format, with a year, a month and a day.",
       "hint": "Existing entries keep their title and stay linked to their day.",
       "tokens_title": "Tokens:",
@@ -1538,7 +1420,6 @@
         "unit": "days, one automatic revision per day",
         "safety_unit": "safety revisions"
       },
-      "badge": "{{count}} days per note",
       "badge_with_safety": "{{count}} days, {{safety}} safety per note",
       "warning_title": "Revisions only store the note text. Attachments and images are never copied.",
       "warning": "Attachments and images are kept on disk even after you remove them from a note, as long as one of its revisions still contains them. They are only freed when the last revision containing them is deleted or expires (after {{days}} days at most) or when the note is permanently deleted."
@@ -1657,13 +1538,8 @@
       "tags": "Tags",
       "favorites": "Favorites",
       "recent": "Recent notes",
-      "public": "Shared",
       "attachments": "Attachments",
       "no_folder": "No folder"
-    },
-    "favorites": {
-      "empty": "No favorite notes yet.",
-      "filter_placeholder": "Filter by title or folder name..."
     },
     "drop_zone": {
       "remove_from_folder": "Drop here to remove from folder"
@@ -1720,7 +1596,6 @@
       "cut_note": "Cut",
       "paste_note": "Paste here",
       "enter_note_name": "Please enter a note title",
-      "attachments": "Attachments",
       "keep_offline": "Keep offline",
       "stop_offline": "Stop keeping offline",
       "available_offline": "Available offline in this browser",
@@ -1782,7 +1657,6 @@
     "custom": "Custom color",
     "remove": "Remove color",
     "apply_error": "Could not update the note color.",
-    "filter": "Filter by color",
     "filter_all": "All notes",
     "filter_any": "Any color",
     "filter_none": "No color",
@@ -1825,7 +1699,6 @@
     "tags_placeholder": "tag1, tag2",
     "move": "Move",
     "applying": "Applying...",
-    "selected": "selected",
     "select_all": "Select all visible",
     "deselect_all": "Deselect all",
     "move_to": "Move to...",
@@ -1846,9 +1719,7 @@
   "update": {
     "new_available": "🎉 New update available!",
     "new_version_available": "If you manage this installation yourself, follow the instructions on GitHub <a href=\"https://github.com/timothepoznanski/poznote#update-application\" target=\"_blank\">here</a> to update. Otherwise, your hosting provider has to perform the update.",
-    "description": "Your data will be preserved during the update.",
     "up_to_date": "✅ Poznote is up to date",
-    "error_loading_version": "Error loading version",
     "error_getting_version": "Error getting version"
   },
   "slash_menu": {
@@ -1869,14 +1740,12 @@
     "align_center": "Center",
     "align_right": "Right",
     "align_justify": "Justify",
-    "red": "Red",
     "bold": "Bold",
     "italic": "Italic",
     "highlight": "Highlight",
     "strikethrough": "Strikethrough",
     "code": "Code",
     "inline_code": "Inline code",
-    "code_block_normal": "Normal block",
     "code_block": "Code block",
     "list": "List",
     "bullet_list": "Bullet list",
@@ -1932,9 +1801,6 @@
     "toggle": "Toggle",
     "toggle_placeholder": "Toggle",
     "toggle_content_placeholder": "Write inside the toggle here…",
-    "code_block_placeholder_before": "Write text here…",
-    "code_block_placeholder_after": "Write text here…",
-    "youtube_video": "YouTube video",
     "youtube_modal_title": "Insert YouTube Video",
     "youtube_url_label": "YouTube URL or Video ID:",
     "youtube_url_prompt": "Enter YouTube video URL or ID:",
@@ -1943,7 +1809,6 @@
     "youtube_invalid_url": "Invalid YouTube URL",
     "mp4_video": "MP4 video",
     "mp4_uploading": "Uploading video...",
-    "mp4_upload_success": "Video uploaded successfully!",
     "mp4_no_note": "No note selected",
     "mp4_invalid_file": "Please select an MP4 video.",
     "mp4_upload_failed": "Upload failed: {{error}}",
@@ -2002,31 +1867,15 @@
     "git_file": "File from a Git repository"
   },
   "api": {
-    "settings": {
-      "key_required": "key required",
-      "invalid_action": "invalid action",
-      "internal_error": "internal error"
-    },
     "errors": {
       "workspace_not_found": "Workspace not found",
       "folder_not_found": "Folder not found",
       "note_quota_reached": "Note limit reached: this instance allows at most {{max}} notes for this user (trash included).",
       "storage_quota_reached": "Storage limit reached: this instance allows at most {{max}} MB of storage for this user.",
-      "linked_note_already_exists": "A shortcut already exists for this note",
-      "method_not_allowed": "Method not allowed",
-      "invalid_action": "Invalid action",
-      "internal_server_error": "Internal server error",
-      "duplicate_title_in_folder": "Another note with the same title exists in this folder.",
-      "note_id_required": "note_id required",
       "note_not_found": "Note not found",
-      "invalid_custom_token": "Invalid custom link.\n\nAllowed:\n\nletters, numbers, -, _, . (4-128 chars)",
-      "token_already_in_use": "Custom link already in use",
-      "no_token_generated": "No link generated",
-      "server_error": "Server error: {{error}}",
       "storage_s3_quota_reached": "S3 storage limit reached: this instance allows at most {{max}} MB of S3 storage for this user.",
       "backups_s3_quota_reached": "S3 backups limit reached: this instance allows at most {{max}} MB of backup archives for this user.",
       "cannot_delete_last_workspace": "Cannot delete the last workspace",
-      "workspace_required": "Workspace is required",
       "attachment_not_found": "Attachment not found",
       "attachment_move_same_note": "This attachment is already on that note",
       "attachment_move_target_not_found": "The note to move it to was not found",
@@ -2034,11 +1883,7 @@
     }
   },
   "ui": {
-    "login_display": {
-      "prompt": "Login display name (empty to clear):"
-    },
     "alerts": {
-      "saved": "Saved",
       "save_error": "Save error",
       "network_error": "Network error",
       "request_failed": "The request failed"
@@ -2053,8 +1898,7 @@
       "lavender": "Lavender",
       "sepia": "Sepia",
       "terminal": "Terminal"
-    },
-    "choose": "Choose a theme"
+    }
   },
   "table": {
     "context_menu": {
@@ -2108,19 +1952,14 @@
     },
     "errors": {
       "create_task_list": "Error creating task list",
-      "create_task_list_prefix": "Error creating task list: ",
-      "create_markdown_note": "Error creating note",
-      "create_markdown_note_prefix": "Error creating note: ",
-      "conversion_failed_prefix": "Conversion error: {{error}}"
+      "create_markdown_note": "Error creating note"
     },
     "toolbar": {
       "favorite_add": "Add to favorites",
       "favorite_remove": "Remove from favorites",
-      "public_note": "Share note",
       "attachments_with_count": "Attachments ({{count}})",
       "menu_actions": "Menu actions",
       "note_width": "Note width",
-      "note_width_current": "Note width: {{width}}",
       "note_width_default": "Default ({{width}})",
       "split_width": "Split view width",
       "split_resize": "Drag to resize the panes",
@@ -2145,10 +1984,8 @@
     },
     "public_modal": {
       "title": "Shared URL",
-      "renew": "Renew",
       "renew_token": "Renew link",
       "manage": "Edit",
-      "custom_token": "Custom link (optional)",
       "custom_token_placeholder": "my-custom-link-1",
       "indexable": "Allow indexing by search engines",
       "indexable_mobile": "Allow indexing",
@@ -2227,10 +2064,6 @@
       "preview_mode_hint": "You are in preview mode. Switch to edit mode using the button in the toolbar to start writing markdown.",
       "split_preview_placeholder": "Preview will appear here as you type..."
     },
-    "panes": {
-      "edit": "Edit",
-      "preview": "Preview"
-    },
     "images": {
       "delete_confirm": {
         "title": "Delete image",
@@ -2253,15 +2086,6 @@
     "colors": {
       "none": "None"
     },
-    "font_size": {
-      "very_small": "Very small",
-      "small": "Small",
-      "normal": "Normal",
-      "large": "Large",
-      "very_large": "Very large",
-      "huge": "Huge",
-      "giant": "Giant"
-    },
     "table_picker": {
       "title": "Insert table",
       "rows_placeholder": "Rows",
@@ -2279,21 +2103,15 @@
       "highlight": "Highlight",
       "bullet_list": "Bullet list",
       "numbered_list": "Numbered list",
-      "font_size": "Font size",
       "code_block": "Code block",
       "inline_code": "Inline code",
       "clear_formatting": "Clear formatting",
-      "insert_excalidraw": "Insert Excalidraw diagram",
-      "insert_emoji": "Insert emoji",
-      "insert_table": "Insert table",
       "toggle_checklist": "Toggle checklist",
       "remove_checklist": "Remove checkboxes",
-      "add_separator": "Add separator",
       "insert_note_reference": "Insert note reference",
       "open_in_new_tab": "Open in a tab",
       "create_linked_note": "Create shortcut",
       "search_replace": "Search and replace",
-      "split_view": "Toggle split view",
       "view_cycle_live": "Switch to live preview",
       "view_cycle_rich": "Switch to rich text",
       "view_cycle_split": "Switch to split view",
@@ -2366,9 +2184,6 @@
     }
   },
   "backup_export": {
-    "page": {
-      "title": "Backup / Export"
-    },
     "common": {
       "all_workspaces": "all workspaces",
       "skip_s3_attachments": "Do not include S3 attachments in the zip (lighter archive)",
@@ -2466,24 +2281,18 @@
     }
   },
   "login": {
-    "page": {
-      "title": "Login"
-    },
     "redirecting": "Redirecting...",
     "show_password": "Show password",
     "hide_password": "Hide password",
     "admin_warning": "Please log in with the username <code>{{username}}</code> and the password <code>admin</code>. Once logged in, change your password immediately in the settings. You can also change your username.",
     "fields": {
-      "username": "Username",
       "username_or_email": "Username or Email",
-      "password": "Password",
-      "profile": "Select your profile"
+      "password": "Password"
     },
     "remember_me": "Remember me for {{days}} days",
     "remember_me_one": "Remember me for 1 day",
     "button": "Login",
     "oidc_other_account": "Sign in with another account",
-    "no_profiles": "No user profiles available. Please contact the administrator.",
     "errors": {
       "invalid_credentials": "Incorrect username or password.",
       "oidc_disabled": "Your account has been disabled by an administrator. Please contact them for more information.",
@@ -2529,15 +2338,7 @@
     "idle_signed_out": "You were signed out automatically after a period of inactivity. Sign in again to get back to where you were."
   },
   "restore_import": {
-    "page": {
-      "title": "Restore / Import"
-    },
-    "advanced": {
-      "show": "Show Advanced Import Options",
-      "hide": "Hide Advanced Import Options"
-    },
     "messages": {
-      "database_restored": "Database restored successfully!",
       "complete_backup_restored": "{{message}}",
       "notes_imported": "Imported {{count}} note(s) into workspace \"{{workspace}}\", folder \"{{folder}}\".",
       "attachments_imported": "{{message}}",
@@ -2565,9 +2366,6 @@
     "errors": {
       "complete_restore_form_not_found": "Complete restore form not found. Please try again.",
       "form_not_found": "Form not found. Please try again.",
-      "select_backup_first": "Please select a backup file first.",
-      "restore_error": "Restore error: {{error}}",
-      "no_backup_file_or_upload": "No backup file provided or upload error.",
       "complete_restore_error": "Complete restore error: {{error}}{{message}}",
       "no_complete_backup_file_or_upload": "No complete backup file provided or upload error.",
       "import_error": "Import error: {{error}}",
@@ -2607,16 +2405,12 @@
       "no_backup_found_hint": "Please run the docker cp command first.",
       "completed_successfully_prefix": "Direct file copy restoration completed successfully!",
       "failed_prefix": "Direct file copy restoration failed:",
-      "backup_not_found_for_restoration": "Backup file not found for restoration.",
-      "buttons": {
-        "yes_restore_direct_copy": "Yes, Restore from direct copy"
-      }
+      "backup_not_found_for_restoration": "Backup file not found for restoration."
     },
     "individual_notes": {
       "default_title_with_date": "Imported note {{date}}",
       "file_count_one": "1 note",
       "file_count_many": "{{count}} notes",
-      "summary": "This will import {{fileText}} into Poznote workspace without assigning them to a folder.",
       "errors": {
         "too_many_files": "Too many files selected. Maximum allowed: {{max}}. You selected: {{count}}.",
         "workspace_not_found": "Workspace does not exist",
@@ -2660,14 +2454,11 @@
         "workspace": "Destination workspace",
         "loading": "Loading...",
         "folder": "Destination folder",
-        "optional": "optional",
         "frontmatter_warning": "A folder key in the front matter of a Markdown file takes precedence over the destination folder. That folder must already exist, otherwise the note is created at the root of the workspace.",
         "zip_folders_description": "If your ZIP contains folders, they will be automatically created as folders in Poznote, preserving their hierarchy (subfolders included).",
         "no_folder": "No folder (root level)",
         "select_files": "Select files",
         "supported_formats": "Supported: .html, .md, .markdown, .txt, .json, .zip",
-        "description_html": "Import individual HTML, Markdown, text or JSON files, or a ZIP archive containing multiple files.<br><br>Title will be automatically created from filename (without extension), unless a title key is defined in a front matter for MD files.<br><br><strong>Tasklists:</strong> .json files containing tasks arrays and .md files with checkbox syntax (- [ ] or - [x]) are automatically imported as tasklists.",
-        "helper": "You can select multiple files at once (Maximum 50 files). Supported formats: .html, .md, .markdown, .txt, .json",
         "dropzone_title": "Drop files here or click to browse",
         "clear_selection": "Remove the selection",
         "selected_count": "{{count}} files selected",
@@ -2750,10 +2541,6 @@
       "ok": "OK",
       "no_zip_selected_title": "No ZIP file selected",
       "no_zip_selected_restore": "Please select a complete backup ZIP file before proceeding with restore.",
-      "no_zip_selected_notes": "Please select a ZIP file containing notes before proceeding with import.",
-      "no_zip_selected_attachments": "Please select a ZIP file containing attachments before proceeding with import.",
-      "no_sql_selected_title": "No SQL file selected",
-      "no_sql_selected_body": "Please select a SQL file before proceeding with database import.",
       "no_files_selected_title": "No files selected",
       "no_files_selected_body": "Please select one or more HTML or Markdown files before proceeding with import.",
       "too_many_files_title": "Too many files selected",
@@ -2814,122 +2601,13 @@
       "summary": "{{imported}} note(s) imported, {{updated}} updated."
     }
   },
-  "markdown_guide": {
-    "page_title": "Markdown Guide",
-    "title": "Markdown Guide",
-    "toc": {
-      "label": "Table of Contents",
-      "title": "Table of Contents"
-    },
-    "common": {
-      "syntax": "Syntax",
-      "result": "Result"
-    },
-    "sections": {
-      "headers": {
-        "title": "Headers",
-        "heading1": "Header 1",
-        "heading2": "Header 2",
-        "heading3": "Header 3"
-      },
-      "text_formatting": {
-        "title": "Text formatting",
-        "bold": "bold text",
-        "italic": "italic text",
-        "strikethrough": "strikethrough",
-        "inline_code": "inline code"
-      },
-      "unordered_lists": {
-        "title": "Unordered lists",
-        "item_one": "Item one",
-        "item_two": "Item two",
-        "nested_item": "Nested item"
-      },
-      "ordered_lists": {
-        "title": "Ordered lists",
-        "first": "First",
-        "second": "Second",
-        "third": "Third"
-      },
-      "checkboxes": {
-        "title": "Checkboxes",
-        "unchecked_note": "Unchecked item (only one space!)",
-        "unchecked": "Unchecked item",
-        "checked": "Checked item"
-      },
-      "images": {
-        "title": "Images",
-        "alt_text": "Alt text",
-        "preview": "(image preview)"
-      },
-      "urls": {
-        "title": "URLs",
-        "link_text": "Link text"
-      },
-      "code_blocks": {
-        "title": "Code blocks"
-      },
-      "quotes": {
-        "title": "Quotes",
-        "quote_text": "This is a quote",
-        "quote_line2": "spanning two lines"
-      },
-      "line_breaks": {
-        "title": "Line breaks",
-        "description": "A single line break in edit mode creates a line break in preview.",
-        "first_line": "First line",
-        "second_line": "Second line"
-      },
-      "horizontal_rule": {
-        "title": "Horizontal rule"
-      },
-      "tables": {
-        "title": "Tables",
-        "col_name": "Name",
-        "col_value": "Value"
-      },
-      "math": {
-        "title": "Math Equations",
-        "inline": {
-          "title": "Inline Equations"
-        },
-        "block": {
-          "title": "Block Equations"
-        },
-        "examples": {
-          "title": "More Examples"
-        }
-      },
-      "mermaid": {
-        "title": "Mermaid Diagrams",
-        "node_a": "Write Markdown",
-        "node_b": "Need a diagram?",
-        "node_c": "Use Mermaid",
-        "node_d": "Keep writing",
-        "edge_yes": "Yes",
-        "edge_no": "No"
-      }
-    }
-  },
   "public": {
-    "button": "Shared Notes",
-    "view_public_notes": "View shared notes",
-    "page": {
-      "title": "Shared Notes",
-      "no_public_notes": "No shared notes yet.",
-      "public_hint": "Share a note by clicking the cloud button in note toolbar."
-    },
     "filter_placeholder": "Filter by name or link...",
     "no_filter_results": "No items match your search.",
-    "filter_all": "All",
-    "filter_notes": "Notes",
-    "filter_folders": "Folders",
     "sort_label": "Sort shares",
     "sort_name": "Sort by name",
     "sort_updated": "Sort by last edit",
     "sort_shared": "Sort by share date",
-    "no_shared_notes": "No shared notes yet.",
-    "no_shared_folders": "No shared folders yet.",
     "no_shares": "No shares yet.",
     "no_shares_hint": "Sharing gives a note or a folder a link that opens in any browser, without a Poznote account.",
     "no_shares_note": "To share a note, open it and click {{icon}} in its toolbar, or choose \"{{share}}\" in its menu in the sidebar.",
@@ -2939,7 +2617,6 @@
     "no_shares_list": "The shares of this workspace will be listed here, along with what other users share with you.",
     "restrict_users": "Restrict to users",
     "restrict_users_mobile": "Restrict",
-    "restrict_users_placeholder": "Select users...",
     "restricted_badge": "Restricted",
     "restricted_help": "When restricted, only the listed users can access this share after logging in.",
     "disabled_badge": "Inaccessible",
@@ -2983,13 +2660,9 @@
     },
     "no_users_found": "No other users found",
     "users_loading": "Loading users...",
-    "shared_with_me": "Shared with me",
     "shared_by": "Shared by",
-    "no_shared_with_me": "Nothing has been shared with you yet.",
-    "tree_tools": "Folder tree",
     "expand_all": "Expand all",
     "collapse_all": "Collapse all",
-    "tree_search_hint": "Search results are shown expanded automatically.",
     "expand_folder": "Expand folder",
     "collapse_folder": "Collapse folder",
     "login_required_title": "Login Required",
@@ -2998,10 +2671,6 @@
     "access_denied_message": "You do not have permission to view this content.",
     "table": {
       "name": "Name",
-      "note": "Note",
-      "path": "Path / Folder",
-      "url": "Shared URL",
-      "folder": "Folder",
       "token": "Link",
       "actions": "Actions"
     },
@@ -3012,18 +2681,10 @@
       "url_copied": "URL copied!",
       "revoke": "Revoke"
     },
-    "direct_share": "Shared note",
     "via_folder": "Shared via folder",
-    "shared_folder_title": "Shared Folder",
     "note_shared_through_folder": "Note shared through a parent folder",
     "folder_shared_through_parent": "Folder shared through parent folder",
     "token_help": "The custom link is the unique part you choose in the public URL. For example, using project-2026 gives https://your-domain.example/project-2026 for a note, or https://your-domain.example/folder/project-2026 for a folder.",
-    "indexable": "Indexable",
-    "password_protected": "Password protected",
-    "add_password_title": "Add password protection",
-    "change_password_title": "Change password",
-    "password_remove_hint": "Leave empty to remove password protection.",
-    "enter_new_password": "Enter a new password",
     "protection": {
       "title": "Password Protected",
       "note_heading": "Password Protected",
@@ -3074,22 +2735,11 @@
   "kanban": {
     "uncategorized": "Uncategorized",
     "actions": {
-      "enable": "Enable Kanban view",
-      "disable": "Disable Kanban view",
       "open": "Open Kanban view"
     },
     "add_column": "Add column",
     "new_column_title": "New Column",
     "new_column_placeholder": "Column name",
-    "notifications": {
-      "activated_title": "Kanban view enabled",
-      "activated_message": "This folder is now in Kanban mode. Click its icon to open the board."
-    },
-    "list": {
-      "filter_placeholder": "Filter by board name...",
-      "no_boards": "No Kanban boards yet.",
-      "hint": "Enable Kanban view on a folder to see it here."
-    },
     "completed": {
       "show": "Show completed",
       "hide": "Hide completed",
@@ -3122,8 +2772,6 @@
     }
   },
   "sidebar": {
-    "display": "Display",
-    "home": "Dashboard",
     "settings": "Settings",
     "create": "Create",
     "expand_all_folders": "Expand all folders",
@@ -3136,8 +2784,7 @@
       "title": "Other accounts",
       "error": "Could not load the notes of this account",
       "empty": "No notes",
-      "open": "Open this account",
-      "view_here": "Show in a tab, without switching account"
+      "open": "Open this account"
     },
     "show_offline_dots": "Show offline dots",
     "hide_offline_dots": "Hide offline dots",
@@ -3183,19 +2830,9 @@
     }
   },
   "home": {
-    "title": "Dashboard",
-    "dashboard": "Dashboard",
     "folders": "Folders",
-    "shared_notes": "Shared Notes",
-    "shared_folders": "Shared Folders",
     "shares": "Shares",
-    "kanban": "Kanban",
-    "note": "note",
-    "notes": "notes",
-    "support_poznote": "Support Poznote",
-    "version": "Version",
     "filter_placeholder": "Filter...",
-    "no_filter_results": "No results found.",
     "graph": "Graph"
   },
   "search": {
@@ -3604,25 +3241,16 @@
     "warning": "Do not rely on this feature as your sole backup.\nRegularly export your data using the backup feature in Settings.",
     "confirm_push": "Push all notes and attachments to {{provider}}? Existing files will be updated and files no longer in Poznote will be removed from the repository.",
     "confirm_pull": "Pull all notes and attachments from {{provider}}? Local data will be overwritten with the remote version. Notes not found on {{provider}} will be moved to trash.",
-    "confirm_auto_pull": "A new session started. Do you want to pull changes from {{provider}}?",
     "confirm_auto_pull_warning": "A new session started. Do you want to pull changes from {{provider}}?\n\nLocal notes not found on {{provider}} will be moved to trash.",
-    "auto_pull_complete": "Git pull complete. Refreshing page...",
-    "auto_pull_no_changes": "Git pull complete. No changes found.",
-    "pulling": "Pulling changes...",
     "starting": "Syncing...",
     "completed": "Completed!",
     "config": {
-      "title": "Configuration",
       "status": "Status",
       "repository": "Repository",
       "branch": "Branch",
-      "mode": "Sync Mode",
       "token": "Access Token",
       "token_set": "Configured",
-      "token_missing": "Not configured",
       "not_configured": "Not configured",
-      "not_configured_yet": "To configure",
-      "hint": "{{provider}} sync is disabled. An administrator can enable it in Settings > Admin Tools.",
       "hint_enable": "Git sync is disabled. An administrator can enable it in Settings > Admin Tools.",
       "provider": "Provider",
       "api_base": "API Base URL",
@@ -3639,31 +3267,14 @@
       "saving": "Configuration saved"
     },
     "test": {
-      "title": "Test Connection",
       "button": "Test Connection"
     },
-    "last_sync": {
-      "title": "Last Synchronization",
-      "action": "Action",
-      "time": "Time",
-      "pushed": "Pushed",
-      "pulled": "Pulled",
-      "notes": "notes"
-    },
     "actions": {
-      "title": "Sync Actions",
-      "workspace": "Workspace: {{workspace}}",
-      "target_workspace": "Target Workspace",
-      "all_workspaces": "All workspaces",
       "home_hint": "Push and Pull can be done from home sidebar",
       "push": {
-        "title": "Push to {{provider}}",
-        "description": "Exports all your notes and attachments to {{provider}} as flat files. Updates existing files and removes files that no longer exist in Poznote.",
         "button": "Push"
       },
       "pull": {
-        "title": "Pull from {{provider}}",
-        "description": "Imports all notes and attachments from {{provider}}. Overwrites local content and moves to trash any notes not present in the repository.",
         "button": "Pull"
       }
     },
@@ -3686,15 +3297,6 @@
       "show_changes": "Only changes",
       "show_all": "Show all",
       "no_changes": "No changes found in debug."
-    },
-    "not_configured": {
-      "title": "{{provider}} Sync Not Configured",
-      "description": "To use {{provider}} synchronization, you need to configure your {{provider}} credentials in the .env file.",
-      "steps_title": "Setup Instructions",
-      "step1": "Create a {{provider}} Personal Access Token at with 'repo' scope",
-      "step2": "Create a {{provider}} repository (public or private) for your notes",
-      "step3": "Add the configuration to your .env file",
-      "step4": "Restart the application for changes to take effect"
     }
   },
   "sort": {
@@ -3772,8 +3374,6 @@
     }
   },
   "workspace_menu": {
-    "acting_as": " (acting as {{user}})",
-    "workspaces": "Workspaces",
     "logout": "Logout"
   },
   "page_title": {
@@ -3788,27 +3388,17 @@
       "scan_button": "Scan for orphans",
       "delete_button": "Delete orphans",
       "delete_confirm": "Are you sure you want to permanently delete these files?",
-      "table_user_id": "User ID",
       "table_total_files": "Total Files",
-      "table_orphans_found": "Orphans Found",
       "table_details": "Files",
-      "orphans_label": "orphans",
       "deleted_files": "Deleted {{count}} files",
       "table_user_id_short": "User",
       "table_orphans_found_short": "Orphans",
-      "view_files": "View {{count}} files",
-      "modal_title": "Orphan Files",
-      "modal_title_user": "Orphan Files - User",
-      "files_label": "files"
+      "view_files": "View {{count}} files"
     },
     "storage_stats": {
       "title": "Storage statistics",
       "description": "Number of notes and disk space used by each account.",
       "quota_click_tip": "Tip: click a quota value in the table to change it for that account.",
-      "user_description": "Number of notes and disk space used by your account.",
-      "user_s3_notice": "Attachments are stored in S3 storage rather than locally, as configured by the administrator.",
-      "db_help": "The database stores your settings and the raw text of your notes, used for fast search.",
-      "files_help": "The files are the contents of your notes.",
       "table_id": "ID",
       "table_account": "Account",
       "table_notes": "Notes",
@@ -4005,7 +3595,6 @@
     }
   },
   "backlinks": {
-    "title": "Backlinks",
     "mentions": {
       "show": "Show the text around each link",
       "hide": "Hide the text around each link",
@@ -4014,14 +3603,11 @@
     }
   },
   "multiuser": {
-    "acting_as": "acting as {{user}}",
     "admin": {
       "maintenance": {
         "title": "Rebuild Master Database",
-        "subtitle": "Restore user profiles and public sharing links",
         "description": "The main database (master.db) stores user information, their public links, and Poznote's global settings. If this file is lost or corrupted, or if some public links stop working after user folders were copied or moved by hand, this tool scans your 'data/users' folders to automatically re-register accounts, recover their real names from their personal databases, and restore all public sharing links.",
         "repair_registry": "Rebuild",
-        "repair_registry_confirm": "This will scan all user folders and rebuild the master database. Continue?",
         "repair_registry_success": "Master database rebuilt successfully:\n\n- {{scanned}} folders scanned\n- {{added}} users restored\n- {{links}} shared links rebuilt",
         "repair_registry_skipped": "- {{skipped}} shared links kept by another account",
         "repair_registry_error": "Rebuild error: {{error}}"
@@ -4048,7 +3634,6 @@
       "export_csv": "Export CSV",
       "edit_user": "Edit User",
       "filter_placeholder": "Filter users...",
-      "hide_inactive": "Hide disabled accounts",
       "pager": {
         "previous": "Previous",
         "next": "Next",
@@ -4063,7 +3648,6 @@
       "toggle_admin": "Grant or revoke administrator privileges",
       "admin_id_1_locked": "Administrator role cannot be removed from user ID 1",
       "email_usage_note": "Users can sign in with their email address instead of their username. Email addresses are also used for OIDC authentication and reminder emails when configured.",
-      "admin_note": "Use the Admin checkbox to grant or revoke administrator privileges for another user.",
       "account_access": {
         "column": "Note access",
         "title": "Note access",
@@ -4092,18 +3676,7 @@
       "password_management": {
         "manage_password": "Password",
         "reset_password": "Reset Password",
-        "set_password": "Set Password",
         "reset_to_default": "Reset to default password",
-        "modal_help": "Set a custom password for this account or reset to the default.",
-        "current_mode": "Current mode",
-        "set_help": "At least 4 characters.",
-        "reset_help": "Remove the custom password and revert to the default password for this user.",
-        "reset_confirm": "Reset password for \"{{username}}\" to the default?",
-        "set_new_password": "New password for \"{{username}}\":",
-        "reset_success": "Password reset to default.",
-        "set_success": "Password updated successfully.",
-        "status_custom": "Custom",
-        "status_default": "Default",
         "status_custom_detail": "This user uses a custom password.",
         "status_default_detail": "This user uses the default password.",
         "changed_at_prefix": "Updated:",
@@ -4192,8 +3765,7 @@
       "mismatch": "New passwords do not match",
       "too_short": "Password must be at least 4 characters",
       "incorrect_current": "Current password is incorrect"
-    },
-    "success": "Password changed successfully."
+    }
   },
   "app_passwords": {
     "status": {
@@ -4331,11 +3903,9 @@
   },
   "oidc_admin": {
     "title": "OIDC Configuration",
-    "description": "Configure OpenID Connect (SSO) authentication. Client ID and Client Secret are configured in the .env file for security.",
     "saved": "OIDC configuration saved successfully.",
     "error_saving": "Error saving some settings. Please try again.",
     "error_csrf": "Invalid form submission. Please try again.",
-    "deprecated": "Deprecated",
     "section_general": "General",
     "section_credentials": "Credentials",
     "section_advanced": "Advanced",
@@ -4345,8 +3915,6 @@
       "enabled": "Enable OIDC authentication",
       "provider_name": "Provider name",
       "issuer": "Issuer URL",
-      "client_id": "Client ID",
-      "client_secret": "Client Secret",
       "scopes": "Scopes",
       "discovery_url": "Discovery URL",
       "redirect_uri": "Redirect URI",
@@ -4359,7 +3927,6 @@
       "max_users": "Maximum number of accounts",
       "allowed_users": "Allowed users",
       "api_audience": "API JWT audience",
-      "disable_normal_login": "Disable username/password login (SSO only)",
       "disable_basic_auth": "Disable HTTP Basic Auth for API"
     },
     "hints": {
@@ -4379,7 +3946,6 @@
       "max_users_current": "Currently: {{count}} profile(s).",
       "allowed_users": "Type an email or username and press Enter to add it. Leave empty to allow all authenticated users.",
       "api_audience": "Accepted aud claim for OIDC Bearer JWT API requests. Leave empty to use the Client ID. Use commas for multiple audiences.",
-      "disable_normal_login": "When enabled, only OIDC login is available on the login page",
       "disable_normal_login_env": "To disable password login (SSO only), set POZNOTE_OIDC_DISABLE_NORMAL_LOGIN=true in your .env file.",
       "disable_normal_login_active": "(Currently active)",
       "sso_only_admin_password": "You can make this instance SSO-only by setting POZNOTE_OIDC_DISABLE_NORMAL_LOGIN=true in the .env file.",
@@ -4399,17 +3965,9 @@
     "disabled": "SMTP configuration disabled.",
     "error_saving": "Error saving SMTP configuration.",
     "error_csrf": "Invalid form submission. Please try again.",
-    "section_delivery": "Reminder email delivery",
     "section_provider": "SMTP provider",
-    "section_links": "Links",
-    "section_test": "Test",
     "security_none": "None",
-    "actions": {
-      "enable": "Enable SMTP",
-      "disable": "Disable SMTP"
-    },
     "status": {
-      "configured": "Configured",
       "not_configured": "Not configured"
     },
     "fields": {
@@ -4419,22 +3977,14 @@
       "security": "Encryption",
       "username": "Username",
       "password": "Password",
-      "clear_password": "Clear stored password",
       "from_email": "Sender email",
-      "from_name": "Sender name",
-      "app_url": "Application URL",
-      "test_recipient": "Test recipient"
+      "from_name": "Sender name"
     },
     "hints": {
-      "enabled": "When enabled, Poznote can use this SMTP provider to send emails.",
       "security_summary": "STARTTLS usually uses port 587 and upgrades to TLS after connecting. SSL/TLS is encrypted from the connection, usually on port 465. None uses no encryption.",
       "security_tls": "STARTTLS: standard connection, then upgrade to TLS, usually port 587.",
       "security_ssl": "SSL/TLS: encrypted from the connection, usually port 465.",
-      "security_none": "None: no encryption, only for a local relay or trusted network.",
-      "password_configured": "A password is configured. Leave blank to keep it.",
-      "password_empty": "No password configured.",
-      "app_url": "Used to include a direct note link in reminder emails. This value is detected automatically; edit it if your public URL is different.",
-      "test_recipient": "Use this to verify the provider before enabling the SMTP configuration."
+      "security_none": "None: no encryption, only for a local relay or trusted network."
     },
     "test": {
       "button": "Send test email",
@@ -4545,8 +4095,6 @@
     "removed": "Reminder removed",
     "repeats": "Repeats",
     "just_now": "Just now",
-    "new_notifications": "You have",
-    "notification_s": "notification(s)",
     "email": {
       "subject": "Reminder: {{note}}",
       "intro": "A reminder is due in Poznote.",
@@ -4561,13 +4109,6 @@
     },
     "modal": {
       "title": "Reminder",
-      "date_label": "Date and time",
-      "in_30min": "30 min",
-      "in_1h": "1 hour",
-      "in_3h": "3 hours",
-      "tomorrow": "Tomorrow",
-      "in_1week": "1 week",
-      "remove": "Remove reminder",
       "email_toggle": "Send me an email",
       "email_hint": "To {{email}}",
       "select_date": "Please select a date and time",
@@ -4610,7 +4151,6 @@
   "note_lock": {
     "banner": "Read only: {{user}} is currently editing this note.",
     "current_user_other_tab": "Read only: this note is already being edited in another tab or on another device by the same user.",
-    "checking": "Checking edit access...",
     "unavailable": "Read only: unable to verify edit access for this note.",
     "another_user": "another user",
     "popup_title": "Attention",
@@ -4649,7 +4189,6 @@
     "note_changed_conflict": "This note was modified outside this tab while you have unsaved changes here. The two sets of changes overlap, so they could not be merged automatically."
   },
   "dashboard": {
-    "title": "Notes board",
     "empty": "No favorite notes yet. Mark notes as favorites to pin them to this board.",
     "filter_placeholder": "Filter by title, content or tag...",
     "pin_note": "Pin to top",
@@ -4657,18 +4196,11 @@
     "pin_error": "Could not update the pinned state.",
     "reorder_error": "Could not save the card order.",
     "others_section": "Others",
-    "unpin": "Remove from favorites",
-    "no_folder": "Other notes",
-    "toggle_all": "Show all notes",
-    "toggle_favorites": "Show favorites only",
     "view": {
-      "button": "View",
-      "size": "Card size",
       "size_small": "Small",
       "size_medium": "Medium",
       "size_large": "Large",
       "size_wide": "Wide",
-      "layout": "Layout",
       "layout_grid": "Grid",
       "layout_list": "List",
       "full_height": "Full-height cards"
@@ -4676,7 +4208,6 @@
     "scope": {
       "title": "Scope",
       "hint": "Pick the workspaces to show. A tag selects every workspace carrying it.",
-      "menu_item": "Several workspaces...",
       "all": "All workspaces",
       "by_tag": "By tag",
       "workspaces": "Workspaces",
@@ -4692,7 +4223,6 @@
       "manage_workspaces": "Manage workspaces"
     },
     "modified": {
-      "button": "Filter by last modification",
       "any": "Any time",
       "today": "Today",
       "week": "Last 7 days",
@@ -4701,7 +4231,6 @@
       "year": "Last 12 months"
     },
     "tag_filter": {
-      "button": "Filter by tag",
       "all": "All tags",
       "empty": "No tags on this board.",
       "search": "Filter tags...",
@@ -5216,7 +4745,6 @@
     "progress": "{{completed}} of {{total}} tasks completed",
     "filter_all": "All",
     "filter_open": "To do",
-    "filter_important": "Important",
     "filter_overdue": "Overdue",
     "filter_dated": "With due date",
     "filter_completed": "Completed",
@@ -5570,12 +5098,6 @@
         "subfolder_singular_html": "<strong>• {{count}}</strong> subfolder will also be deleted"
       }
     },
-    "empty": {
-      "confirm_button": "Send notes to trash",
-      "confirm_message": "Are you sure you want to move all notes from \"{{folder}}\" to trash?",
-      "success_moved_to_trash": "All notes moved to trash from folder: {{folder}}",
-      "title": "Empty Folder"
-    },
     "errors": {
       "cannot_rename_system_folders": "Cannot rename system folders",
       "check_content_prefix": "Error checking folder content: {{error}}",
@@ -5583,7 +5105,6 @@
       "create_title": "Error Creating Folder",
       "delete_prefix": "Error deleting folder: {{error}}",
       "duplicate_prefix": "Error duplicating folder: {{error}}",
-      "empty_folder_prefix": "Error emptying folder: {{error}}",
       "generic_prefix": "Error: {{error}}",
       "load_prefix": "Error loading folders: {{error}}",
       "move_files_prefix": "Error moving files: {{error}}",
@@ -5733,11 +5254,6 @@
     "tab_close": "Close the tab",
     "delete_line": "Delete the line",
     "tree_open_new_tab": "Open the note in a new tab, or the Kanban board of the folder"
-  },
-  "account_note": {
-    "banner": "Note from the account {{account}}, read-only",
-    "open_to_edit": "Open to edit",
-    "not_found": "This note is no longer available."
   },
   "tree_selection": {
     "count": "{{count}} selected",
@@ -5900,7 +5416,6 @@
       "disabled": "Offline notes are turned off.",
       "disabled_hint": "Choose how many days of notes to keep in Settings, Offline notes.",
       "no_notes": "No notes available offline.",
-      "no_folders": "No folders kept offline.",
       "own_account_only": "Offline copies are only kept for your own account."
     },
     "info": {

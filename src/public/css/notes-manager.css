@@ -202,8 +202,6 @@ html[data-theme='dark'] {
     --border-color: var(--pz-border);
     --border-color-light: var(--pz-border);
     --input-bg: var(--pz-surface);
-    --folder-header-bg: var(--pz-surface);
-    --folder-header-hover: var(--pz-surface-hover);
     --row-hover-bg: var(--pz-surface-hover);
     --row-selected-bg: rgba(148, 163, 184, 0.12);
     --selected-bg: rgba(148, 163, 184, 0.16);

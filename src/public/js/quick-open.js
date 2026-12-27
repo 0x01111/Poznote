@@ -544,5 +544,4 @@
     }
 
     window.poznoteOpenQuickSwitcher = open;
-    window.poznoteCloseQuickSwitcher = function () { close(true); };
 })();

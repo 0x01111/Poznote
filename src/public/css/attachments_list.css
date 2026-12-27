@@ -49,19 +49,6 @@ body.attachments-page {
     color: var(--text-color, var(--pz-text));
 }
 
-.attachments-inline-notice {
-    max-width: 900px;
-    margin: -8px auto 20px auto;
-    padding: 10px 12px;
-    border: 1px solid #dbeafe;
-    border-radius: var(--pz-radius);
-    background: color-mix(in srgb, var(--pz-accent) 5%, var(--pz-bg));
-    color: var(--pz-accent-strong);
-    font-size: 0.88rem;
-    line-height: 1.45;
-    box-sizing: border-box;
-}
-
 /* Filter Bar */
 .attachments-filter-bar {
     max-width: 900px;
@@ -273,12 +260,6 @@ html[data-theme='dark'] .attachment-item {
 
 html[data-theme='dark'] .attachment-item:hover {
     background-color: var(--pz-surface-hover);
-}
-
-html[data-theme='dark'] .attachments-inline-notice {
-    border-color: var(--pz-accent-soft);
-    background: var(--pz-accent-soft);
-    color: var(--pz-accent-text-hover);
 }
 
 html[data-theme='dark'] .filter-input {

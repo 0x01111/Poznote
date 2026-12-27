@@ -52,7 +52,7 @@ function poznoteCollectBacklinks(PDO $con, int $noteId, string $workspace, bool 
     $targetWorkspace = (string) ($targetNote['workspace'] ?? '');
     $diaryLinks = poznoteBacklinksDiaryResolver($con, $noteId, $targetHeading, $targetWorkspace, $targetNote['folder_id'] ?? null);
 
-    $candidateSql = "SELECT id, heading, type, workspace
+    $candidateSql = "SELECT id, heading, type, workspace, entry
            FROM entries
           WHERE trash = 0
             AND id != ?
@@ -65,16 +65,19 @@ function poznoteCollectBacklinks(PDO $con, int $noteId, string $workspace, bool 
 
     $stmt = $con->prepare($candidateSql);
     $stmt->execute($candidateParams);
-    $candidates = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     $entriesPath = getEntriesPath();
     $backlinks = [];
 
-    foreach ($candidates as $note) {
+    // One row at a time: the texts of a whole account are never held together
+    while ($note = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $ext = ($note['type'] === 'markdown') ? '.md' : '.html';
         $filePath = $entriesPath . '/' . $note['id'] . $ext;
 
         if (!is_file($filePath)) {
+            continue;
+        }
+        if (!poznoteMayLinkToNote((string) $note['entry'], (int) @filesize($filePath), $noteId, $targetHeading, $diaryLinks !== null)) {
             continue;
         }
         $content = @file_get_contents($filePath);
@@ -155,6 +158,29 @@ function poznoteCollectBacklinks(PDO $con, int $noteId, string $workspace, bool 
     });
 
     return $backlinks;
+}
+
+/**
+ * Whether a note may link to $noteId, going by the text its entry column
+ * holds, so that opening a note does not read the file of every other note.
+ *
+ * It only rules notes out: it is wider than the detection that follows (any
+ * diary.php link, note=1234 for note 12), which still reads the file and
+ * decides. The column is a copy of the file, but older versions left some
+ * accounts with a shortened one (500 characters without tags, or nothing at
+ * all), so a column that is not the size of its file is not trusted. Searched
+ * here rather than with instr() in the query, which compares byte by byte and
+ * costs as much as reading the files.
+ */
+function poznoteMayLinkToNote(string $entry, int $fileSize, int $noteId, string $heading, bool $withDiaryLinks): bool
+{
+    if (strlen($entry) !== $fileSize) {
+        return true;
+    }
+    return str_contains($entry, 'note=' . $noteId)
+        || str_contains($entry, 'data-note-id="' . $noteId . '"')
+        || ($heading !== '' && str_contains($entry, '[[' . $heading . ']]'))
+        || ($withDiaryLinks && str_contains($entry, 'diary.php?'));
 }
 
 /**

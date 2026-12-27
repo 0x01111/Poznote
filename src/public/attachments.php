@@ -104,23 +104,6 @@ if (!$note) {
             cursor: pointer;
         }
 
-        .attachments-inline-notice {
-            margin: 18px 0 20px;
-            padding: 10px 12px;
-            border: 1px solid #dbeafe;
-            border-radius: 6px;
-            background: #eff6ff;
-            color: #1e40af;
-            font-size: 0.88rem;
-            line-height: 1.45;
-        }
-
-        [data-theme="dark"] .attachments-inline-notice {
-            border-color: #1e3a8a;
-            background: #172554;
-            color: #bfdbfe;
-        }
-
         /* The bar sits outside .settings-container so it floats above the white
            card rather than inside it. That card owns the
            page's top spacing, so the bar supplies its own. */
@@ -208,7 +191,7 @@ if (!$note) {
     <?php endif; ?>
     
     <?php
-    // Built server-side rather than through navigation.js's goBackToNote():
+    // Built server-side rather than in js/navigation.js:
     // this page does not load that script, and the note id and workspace are
     // already known here.
     $backParams = ['note' => $note_id];

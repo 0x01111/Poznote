@@ -27,6 +27,7 @@
 // which changes nothing on screen since the hidden characters have no width.
 import { EditorSelection } from '@codemirror/state'
 import { Direction, RectangleMarker } from '@codemirror/view'
+import { itemSelectedFrom } from './list-selection.js'
 
 const SELECTION_CLASS = 'cm-selectionBackground'
 const originalForRange = RectangleMarker.forRange
@@ -113,13 +114,19 @@ function drawnCaret (view, range, markers) {
   return markers
 }
 
+// The caret of an empty note goes in front of its placeholder: Firefox puts it
+// on the other side of it after a click just under that text (#1903).
 RectangleMarker.forRange = function (view, className, range) {
+  if (range.empty && !view.state.doc.length) range = EditorSelection.cursor(0, 1)
   if (range.empty) return drawnCaret(view, range, originalForRange.call(this, view, className, range))
   if (className !== SELECTION_CLASS) return originalForRange.call(this, view, className, range)
   // A selection that starts at the start of a line (moved past its hidden
   // "> " or "# " or not): that line is drawn from the edge like the full lines
   // under it, the bar of a quote and the bullet of a list included, instead of
   // from its first character.
+  // (and the marker of an item, when the selection goes on past that item)
+  const item = view.dom.classList.contains('cm-live-preview') ? itemSelectedFrom(view.state, range.from, range.to) : null
+  if (item) range = EditorSelection.range(item.line.from, range.to)
   const drawn = drawnRange(view, range)
   const openFirstLine = view.state.doc.lineAt(range.from).from === range.from
   const markers = originalForRange.call(this, view, className, drawn)

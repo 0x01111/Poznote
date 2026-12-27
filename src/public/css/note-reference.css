@@ -72,17 +72,6 @@
     color: var(--pz-accent-text);
 }
 
-.note-reference-description {
-    margin: 0 0 12px;
-    color: var(--text-muted, var(--pz-text-muted));
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-.shortcut-selector-description {
-    margin-top: 8px;
-}
-
 /* Search input */
 .note-reference-search {
     position: relative;

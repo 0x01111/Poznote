@@ -121,10 +121,6 @@ function poznoteRecentFailedAttemptCount(array $keys): int {
     return $maxAttempts;
 }
 
-function getRecentFailedLoginCount(string $identifier): int {
-    return poznoteRecentFailedAttemptCount(getLoginRateLimitKeys($identifier));
-}
-
 /**
  * Delay (in seconds) to apply before processing an attempt, based on how many
  * recent failures precede it: 0 while under the free allowance, then doubling

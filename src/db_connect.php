@@ -115,18 +115,21 @@ try {
     $con->exec('PRAGMA foreign_keys = ON');
     $con->exec('PRAGMA synchronous = NORMAL');
         
-    // Register custom SQLite function to remove accents for accent-insensitive search
-    $con->createFunction('remove_accents', function($text) {
+    // Register custom SQLite function to remove accents for accent-insensitive search.
+    // DETERMINISTIC lets SQLite work out remove_accents(?) once per query
+    // instead of once per note; the last title and body are remembered
+    // because a search asks for them again for each word.
+    $con->createFunction('remove_accents', poznoteRememberLastAnswers(function($text) {
         if (empty($text)) {
             return '';
         }
         
         // Lowercase and fold accents (lib/search-text.php)
         return poznoteFoldAccents((string)$text);
-    }, 1);
+    }, 2), 1, Pdo\Sqlite::DETERMINISTIC);
     
     // Register custom SQLite function to clean content for search
-    $con->createFunction('search_clean_entry', function($content, $type = 'markdown') {
+    $con->createFunction('search_clean_entry', poznoteRememberLastAnswers(function($content, $type = 'markdown') {
         if (empty($content)) {
             return '';
         }
@@ -157,7 +160,7 @@ try {
         $text = trim($text);
         
         return $text;
-    }, 2);
+    }, 1), 2, Pdo\Sqlite::DETERMINISTIC);
     
     // --- Schema versioning: the entire bootstrap below (table creation,
     // migrations, indexes, default settings, welcome note, legacy repair)
@@ -357,6 +360,15 @@ try {
             email_attempts INTEGER DEFAULT 0,
             email_last_attempt_at DATETIME,
             email_error TEXT,
+            FOREIGN KEY(note_id) REFERENCES entries(id) ON DELETE CASCADE
+        )');
+
+        // Card previews of the dashboard, a cache (lib/card-previews.php):
+        // not in the backups, made again when missing
+        $con->exec('CREATE TABLE IF NOT EXISTS note_previews (
+            note_id INTEGER PRIMARY KEY,
+            stamp TEXT NOT NULL,
+            preview TEXT NOT NULL,
             FOREIGN KEY(note_id) REFERENCES entries(id) ON DELETE CASCADE
         )');
 

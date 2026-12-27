@@ -75,11 +75,6 @@ final class PoznoteHtmlToMarkdown
         'attachment-card-preview', 'callout-icon', 'callout-fold-icon', 'att-cut-mark',
     ];
 
-    private const CONTAINER_TAGS = [
-        'div', 'p', 'section', 'article', 'header', 'footer', 'main', 'nav', 'aside', 'figure',
-        'figcaption', 'center', 'form', 'fieldset', 'address', 'body', 'html', 'dl', 'dd', 'dt', 'legend',
-    ];
-
     private const BLOCK_TAGS = [
         'div', 'p', 'section', 'article', 'header', 'footer', 'main', 'nav', 'aside', 'figure',
         'figcaption', 'center', 'form', 'fieldset', 'address', 'body', 'html', 'dl', 'dd', 'dt', 'legend',

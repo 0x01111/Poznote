@@ -123,79 +123,6 @@ function showNotificationPopup(message, type) {
 // MENUS
 // ============================================================================
 
-function toggleNoteMenu(noteId) {
-    var menu = document.getElementById('note-menu-' + noteId);
-    var button = document.getElementById('settings-btn-' + noteId);
-
-    if (!menu || !button) return;
-
-    // Close all other menus
-    var allMenus = document.querySelectorAll('.dropdown-menu');
-    for (var i = 0; i < allMenus.length; i++) {
-        var otherMenu = allMenus[i];
-        if (otherMenu.id !== 'note-menu-' + noteId) {
-            otherMenu.style.display = 'none';
-        }
-    }
-
-    // Toggle the current menu
-    if (menu.style.display === 'none' || menu.style.display === '') {
-        menu.style.display = 'block';
-        button.classList.add('active');
-
-        // Close menu when clicking elsewhere
-        setTimeout(function () {
-            document.addEventListener('click', function closeMenu(e) {
-                if (!menu.contains(e.target) && !button.contains(e.target)) {
-                    menu.style.display = 'none';
-                    button.classList.remove('active');
-                    document.removeEventListener('click', closeMenu);
-                }
-            });
-        }, 100);
-    } else {
-        menu.style.display = 'none';
-        button.classList.remove('active');
-    }
-}
-
-// Settings menu management
-function toggleSettingsMenu(event) {
-    event.stopPropagation();
-
-    // Try to find the available menu (mobile or desktop)
-    var menu = document.getElementById('settingsMenuMobile') || document.getElementById('settingsMenu');
-
-    if (!menu) {
-        console.error('No settings menu element found');
-        return;
-    }
-
-    if (menu.style.display === 'none' || menu.style.display === '') {
-        menu.style.display = 'block';
-
-        // Close menu when clicking elsewhere
-        setTimeout(function () {
-            document.addEventListener('click', function closeSettingsMenu(e) {
-                if (!menu.contains(e.target)) {
-                    menu.style.display = 'none';
-                    document.removeEventListener('click', closeSettingsMenu);
-                }
-            });
-        }, 100);
-    } else {
-        menu.style.display = 'none';
-    }
-}
-
-// Close settings menus
-function closeSettingsMenus() {
-    var settingsMenu = document.getElementById('settingsMenu');
-    var settingsMenuMobile = document.getElementById('settingsMenuMobile');
-    if (settingsMenu) settingsMenu.style.display = 'none';
-    if (settingsMenuMobile) settingsMenuMobile.style.display = 'none';
-}
-
 function initializeWorkspaceMenu() {
     // Close workspace menu when clicking elsewhere
     document.addEventListener('click', function (e) {
@@ -220,38 +147,8 @@ function closeModal(modalId) {
     }
 
     // Special actions for certain modals
-    if (modalId === 'attachmentModal') {
-        hideAttachmentError();
-        resetAttachmentForm();
-    }
     if (modalId === 'linkModal') {
         restoreLinkModalFocus();
-    }
-}
-
-function resetAttachmentForm() {
-    var fileInput = document.getElementById('attachmentFile');
-    var fileNameDiv = document.getElementById('selectedFileName');
-    var uploadButtonContainer = document.querySelector('.upload-button-container');
-
-    if (fileInput) fileInput.value = '';
-    if (fileNameDiv) fileNameDiv.textContent = '';
-    if (uploadButtonContainer) {
-        uploadButtonContainer.classList.remove('show');
-    }
-}
-
-function showContactPopup() {
-    var modal = document.getElementById('contactModal');
-    if (modal) {
-        modal.style.display = 'block';
-    }
-}
-
-function closeContactModal() {
-    var modal = document.getElementById('contactModal');
-    if (modal) {
-        modal.style.display = 'none';
     }
 }
 
@@ -263,7 +160,6 @@ function initializeBrowserHistory() {
     window.addEventListener('popstate', function (event) {
         if (event.state && event.state.workspace) {
             var workspaceName = event.state.workspace;
-            updateWorkspaceNameInHeaders(workspaceName);
             selectedWorkspace = workspaceName;
             // The refresh no longer saves it (issue #1825): save it here
             if (typeof saveLastOpenedWorkspace === 'function') {
@@ -592,11 +488,6 @@ function createLinkModal() {
             }
         });
     });
-}
-
-function closeLinkModal() {
-    closeModal('linkModal');
-    linkModalCallback = null;
 }
 
 // "example.com" or "www.example.com/page" typed without a scheme: the

@@ -48,7 +48,7 @@ function poznoteWorkspaceAccentPages(): array {
         'index.php', 'dashboard.php', 'speed_dial.php', 'tasks.php', 'diary.php',
         'graph.php', 'list_tags.php', 'list_folders.php', 'trash.php',
         'attachments_list.php', 'attachments.php', 'shared.php',
-        'offline_notes.php', 'notes_manager.php', 'mentions.php', 'favorites.php',
+        'offline_notes.php', 'notes_manager.php', 'mentions.php',
         'revisions.php', 'excalidraw_editor.php', 'create.php',
     ];
 }

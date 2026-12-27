@@ -1142,7 +1142,10 @@ var _MD_LIST_ITEM_REGEX = /^(\s*)([\*\-\+]|\d+(?:\.\d+)*\.|[a-zA-Z][.)]|[ivxlcdm
 var _MD_EMPTY_LIST_ITEM_REGEX = /^(\s*)([\*\-\+]|\d+(?:\.\d+)*\.|[a-zA-Z][.)]|[ivxlcdm]{2,8}[.)]|[IVXLCDM]{2,8}[.)])\s*$/;
 // Stands for the text of an empty item, one line high (css/markdown.css)
 var _MD_EMPTY_LIST_ITEM_HTML = '<span class="md-empty-item"></span>';
-var _MD_LETTERED_LIST_START_REGEX = /^\s*[aAiI][.)]\s+\S/;
+// Read to the end of the line, as _MD_LIST_ITEM_REGEX is: "." takes neither a
+// lone \r nor U+2028, and a line that starts a list without being one of its
+// items kept the parser on that line for ever.
+var _MD_LETTERED_LIST_START_REGEX = /^\s*[aAiI][.)]\s+\S.*$/;
 // A line of ordinary text, as opposed to a table, a quote, code, a tag or what
 // an earlier step already took out (\x00...)
 var _MD_LIST_PARAGRAPH_REGEX = /^ *(?!(?:[*_-] *){3,}$)(?:[^\s|>&<#`~$\x00]|\x00(?:CODE\d|PLNK|PSPAN|PTAG|PIMG|MATHINLINE|MDESC|MDCODESPAN|URL))/;
@@ -1525,6 +1528,9 @@ function parseMarkdown(text) {
     // The parser's placeholders are made of NUL characters (\x00PIMG0\x00):
     // one typed in the note itself must not stand for a protected element.
     text = String(text).replace(/\x00/g, '');
+    // A file written on Windows ends its lines with \r\n, and a note read through
+    // the API still has them: the rules below look for \n alone.
+    text = text.replace(/\r\n/g, '\n');
 
     var escapeHtml = _mdEscapeHtml;
 

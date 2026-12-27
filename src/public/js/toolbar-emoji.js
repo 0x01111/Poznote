@@ -394,7 +394,6 @@ function insertEmoji(emoji) {
 
     const start = input.selectionStart;
     const end = input.selectionEnd;
-    const text = input.value;
 
     input.setRangeText(emoji, start, end, 'end');
     input.dispatchEvent(new Event('input', { bubbles: true }));

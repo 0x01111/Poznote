@@ -1403,7 +1403,6 @@ class FoldersController {
         $folderId = (int)$id;
         $data = $this->getInputData();
         
-        $workspaceParam = isset($data['workspace']) ? trim((string)$data['workspace']) : null;
         $targetWorkspace = isset($data['target_workspace']) ? trim((string)$data['target_workspace']) : null;
         $newParentId = $data['new_parent_folder_id'] ?? $data['new_parent_id'] ?? $data['parent_id'] ?? null;
         if ($newParentId !== null) $newParentId = (int)$newParentId;

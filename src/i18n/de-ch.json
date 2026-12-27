@@ -56,13 +56,6 @@
     }
   },
   "editor": {
-    "font_size": {
-      "large": "Gross",
-      "very_large": "Sehr gross"
-    },
-    "toolbar": {
-      "font_size": "Schriftgrösse"
-    },
     "code_block_pin": {
       "pin": "Auch ausserhalb des Menüs anzeigen"
     }
@@ -78,7 +71,6 @@
       "description_global_highlight": "ausser Administratoren",
       "view_layout_toggle": "Ansichtsumschalter (Raster / Liste, Kartengrösse)",
       "code_block_label": "Eintrag «Markierung ändern» der Codeblöcke",
-      "share_shared_with_me": "Teilen: «Mit mir geteilt»",
       "direct_copy_restore_section": "Wiederherstellungsseite: Abschnitt «Wiederherstellung per Direktkopie»",
       "local_backups_section": "Sicherungsseite: Abschnitt «Sicherung in einen Ordner auf dem Server»",
       "s3_backups_section": "Sicherungsseite: Abschnitt «Sicherung nach S3»",
@@ -94,9 +86,6 @@
       "help": {
         "attachments": "Die Links zu den Anhängen der Notiz, über oder unter der Notiz. Vorschaukacheln behalten ihre eigene Grösse."
       }
-    },
-    "index_icon_scale": {
-      "description": "Passen Sie die Grösse der Symbole auf der Indexseite an (Skalierungsfaktor):"
     },
     "folder_tree_highlight": {
       "description": "Notizen und Ordner ausserhalb der Hierarchie, in der Sie arbeiten, werden abgeschwächt. Wählen Sie, wie stark:"
@@ -217,9 +206,6 @@
   "admin_tools": {
     "orphan_scanner": {
       "description": "Dieses Tool durchsucht Ihre Anhang-Ordner und identifiziert Dateien, die in keiner Ihrer Notizen mehr referenziert werden (einschliesslich eingebetteter Bilder, die als Anhänge gespeichert werden)."
-    },
-    "storage_stats": {
-      "user_s3_notice": "Anhänge werden gemäss der Konfiguration des Administrators in einem S3-Speicher statt lokal gespeichert."
     }
   },
   "app_passwords": {
@@ -260,7 +246,6 @@
   },
   "dashboard": {
     "view": {
-      "size": "Kartengrösse",
       "size_large": "Gross"
     },
     "scope": {

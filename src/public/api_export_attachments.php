@@ -75,8 +75,6 @@ if (!$hasAttachments) {
                 </a>
             </div>
         </div>
-        
-        <script src="<?php echo poznoteAsset('js/export-attachments.js'); ?>"></script>
     </body>
     </html>
     <?php

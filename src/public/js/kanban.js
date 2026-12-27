@@ -1045,13 +1045,7 @@
                             if (!response.ok) throw new Error(data.error || data.message || 'HTTP error: ' + response.status);
                             if (data.success) {
                                 // Reload to show the new column
-                                // If inside index.php, we might want a partial refresh, 
-                                // but for now, simple reload is safest and matches others.
-                                if (typeof window.loadKanbanView === 'function') {
-                                    window.loadKanbanView(parentId);
-                                } else {
-                                    window.location.reload();
-                                }
+                                window.location.reload();
                             } else {
                                 showError(window.apiErrorMessage(data, 'Failed to create column'));
                             }

@@ -81,7 +81,6 @@
 
         // Accept the rendered markdown preview too (split mode): the same text is then
         // searched in the source.
-        const noteEntry = getNoteEntry(noteId);
         const searchRoot = getSearchContentRoot(noteId);
         const roots = [searchRoot, getMarkdownPreviewElement(noteId)];
 

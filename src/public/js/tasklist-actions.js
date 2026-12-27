@@ -77,15 +77,6 @@ function openTaskPriorityMenu(taskId, noteId, event, anchorRectOverride) {
     });
 }
 
-// Older name, kept for anything still calling it: flips high priority
-function toggleImportant(taskId, noteId) {
-    const noteEntry = document.getElementById('entry' + noteId);
-    if (!noteEntry) return;
-    const task = parseTaskData(noteEntry).find(t => String(t.id) === String(taskId));
-    if (!task) return;
-    setTaskPriority(taskId, noteId, getTaskPriority(task) === 'high' ? null : 'high');
-}
-
 // Open the calendar popup to set or clear a task's due date
 function openTaskDueDatePicker(taskId, noteId, event, anchorRectOverride) {
     if (event) {

@@ -391,7 +391,7 @@ function setupNoteDragDropEvents() {
     // Add global drop handler for dropping outside folders (move to no folder or move folder to root)
     // Bound once: this setup runs again after every list refresh, and the
     // handlers are anonymous, so each extra copy would repeat the drop's request.
-    var notesListContainer = document.querySelector('.notes_list, #notes-list, body');
+    var notesListContainer = document.querySelector('.notes_list, body');
     if (notesListContainer && !notesListContainer.poznoteRootDropBound) {
         notesListContainer.poznoteRootDropBound = true;
         notesListContainer.addEventListener('dragover', function (e) {

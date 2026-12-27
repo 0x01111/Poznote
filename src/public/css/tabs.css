@@ -410,7 +410,7 @@ html[data-theme='dark'] .app-tab-context-separator {
 /* Overlay the row instead of taking space in it. As a flex sibling the toggle
    shortened the note link by its own width, so the hover and selection band
    stopped short of the sidebar's right edge. .note-list-item is already
-   position: relative. Scoped to the tree: favorites.php and shared.php reuse
+   position: relative. Scoped to the tree: shared.php reuses
    .note-actions as an ordinary flex child. */
 .note-list-item > .note-actions {
     position: absolute;

@@ -51,10 +51,6 @@ $diaryRootName = $selectedDiary !== null
     ? $selectedDiary['name']
     : getDiaryRootFolderName(isset($con) ? $con : null, $diaryWorkspace);
 
-function diaryBuildPageUrl(string $page, string $pageWorkspace): string {
-    return $page . ($pageWorkspace !== '' ? '?workspace=' . urlencode($pageWorkspace) : '');
-}
-
 function diaryBuildSwitchUrl(string $pageWorkspace, int $diaryId): string {
     $url = 'diary.php?diary=' . $diaryId;
     if ($pageWorkspace !== '') $url .= '&workspace=' . urlencode($pageWorkspace);

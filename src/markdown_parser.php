@@ -1368,6 +1368,10 @@ function parseMarkdown($text, array $options = []) {
     // The parser's placeholders are made of NUL bytes ("\x00PIMG0\x00"): one
     // typed in the note itself must not stand for a protected element.
     $text = str_replace("\x00", '', (string)$text);
+    // A file written on Windows ends its lines with \r\n, and the import and
+    // the API keep them: the rules below look for \n alone. One line stays one
+    // line, so data-line still points at the source.
+    $text = str_replace("\r\n", "\n", $text);
     $attachmentCards = array_key_exists('attachment_cards', $options) ? (bool)$options['attachment_cards'] : null;
     
     // STEP 1: Extract and protect code blocks from HTML escaping

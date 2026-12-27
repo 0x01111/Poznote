@@ -18,6 +18,7 @@ on:
       # css-check.php also counts the colours in PHP and JS.
       - '**.js'
       - 'tools/css-check.baseline.json'
+      - 'tests/fixtures/**'
       - 'phpstan.neon'
       - 'phpstan-baseline.neon'
       - 'phpstan-bootstrap.php'
@@ -29,6 +30,7 @@ on:
       # css-check.php also counts the colours in PHP and JS.
       - '**.js'
       - 'tools/css-check.baseline.json'
+      - 'tests/fixtures/**'
       - 'phpstan.neon'
       - 'phpstan-baseline.neon'
       - 'phpstan-bootstrap.php'

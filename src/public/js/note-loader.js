@@ -921,7 +921,6 @@ function loadNoteViaAjax(url, noteId, clickedLink, fromHistory) {
     }
 
     isNoteLoading = true;
-    currentLoadingNoteId = noteId;
     fromHistory = fromHistory || false;
 
     loadNoteCommon(url, noteId, {

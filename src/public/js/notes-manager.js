@@ -107,7 +107,6 @@
     var nmShowMore       = document.getElementById('nmShowMore');
     var nmShowMoreBtn    = document.getElementById('nmShowMoreBtn');
     var nmToggleAllBtn   = document.getElementById('nmToggleAllBtn');
-    var nmToggleAllLabel = document.getElementById('nmToggleAllLabel');
 
     // ── Helpers ───────────────────────────────────────────────────────────────
     function apiUrl(path) {
@@ -503,9 +502,6 @@
 
         nmToggleAllBtn.title = label;
         nmToggleAllBtn.setAttribute('aria-expanded', shouldExpand ? 'false' : 'true');
-        if (nmToggleAllLabel) {
-            nmToggleAllLabel.textContent = label;
-        }
         if (icon) {
             icon.classList.toggle('lucide-chevron-down', shouldExpand);
             icon.classList.toggle('lucide-chevron-up', !shouldExpand);

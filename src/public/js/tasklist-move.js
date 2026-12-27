@@ -320,4 +320,3 @@ async function createNamedTaskListNote(heading) {
 }
 
 window.poznoteAppendCreateTaskListRow = appendCreateTaskListRow;
-window.poznoteCreateTaskListNote = createNamedTaskListNote;

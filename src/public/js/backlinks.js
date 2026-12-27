@@ -32,13 +32,6 @@
     /* Helpers                                                                 */
     /* --------------------------------------------------------------------- */
 
-    /** Safely escape text for HTML insertion. */
-    function esc(text) {
-        var div = document.createElement('div');
-        div.appendChild(document.createTextNode(String(text)));
-        return div.innerHTML;
-    }
-
     /** Return the data-note-id of the first visible .noteentry element. */
     function getActiveNoteId() {
         var entry = document.querySelector('.noteentry[data-note-id]');

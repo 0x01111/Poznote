@@ -1213,7 +1213,7 @@ function enforceSharedWorkspaceScopeAccess(): void {
     // without it: the notes they show open from the workspace's notes list.
     if ($scope['read_only']) {
         $restrictedPages = array_merge($restrictedPages, [
-            'dashboard.php', 'tasks.php', 'diary.php', 'speed_dial.php', 'list_folders.php', 'favorites.php', 'revisions.php',
+            'dashboard.php', 'tasks.php', 'diary.php', 'speed_dial.php', 'list_folders.php', 'revisions.php',
             'create.php', 'excalidraw_editor.php', 'share-target.php',
         ]);
     }

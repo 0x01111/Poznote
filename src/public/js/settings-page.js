@@ -148,7 +148,6 @@
             'offline_notes_days',
             'tasklist_insert_order',
             'diary_date_format',
-            'toolbar_mode',
             'timezone',
             'workspace_activity_emails',
             'default_workspace',
@@ -1466,32 +1465,6 @@
             if (!badge) return;
 
             badge.textContent = getDiaryDateFormatLabel(value);
-            badge.className = 'setting-status enabled';
-        });
-    }
-
-    function refreshToolbarModeBadge() {
-        getSetting('toolbar_mode', function (value) {
-            var badge = document.getElementById('toolbar-mode-badge');
-            if (!badge) return;
-
-            var modeValue = value || 'both';
-            var modeLabel;
-
-            switch (modeValue) {
-                case 'full':
-                    modeLabel = tr('display.badges.toolbar_mode.full', {}, 'Toolbar only');
-                    break;
-                case 'slash':
-                    modeLabel = tr('display.badges.toolbar_mode.slash', {}, 'Slash command only');
-                    break;
-                case 'both':
-                default:
-                    modeLabel = tr('display.badges.toolbar_mode.both', {}, 'Toolbar icons + slash command menu');
-                    break;
-            }
-
-            badge.textContent = modeLabel;
             badge.className = 'setting-status enabled';
         });
     }
@@ -3272,31 +3245,6 @@
     // ========== Initialization ==========
 
     document.addEventListener('DOMContentLoaded', function () {
-        // Back to Notes link - preserves workspace parameter if available
-        var backLink = document.getElementById('backToNotesLink');
-        if (backLink) {
-            backLink.addEventListener('click', function (e) {
-                e.preventDefault();
-                var href = backLink.getAttribute('href') || 'index.php';
-                try {
-                    var workspace = document.body.getAttribute('data-workspace') ||
-                        (typeof selectedWorkspace !== 'undefined' && selectedWorkspace) ||
-                        (typeof window.selectedWorkspace !== 'undefined' && window.selectedWorkspace) ||
-                        null;
-
-                    if (workspace && workspace !== '') {
-                        var url = new URL(href, window.location.href);
-                        url.searchParams.set('workspace', workspace);
-                        href = url.toString();
-                    }
-                } catch (err) {
-                    // Use default href if URL parsing fails
-                    console.debug('settings-page: openDiaryDateFormatModal() failed:', err);
-                }
-                window.location = href;
-            });
-        }
-
         // Cards opening a page: the ones that are not links carry the target
         // in data-href. Backup / Export and Restore / Import are <a> cards,
         // which the browser follows on its own: a second window.location on
@@ -4426,7 +4374,6 @@
             refreshOfflineNotesBadge();
             refreshNoteColorPaletteBadge();
             refreshDiaryDateFormatBadge();
-            refreshToolbarModeBadge();
             refreshDateTimeFormatBadge();
             refreshCustomCssBadge();
             refreshThemeListBadge();
@@ -5360,7 +5307,6 @@
             refreshOfflineNotesBadge();
             refreshNoteColorPaletteBadge();
             refreshDiaryDateFormatBadge();
-            refreshToolbarModeBadge();
             refreshDateTimeFormatBadge();
             refreshInstallAppBadge();
             refreshCustomCssBadge();
@@ -6056,16 +6002,10 @@
     window.refreshFontSizeBadge = refreshFontSizeBadge;
     window.refreshNoteAgeFilterBadge = refreshNoteAgeFilterBadge;
     window.refreshDiaryDateFormatBadge = refreshDiaryDateFormatBadge;
-    window.refreshToolbarModeBadge = refreshToolbarModeBadge;
     window.refreshDateTimeFormatBadge = refreshDateTimeFormatBadge;
     window.refreshCustomCssBadge = refreshCustomCssBadge;
     window.getSetting = getSetting;
     window.setSetting = setSetting;
-    // Allow other modules (e.g. modals that write settings directly via fetch)
-    // to keep the local settingsCache in sync so badges refresh without a page reload.
-    window.updateSettingCache = function (key, value) {
-        settingsCache[key] = value;
-    };
     window.showCustomCssModal = showCustomCssModal;
 
     // ========== Default-credential alert ==========

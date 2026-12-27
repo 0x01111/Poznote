@@ -155,29 +155,6 @@ function goBackToNotes() {
 }
 
 /**
- * Navigate back to a specific note
- * Uses workspace from localStorage with fallback to page data-attribute
- * @param {string|number} noteId - The note ID to navigate to (optional, reads from data-note-id if not provided)
- */
-function goBackToNote(noteId) {
-    var body = document.body;
-    var id = noteId || (body ? body.getAttribute('data-note-id') : null);
-    var pageWorkspace = getPageWorkspace();
-    var workspace = getEffectiveWorkspace(pageWorkspace);
-    
-    var params = {};
-    if (id) {
-        params.note = id;
-    }
-    if (workspace) {
-        params.workspace = workspace;
-    }
-    
-    var url = buildUrl('index.php', params);
-    window.location.href = url;
-}
-
-/**
  * Navigate to a specific page with workspace preserved
  * @param {string} page - The page to navigate to (e.g., 'trash.php')
  */
@@ -188,14 +165,6 @@ function navigateToPage(page) {
     window.location.href = url;
 }
 
-/**
- * Navigate back to Home (dashboard.php)
- * Preserves workspace when available.
- */
-function goBackToHome() {
-    navigateToPage('dashboard.php');
-}
-
 // Expose functions globally
 window.getPageWorkspace = getPageWorkspace;
 window.getEffectiveWorkspace = getEffectiveWorkspace;
@@ -204,15 +173,7 @@ window.getStoredActiveTabContext = getStoredActiveTabContext;
 window.hasEmptyStoredTabs = hasEmptyStoredTabs;
 window.getBackToNotesUrl = getBackToNotesUrl;
 window.goBackToNotes = goBackToNotes;
-window.goBackToNote = goBackToNote;
 window.navigateToPage = navigateToPage;
-window.goBackToHome = goBackToHome;
 
-document.addEventListener('DOMContentLoaded', function () {
-    var backToNotesLink = document.getElementById('backToNotesLink');
-    if (backToNotesLink) {
-        backToNotesLink.href = getBackToNotesUrl();
-    }
-    // The rail's Home link is kept in step by js/icon-sidebar-toggle.js,
-    // which every page with the rail loads (issues #1462, #1488).
-});
+// The rail's Home link is kept in step by js/icon-sidebar-toggle.js, which
+// every page with the rail loads (issues #1462, #1488).

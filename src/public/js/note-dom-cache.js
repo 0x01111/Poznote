@@ -6,8 +6,6 @@
  * edit could make them stale.
  */
 
-// Global variables for note loading
-var currentLoadingNoteId = null;
 var isNoteLoading = false;
 var imageClickHandlerInitialized = false;
 var NOTE_DOM_CACHE_LIMIT = 8;

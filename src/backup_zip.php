@@ -24,6 +24,8 @@ require_once __DIR__ . '/export_helpers.php';
 // The staging helpers below are shared with the per-folder and per-workspace
 // ZIP exports, which had the same in-memory problem this file solved.
 require_once __DIR__ . '/lib/export-staging.php';
+// The tables a backup leaves out (POZNOTE_CACHE_TABLES)
+require_once __DIR__ . '/lib/card-previews.php';
 
 if (!function_exists('generateSQLDumpToStream')) {
 
@@ -55,6 +57,9 @@ function generateSQLDumpToStream($con, $stream): bool {
     $tables = $con->query("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'");
     $tableNames = [];
     while ($row = $tables->fetch(PDO::FETCH_ASSOC)) {
+        if (in_array($row['name'], POZNOTE_CACHE_TABLES, true)) {
+            continue;
+        }
         $tableNames[] = $row['name'];
     }
 

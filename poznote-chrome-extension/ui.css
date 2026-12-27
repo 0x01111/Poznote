@@ -3,7 +3,6 @@
 :root {
   color-scheme: light dark;
   --accent: #007db8;
-  --accent-hover: #005a8a;
   --accent-soft: #e3f2fd;
   --accent-fill: #007db8;       /* ground of primary buttons, under white text */
   --accent-fill-hover: #005a8a;
@@ -26,7 +25,6 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --accent: #4a9eff;
-    --accent-hover: #6ab3ff;
     --accent-soft: #334155;
     --accent-fill: #1f6fc5;
     --accent-fill-hover: #2a7fdc;

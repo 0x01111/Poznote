@@ -928,8 +928,7 @@ $whats_new_preview_since = $whats_new_preview ? trim((string)@file_get_contents(
     // Its tools write to the workspace, which a read-only share refuses
     $aiChatEnabled = $aiChatConfig['available'] && !(function_exists('isSharedWorkspaceReadOnly') && isSharedWorkspaceReadOnly());
 
-    // Icon-only left rail mirroring the dashboard topbar actions
-    // (see .dashboard-topbar-actions in dashboard.php). The navigation entries
+    // Icon-only left rail. The navigation entries
     // live in icon_sidebar.php so every page shows the same list; the buttons
     // below are appended here because their handlers only exist on this page.
     $iconSidebarWorkspace = ($workspace_filter !== '' && $workspace_filter !== '__last_opened__') ? $workspace_filter : '';

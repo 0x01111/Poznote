@@ -21,9 +21,6 @@ class SearchManager {
         this.focusAfterAjax = false;
         this.focusCaretPos = null;
         this.eventHandlers = new Map();
-        // Track which handlers are attached to which DOM element to avoid
-        // attaching multiple handlers to the same icon element (desktop vs mobile)
-        this._iconElementMap = new WeakMap();
 
         // Initialize both desktop and mobile
         this.initializeSearch();
@@ -85,17 +82,6 @@ class SearchManager {
 
         // Clear any previous search-only hiding so folders are visible by default
         this.clearSearchHiddenMarkers();
-
-        // Check if there's an active search
-        const urlParams = new URLSearchParams(window.location.search);
-        const hasActiveSearch = Boolean(urlParams.get('search') || urlParams.get('tags_search') || urlParams.get('created_from') || urlParams.get('created_to'));
-
-        // Show or hide system folders container based on search state
-        if (hasActiveSearch) {
-            this.hideSystemFoldersContainer();
-        } else {
-            this.showSystemFoldersContainer();
-        }
 
         // Restore the scope from URL parameters, storage or defaults
         if (this.suppressURLRestore) {
@@ -252,19 +238,10 @@ class SearchManager {
     }
 
     /**
-     * Restrict the search to a single scope
-     */
-    setActiveSearchType(searchType, isMobile) {
-        if (!this.searchTypes.includes(searchType)) return;
-        this.setActiveSearchTypes([searchType], isMobile);
-    }
-
-    /**
      * Update interface based on current state
      */
     updateInterface(isMobile) {
         this.updatePlaceholder(isMobile);
-        this.updateIcon(isMobile);
         // Hide or show special folders (Trash, Tags) depending on active search type
         this.hideSpecialFolders(isMobile);
         this.updateHiddenInputs(isMobile);
@@ -319,36 +296,6 @@ class SearchManager {
     }
 
     /**
-     * Hide system folders container when executing search
-     */
-    hideSystemFoldersContainer() {
-        try {
-            const container = document.querySelector('.system-folders-container');
-            if (container) {
-                container.style.display = 'none';
-            }
-        } catch (err) {
-            // ignore
-            console.debug('unified-search: failed:', err);
-        }
-    }
-
-    /**
-     * Show system folders container when clearing search
-     */
-    showSystemFoldersContainer() {
-        try {
-            const container = document.querySelector('.system-folders-container');
-            if (container) {
-                container.style.display = 'flex';
-            }
-        } catch (err) {
-            // ignore
-            console.debug('unified-search: failed:', err);
-        }
-    }
-
-    /**
      * Update search input placeholder
      */
     updatePlaceholder(isMobile) {
@@ -378,31 +325,6 @@ class SearchManager {
 
         elements.searchInput.placeholder = placeholders[key] || placeholders.notes;
         elements.searchInput.disabled = false;
-    }
-
-    /**
-     * Update the searchbar icon according to active search type
-     */
-    updateIcon(isMobile) {
-        const elements = this.getElements(isMobile);
-        // Prefer the container's icon element
-        let iconSpan = elements.container?.querySelector('.searchbar-icon span');
-
-        // Fallback to searching globally by id/class
-        if (!iconSpan) {
-            const selector = isMobile ? '.unified-search-container.mobile .searchbar-icon span' : '.unified-search-container .searchbar-icon span';
-            iconSpan = document.querySelector(selector);
-        }
-
-        if (!iconSpan) return;
-
-        const activeType = this.getActiveSearchType(isMobile);
-        const iconMap = {
-            notes: 'lucide-file-text',
-            tags: 'lucide-tags'
-        };
-
-        iconSpan.className = iconMap[activeType] || 'lucide-search';
     }
 
     /**
@@ -472,26 +394,6 @@ class SearchManager {
     }
 
     /**
-     * Apply combined mode highlighting (both notes and tags)
-     */
-    applyCombinedModeHighlighting(isMobile) {
-        const elements = this.getElements(isMobile);
-        const searchTerm = elements.searchInput?.value?.trim() || '';
-
-        if (!searchTerm) return;
-
-        // Apply notes highlighting
-        if (typeof highlightSearchTerms === 'function') {
-            try { highlightSearchTerms(); } catch (e) { /* ignore */ }
-        }
-
-        // Apply tags highlighting
-        if (typeof window.highlightMatchingTags === 'function') {
-            try { window.highlightMatchingTags(searchTerm); } catch (e) { /* ignore */ }
-        }
-    }
-
-    /**
      * Setup event listeners
      */
     setupEventListeners() {
@@ -499,8 +401,6 @@ class SearchManager {
         this.setupFormListeners(true);  // Mobile
         this.setupButtonListeners(false);
         this.setupButtonListeners(true);
-        this.setupIconListeners(false);
-        this.setupIconListeners(true);
         this.setupInputListeners(false);
         this.setupInputListeners(true);
         this.setupDateToggleListeners(false);
@@ -641,135 +541,6 @@ class SearchManager {
         const handler = () => this.hideValidationError(isMobile);
         this.eventHandlers.set(handlerKey, handler);
         elements.searchInput.addEventListener('input', handler);
-    }
-
-    /**
-     * Setup click listeners on the searchbar icon to cycle search type
-     */
-    setupIconListeners(isMobile) {
-        const elements = this.getElements(isMobile);
-        // Try to get the icon wrapper from the container; if not available (timing/AJAX),
-        // fall back to a global query to ensure the listener is attached.
-        let iconWrapper = elements?.container?.querySelector('.searchbar-icon');
-        if (!iconWrapper) {
-            const selector = isMobile ? '.unified-search-container.mobile .searchbar-icon' : '.unified-search-container .searchbar-icon';
-            iconWrapper = document.querySelector(selector);
-        }
-
-        if (!iconWrapper) return;
-
-        const handlerKey = `icon-${isMobile ? 'mobile' : 'desktop'}`;
-
-        // Ensure we don't leave multiple distinct handlers attached to the same
-        // DOM element (this can happen when desktop and mobile setup both
-        // resolve to the same icon node). Use a WeakMap from element -> Map
-        // of handlerKey->handler so we can remove previously-attached handlers
-        // before adding a new one.
-        let elementHandlers = this._iconElementMap.get(iconWrapper);
-        if (!elementHandlers) {
-            elementHandlers = new Map();
-            this._iconElementMap.set(iconWrapper, elementHandlers);
-        } else if (elementHandlers.size > 0) {
-            // Remove any handlers previously attached to this element to avoid
-            // duplicate execution. We also remove their entries from
-            // this.eventHandlers so the global registry stays consistent.
-            for (const [hk, fn] of elementHandlers.entries()) {
-                try { iconWrapper.removeEventListener('click', fn); } catch (e) {
-                    console.debug('unified-search: handler() failed:', e);
-                }
-                elementHandlers.delete(hk);
-                try { this.eventHandlers.delete(hk); } catch (e) {
-                    console.debug('unified-search: handler() failed:', e);
-                }
-            }
-        }
-
-        const handler = (e) => {
-            // Prevent double execution: mark the event handled immediately
-            try {
-                if (e) {
-                    if (e._unifiedSearchHandled) return;
-                    e._unifiedSearchHandled = true;
-                }
-            } catch (err) {
-                console.debug('unified-search: handler() failed:', err);
-            }
-            // Determine the actual view the click originated from. Use the
-            // event target's closest container to figure out whether this
-            // should be treated as a mobile or desktop toggle. This handles
-            // situations where both handlers were attached to the same DOM
-            // node or when containers exist but only one is active.
-            let effectiveIsMobile = isMobile;
-            try {
-                const node = (e.currentTarget || e.target);
-                if (node && typeof node.closest === 'function') {
-                    const mobileContainer = node.closest('.unified-search-container.mobile');
-                    if (mobileContainer && mobileContainer.offsetParent !== null) {
-                        effectiveIsMobile = true;
-                    } else {
-                        const desktopContainer = node.closest('.unified-search-container');
-                        if (desktopContainer && desktopContainer.offsetParent !== null) {
-                            effectiveIsMobile = false;
-                        }
-                    }
-                }
-            } catch (err) {
-                // ignore and fall back to provided isMobile
-                console.debug('unified-search: node() failed:', err);
-            }
-
-            e.preventDefault();
-            // Determine current type and a robust next type. When the
-            // visible "pills" (buttons) are absent (mobile compact UI),
-            // rely on a simple toggle between 'notes' and 'tags' so the
-            // icon always switches as the user expects.
-            const current = this.getActiveSearchType(effectiveIsMobile);
-            const elements = this.getElements(effectiveIsMobile);
-
-            let next;
-            const buttonsExist = Object.values(elements.buttons).some(b => b != null);
-            if (!buttonsExist && this.searchTypes.length === 2) {
-                // Simple toggle when no explicit buttons are present
-                next = (current === 'notes') ? 'tags' : 'notes';
-            } else {
-                const idx = this.searchTypes.indexOf(current);
-                next = this.searchTypes[(idx + 1) % this.searchTypes.length];
-            }
-
-            // Persist the new type and update UI. Record a short-lived user
-            // action so restore/reinit won't overwrite it. Use the effective
-            // view (mobile/desktop) we just detected.
-            try { this._suppressUntil = Date.now() + 250; } catch (e) {
-                console.debug('unified-search: node() failed:', e);
-            }
-            this.setActiveSearchType(next, effectiveIsMobile);
-
-            // Trigger behavior similar to clicking the pill
-            if (elements.searchInput?.value.trim()) {
-                const searchValue = elements.searchInput.value.trim();
-
-                // Validate search terms before auto-searching (use the NEW 'next' type)
-                if (!this.validateSearchTerms(searchValue, next, effectiveIsMobile)) {
-                    // Validation failed, don't proceed with search
-                    elements.searchInput?.focus();
-                    return;
-                }
-
-                this.updateHiddenInputs(effectiveIsMobile);
-                this.hideSpecialFolders(effectiveIsMobile);
-                this.performAjaxSearch(elements.form, effectiveIsMobile);
-            } else {
-                elements.searchInput?.focus();
-            }
-            // event already marked handled at start
-        };
-
-        // Record handler in both registries and attach it once to the element.
-        this.eventHandlers.set(handlerKey, handler);
-        elementHandlers.set(handlerKey, handler);
-        iconWrapper.addEventListener('click', handler);
-        // make it look clickable
-        iconWrapper.style.cursor = 'pointer';
     }
 
     /**
@@ -919,9 +690,6 @@ class SearchManager {
         if (!this.validateDateRange(isMobile)) {
             return;
         }
-
-        // Hide system folders container when executing search
-        this.hideSystemFoldersContainer();
 
         // Update hidden inputs and hide special folders immediately so UI reflects search
         // debug info removed
@@ -1409,9 +1177,6 @@ class SearchManager {
             clearSearchHighlights();
         }
 
-        // Show system folders container when clearing search
-        this.showSystemFoldersContainer();
-
         // Build URL preserving workspace, folder, and search type
         const urlParams = new URLSearchParams(window.location.search);
         const newParams = new URLSearchParams();
@@ -1562,8 +1327,3 @@ window.saveCurrentSearchState = function () {
     return searchManager ? searchManager.saveCurrentSearchState() : null;
 };
 
-window.reinitializeSearchAfterWorkspaceChange = function () {
-    if (searchManager) {
-        searchManager.initializeSearch();
-    }
-};

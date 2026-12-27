@@ -38,8 +38,7 @@
     background-color: var(--pz-warning-text-hover);
 }
 
-.sidebar-folder-toggle,
-.sidebar-howto{
+.sidebar-folder-toggle {
     background: transparent;
     border: none;
     color: var(--pz-accent-text) !important;
@@ -54,14 +53,12 @@
 }
 
 /* Hover and focus states for sidebar buttons */
-.sidebar-howto:hover,
 .sidebar-folder-toggle:hover,
 .sidebar-plus:hover {
     background: rgba(var(--pz-accent-rgb), 0.1);
 }
 
 .sidebar-folder-toggle:focus,
-.sidebar-howto:focus,
 .sidebar-plus:focus {
     outline: 2px solid var(--pz-accent-text);
     outline-offset: 2px;
@@ -70,7 +67,6 @@
 /* Sidebar menu button (hamburger) */
 /* Sidebar action buttons (Home, Settings, Create) - visible on all screens */
 .sidebar-folder-toggle,
-.sidebar-howto,
 .sidebar-plus {
     background: transparent;
     border: none;
@@ -89,18 +85,12 @@
     line-height: 1;
 }
 
-.sidebar-howto {
-    font-size: 1.15rem;
-}
-
 .sidebar-folder-toggle:hover,
-.sidebar-howto:hover,
 .sidebar-plus:hover {
     background: rgba(var(--pz-accent-rgb), 0.1);
 }
 
 .sidebar-folder-toggle:focus,
-.sidebar-howto:focus,
 .sidebar-plus:focus {
     outline: 2px solid var(--pz-accent-text);
     outline-offset: 2px;

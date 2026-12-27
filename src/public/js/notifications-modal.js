@@ -111,9 +111,6 @@
     }
 
     function updateCount(totalCount, unreadCount) {
-        var countEl = document.getElementById('homeNotificationsCount');
-        if (countEl) countEl.textContent = totalCount;
-
         var triggers = document.querySelectorAll('[data-action="open-notifications-modal"]');
         triggers.forEach(function (trigger) {
             trigger.classList.toggle('has-notifications', unreadCount > 0);

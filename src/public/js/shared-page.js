@@ -835,7 +835,6 @@
     // The button is only shown when the tree has folders to fold
     function updateTreeToolbar(presentation) {
         var toolbar = document.getElementById('sharedTreeToolbar');
-        var searchHint = document.getElementById('sharedTreeSearchHint');
         var toggleBtn = document.getElementById('toggleAllFoldersBtn');
         var showToolbar = !!(presentation && presentation.collapsibleFolderIds.length > 0);
 
@@ -849,27 +848,18 @@
         if (!showToolbar) {
             toolbar.classList.add('initially-hidden');
             if (toggleBtn) toggleBtn.disabled = true;
-            if (searchHint) searchHint.classList.add('initially-hidden');
             return;
         }
 
         toolbar.classList.remove('initially-hidden');
 
-        if (searchHint) {
-            searchHint.classList.toggle('initially-hidden', !presentation.searchExpanded);
-        }
-
         if (toggleBtn) {
             var shouldExpand = shouldExpandAllFolders();
             var label = shouldExpand ? config.txtExpandAll : config.txtCollapseAll;
-            var labelEl = document.getElementById('toggleAllFoldersLabel');
             var icon = toggleBtn.querySelector('.lucide');
 
             toggleBtn.disabled = presentation.searchExpanded;
             toggleBtn.setAttribute('aria-expanded', shouldExpand ? 'false' : 'true');
-            if (labelEl) {
-                labelEl.textContent = label;
-            }
             // The button shows its chevron alone: the label goes to its tooltip
             toggleBtn.title = label;
             toggleBtn.setAttribute('aria-label', label);
@@ -1824,22 +1814,6 @@
     // ========== Initialization ==========
 
     document.addEventListener('DOMContentLoaded', function() {
-        var backHomeBtn = document.getElementById('backToHomeBtn');
-        if (backHomeBtn) {
-            backHomeBtn.addEventListener('click', function() {
-                if (typeof window.goBackToHome === 'function') {
-                    window.goBackToHome();
-                } else {
-                    window.location.href = 'dashboard.php';
-                }
-            });
-        }
-
-        var backBtn = document.getElementById('backToNotesBtn');
-        if (backBtn) {
-            backBtn.addEventListener('click', goBackToNotes);
-        }
-
         var toggleAllFoldersBtn = document.getElementById('toggleAllFoldersBtn');
         if (toggleAllFoldersBtn) {
             toggleAllFoldersBtn.addEventListener('click', function(event) {

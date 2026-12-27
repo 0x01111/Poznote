@@ -21,169 +21,6 @@
         return str;
     };
 
-    // Track recently opened notes in localStorage
-    const RECENT_NOTES_KEY = 'poznote_recent_notes';
-    const RECENT_LINKED_NOTES_LIMIT = 20;
-    const SEARCH_LINKED_NOTES_LIMIT = 20;
-
-    /**
-     * Get recently opened notes from localStorage
-     */
-    function getRecentNotes() {
-        try {
-            const stored = localStorage.getItem(RECENT_NOTES_KEY);
-            return stored ? JSON.parse(stored) : [];
-        } catch (e) {
-            return [];
-        }
-    }
-
-    /**
-     * Open the linked note selector modal
-     */
-    window.openLinkedNoteSelectorModal = function() {
-        const modal = document.getElementById('linkedNoteSelectorModal');
-        if (!modal) return;
-        
-        modal.style.display = 'flex';
-        
-        // Clear and focus search input
-        const searchInput = document.getElementById('linkedNoteSearch');
-        if (searchInput) {
-            searchInput.value = '';
-            setTimeout(() => searchInput.focus(), 100);
-        }
-        
-        // Load notes list
-        loadLinkedNotesList();
-    };
-
-    /**
-     * Close the linked note selector modal
-     */
-    window.closeLinkedNoteSelectorModal = function() {
-        const modal = document.getElementById('linkedNoteSelectorModal');
-        if (modal) {
-            modal.style.display = 'none';
-        }
-    };
-
-    /**
-     * Load notes list for linked note selection
-     */
-    async function loadLinkedNotesList(searchQuery = '') {
-        const listContainer = document.getElementById('linkedNoteList');
-        const recentLabel = document.querySelector('#linkedNoteSelectorModal .note-reference-recent-label');
-        if (!listContainer) return;
-        
-        listContainer.innerHTML = '<div class="note-reference-loading"><i class="lucide lucide-loader-2 lucide-spin"></i> ' + tr('common.loading', {}, 'Loading...') + '</div>';
-        
-        try {
-            // Get current workspace from global (set by PHP)
-            const workspace = (typeof getSelectedWorkspace === 'function' ? getSelectedWorkspace() : '') || (typeof selectedWorkspace !== 'undefined' ? selectedWorkspace : '') || '';
-            
-            // Fetch notes from RESTful API
-            const response = await fetch(`/api/v1/notes?workspace=${encodeURIComponent(workspace)}`);
-            const data = await response.json();
-            
-            if (!data.success || !data.notes) {
-                listContainer.innerHTML = '<div class="note-reference-empty">' + tr('note_reference.empty.no_notes_found', {}, 'No notes found') + '</div>';
-                return;
-            }
-            
-            let notes = data.notes;
-            
-            // If searching, filter by heading
-            if (searchQuery.trim()) {
-                const query = searchQuery.toLowerCase().trim();
-                notes = notes.filter(n => {
-                    const heading = (n.heading || '').toLowerCase();
-                    return heading.includes(query);
-                });
-                
-                if (recentLabel) recentLabel.style.display = 'none';
-            } else {
-                if (recentLabel) recentLabel.style.display = 'block';
-                
-                // Get recent notes
-                const recentNotes = getRecentNotes();
-                const recentIds = recentNotes.map(r => String(r.id));
-                
-                // Sort: recent notes first, then the rest by updated date
-                notes.sort((a, b) => {
-                    const aIsRecent = recentIds.indexOf(String(a.id));
-                    const bIsRecent = recentIds.indexOf(String(b.id));
-                    
-                    if (aIsRecent !== -1 && bIsRecent !== -1) {
-                        return aIsRecent - bIsRecent;
-                    } else if (aIsRecent !== -1) {
-                        return -1;
-                    } else if (bIsRecent !== -1) {
-                        return 1;
-                    }
-                    return new Date(b.updated) - new Date(a.updated);
-                });
-            }
-            
-            // Limit displayed notes
-            const displayNotes = notes.slice(0, searchQuery ? SEARCH_LINKED_NOTES_LIMIT : RECENT_LINKED_NOTES_LIMIT);
-            
-            if (displayNotes.length === 0) {
-                listContainer.innerHTML = '<div class="note-reference-empty">' + tr('note_reference.empty.no_notes_found', {}, 'No notes found') + '</div>';
-                return;
-            }
-            
-            // Render notes list
-            listContainer.innerHTML = '';
-            displayNotes.forEach(note => {
-                const item = document.createElement('div');
-                item.className = 'note-reference-item';
-                item.setAttribute('data-note-id', note.id);
-                item.setAttribute('data-note-heading', note.heading || tr('index.note.untitled', {}, 'Untitled'));
-                
-                const icon = document.createElement('i');
-                icon.className = 'lucide lucide-file-text note-reference-icon';
-                
-                const heading = document.createElement('span');
-                heading.className = 'note-reference-heading';
-                heading.textContent = note.heading || tr('index.note.untitled', {}, 'Untitled');
-                
-                item.appendChild(icon);
-                item.appendChild(heading);
-                
-                // Click handler
-                item.addEventListener('click', function() {
-                    const noteId = this.getAttribute('data-note-id');
-                    const noteHeading = this.getAttribute('data-note-heading');
-                    // Open folder selector modal
-                    openLinkedNoteFolderSelectorModal(noteId, noteHeading);
-                });
-                
-                listContainer.appendChild(item);
-            });
-
-                            const visibleItems = listContainer.querySelectorAll('.note-reference-item');
-                            if (visibleItems.length > 4) {
-                                let visibleHeight = 0;
-                                for (let index = 0; index < 4; index++) {
-                                    visibleHeight += visibleItems[index].offsetHeight;
-                                }
-                                listContainer.style.height = visibleHeight + 'px';
-                                listContainer.style.maxHeight = visibleHeight + 'px';
-                                listContainer.style.overflowY = 'scroll';
-                                listContainer.style.scrollbarGutter = 'stable';
-                            } else {
-                                listContainer.style.height = '';
-                                listContainer.style.maxHeight = '';
-                                listContainer.style.overflowY = '';
-                                listContainer.style.scrollbarGutter = '';
-                            }
-            
-        } catch (error) {
-            console.error('Error loading notes for linking:', error);
-            listContainer.innerHTML = '<div class="note-reference-error">' + tr('ui.alerts.network_error', {}, 'Network error') + '</div>';
-        }
-    }
 
     /**
      * Open the folder selector modal for the linked note
@@ -198,9 +35,6 @@
             createLinkedNote(noteId, noteHeading, null);
             return;
         }
-
-        // Close the note selector modal
-        closeLinkedNoteSelectorModal();
 
         // Store noteId and noteHeading for later use
         modal.dataset.noteId = noteId;
@@ -426,17 +260,6 @@
 
     // Search input handlers
     document.addEventListener('DOMContentLoaded', function() {
-        const searchInput = document.getElementById('linkedNoteSearch');
-        if (searchInput) {
-            let searchTimeout;
-            searchInput.addEventListener('input', function() {
-                clearTimeout(searchTimeout);
-                searchTimeout = setTimeout(() => {
-                    loadLinkedNotesList(this.value);
-                }, 300);
-            });
-        }
-
         // Folder search input handler
         const folderSearchInput = document.getElementById('linkedNoteFolderSearch');
         if (folderSearchInput) {
@@ -450,9 +273,6 @@
         }
     });
 
-    // Expose functions globally
-    window.openLinkedNoteSelectorModal = openLinkedNoteSelectorModal;
-    window.closeLinkedNoteSelectorModal = closeLinkedNoteSelectorModal;
     window.openLinkedNoteFolderSelectorModal = openLinkedNoteFolderSelectorModal;
     window.closeLinkedNoteFolderSelectorModal = closeLinkedNoteFolderSelectorModal;
     

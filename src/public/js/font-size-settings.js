@@ -69,11 +69,6 @@ function fontSizeInputs() {
 
 // Function to show font size settings prompt
 function showNoteFontSizePrompt() {
-    // Close settings menus
-    if (typeof closeSettingsMenus === 'function') {
-        closeSettingsMenus();
-    }
-
     const modal = document.getElementById('fontSizeModal');
     if (!modal || !fontSizeInputs()) {
         return;
@@ -232,10 +227,6 @@ function initFontSizeSettings() {
 
     // Add event listeners (once)
     if (!fontSizeModal.hasAttribute('data-initialized')) {
-        const closeFontSizeBtn = document.getElementById('closeFontSizeModal');
-        if (closeFontSizeBtn) {
-            closeFontSizeBtn.addEventListener('click', closeFontSizeModal);
-        }
         cancelFontSizeBtn.addEventListener('click', closeFontSizeModal);
         saveFontSizeBtn.addEventListener('click', saveFontSize);
 

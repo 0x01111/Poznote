@@ -45,8 +45,8 @@
 
     function notifyError() {
         var message = t('display.alerts.error_saving_preference', 'Error saving preference');
-        if (typeof window.showNotification === 'function') {
-            window.showNotification(message, 'error');
+        if (typeof window.showNotificationPopup === 'function') {
+            window.showNotificationPopup(message, 'error');
         } else {
             alert(message);
         }

@@ -133,21 +133,12 @@ html[data-theme='dark'] .workspace-name-item {
     color: var(--pz-text);
 }
 
-html[data-theme='dark'] .workspace-count {
-    color: var(--pz-text-muted);
-    background-color: var(--pz-border);
-}
-
 html[data-theme='dark'] .workspace-list ul li {
     border-bottom-color: var(--pz-border);
 }
 
 html[data-theme='dark'] .workspace-list {
     border-color: var(--pz-border);
-}
-
-html[data-theme='dark'] #defaultWorkspaceStatus {
-    color: var(--pz-success-text);
 }
 
 /* ============================================
@@ -281,17 +272,6 @@ html[data-theme='dark'] .form-select-styled {
 html[data-theme='dark'] .form-select-styled:focus {
     border-color: var(--pz-accent-text);
     box-shadow: 0 0 0 3px rgba(var(--pz-accent-text-rgb), 0.2);
-}
-
-html[data-theme='dark'] .form-file-input {
-    background-color: var(--pz-surface);
-    border-color: var(--pz-border-strong);
-    color: var(--pz-text);
-}
-
-html[data-theme='dark'] .form-file-input:hover {
-    border-color: var(--pz-accent-text);
-    background-color: #1e3a4a;
 }
 
 html[data-theme='dark'] .backup-section select option {

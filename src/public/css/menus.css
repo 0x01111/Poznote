@@ -220,18 +220,6 @@
     color: var(--pz-accent-text-hover);
 }
 
-/* Share / Export dropdown styles */
-.share-dropdown {
-    position: relative;
-    display: inline-block;
-}
-
-/* Actions dropdown styles */
-.actions-dropdown {
-    position: relative;
-    display: inline-block;
-}
-
 .actions-menu {
     position: absolute;
     top: 100%;

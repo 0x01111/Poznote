@@ -8,8 +8,7 @@
   },
   "markdown_syntax": {
     "menu_item": "Sintaxi Markdown",
-    "page_title": "Sintaxi Markdown",
-    "heading": "Sintaxi Markdown compatible amb el Poznote"
+    "page_title": "Sintaxi Markdown"
   },
   "common": {
     "ok": "D'acord",
@@ -21,7 +20,6 @@
     "rename": "Canvia el nom",
     "move": "Mou",
     "close": "Tanca",
-    "disable": "Desactiva",
     "enabled": "Activat",
     "disabled": "Desactivat",
     "not_defined": "No definit",
@@ -29,17 +27,12 @@
     "back_to_notes": "Notes",
     "home": "Inici",
     "back_to_home": "Tauler",
-    "back_to_settings": "Torna als paràmetres",
     "back": "Enrere",
     "error": "Error",
     "success": "Fet",
     "warning": "Avís",
     "notification": "Notificació",
     "information": "Informació",
-    "caution": "Precaució",
-    "tip": "Consell",
-    "important": "Important",
-    "note": "Nota",
     "untitled": "Sense títol",
     "access_denied": "Accés denegat",
     "apply": "Aplica",
@@ -65,11 +58,6 @@
     "calendar": "Calendari",
     "confirm_action": "Confirmació de l'acció",
     "confirmation": "Confirmació",
-    "date": {
-      "days_ago": "dies enrere",
-      "today": "Avui",
-      "yesterday": "Ahir"
-    },
     "duplicate": "Duplica",
     "login": {
       "button": "Inicia la sessió"
@@ -126,13 +114,10 @@
       "install_app": "Instal·leu el Poznote com a aplicació al dispositiu (PWA).",
       "check_updates": "Comproveu si hi ha disponible una versió més recent del Poznote.",
       "backup_export": "Baixeu les notes, els fitxers adjunts i la base de dades com a còpia de seguretat.",
-      "restore_import": "Restaureu una còpia de seguretat o importeu notes en aquesta instància.",
-      "storage_stats_user": "Consulteu quant espai ocupen les notes i els fitxers adjunts.",
       "delete_account": "Suprimiu permanentment el compte i totes les dades.",
       "login_display": "Personalitzeu el títol que es mostra a la pàgina d'inici de sessió.",
       "language": "Canvieu la llengua de la interfície.",
       "main_font": "Trieu el tipus de lletra que es fa servir a tota l'aplicació.",
-      "markdown_font": "Trieu el tipus de lletra de l'editor Markdown.",
       "markdown_default_view_mode": "Trieu si les notes s'obren en mode de previsualització, d'edició, de previsualització en directe, de text enriquit o dividit.",
       "markdown_new_note_view_mode": "Trieu si una nota nova s'obre en mode dividit, d'edició, de previsualització en directe o de text enriquit. Amb la previsualització en directe o el text enriquit, les altres notes també passen a aquesta vista. En un telèfon, una nota nova no s'obre mai en mode dividit.",
       "font_size": "Ajusteu la mida de la lletra de les notes, la barra lateral, els blocs de codi, les línies de ruta de la carpeta, etiquetes, fitxers adjunts i enllaços entrants, l'esquema i la pàgina de paràmetres.",
@@ -143,10 +128,7 @@
       "note_age_filter": "Mostra només les notes actualitzades dins del nombre de dies triat.",
       "tasklist_insert_order": "Trieu si les tasques noves s'afegeixen a dalt o a baix de les llistes de tasques.",
       "diary_date_format": "Trieu el format de data que es fa servir com a títol de les entrades noves del diari.",
-      "show_created": "Mostra la data de creació a la capçalera de la nota.",
-      "note_icons": "Mostra icones personalitzades al costat dels títols de les notes a la llista.",
       "note_color_palette": "Personalitzeu la paleta de colors disponible per a les notes.",
-      "folder_counts": "Mostra el nombre de notes al costat de cada carpeta.",
       "notes_without_folders": "Mostra les notes sense carpeta després de la llista de carpetes en lloc d'abans.",
       "folder_icon_opens_kanban": "Un clic a la icona d'una carpeta a la llista de notes obre la visualització Kanban de la carpeta en lloc del selector d'icones. La icona es pot continuar canviant des del menú de la carpeta o des de la visualització Kanban.",
       "folder_count_parentheses": "Mostra el nombre de notes d'una carpeta entre parèntesis, com ara (12), en lloc d'una pastilla petita.",
@@ -187,7 +169,6 @@
       "orphan_scanner": "Cerqueu i netegeu els fitxers adjunts que ja no pertanyen a cap nota.",
       "storage_stats": "Consulteu l'ús de l'emmagatzematge de tots els usuaris d'aquesta instància.",
       "activity_log": "Reviseu les operacions delicades: supressions de comptes, còpies de seguretat, restauracions, buidatges de la paperera i supressions d'espais de treball.",
-      "version": "Obriu les notes de la versió a GitHub.",
       "github": "Obriu el codi font del Poznote a GitHub.",
       "api_rest": "Mostra informació sobre l'API REST del Poznote.",
       "website": "Obriu el lloc web oficial del Poznote.",
@@ -256,8 +237,6 @@
       "sidebar": "Barra lateral",
       "note_content": "Contingut de la nota",
       "diary": "Diari",
-      "other": "Altres",
-      "about": "Quant a",
       "documentation": "Quant a"
     },
     "groups": {
@@ -288,19 +267,13 @@
       "backup_export": "Còpia de seguretat / Exportació",
       "restore_import": "Restauració / Importació",
       "git_sync": "Sincronització amb Git",
-      "check_updates": "Cerca actualitzacions",
       "version": "Versió",
-      "api_docs": "Documentació de l'API",
       "documentation": "Documentació a GitHub",
       "discussions": "Discussions de GitHub",
-      "news": "Blog del Poznote",
       "website": "Lloc web del Poznote",
       "tips": "Consells",
       "discord": "Discord",
-      "github_star": "Estrella a GitHub",
-      "guestbook": "Llibre de visites del Poznote",
       "support": "Doneu suport al Poznote",
-      "buy_me_a_coffee": "Convideu-me a un cafè",
       "install_extension": "Instal·la l'extensió",
       "install_app": "Instal·la l'aplicació (PWA)",
       "custom_css": "Camí del CSS personalitzat",
@@ -377,11 +350,7 @@
       "korean": "Coreà",
       "japanese": "Japonès",
       "catalan": "Català",
-      "dutch": "Neerlandès",
-      "login_page": "Llengua de la pàgina d'inici de sessió:",
-      "saved": "S'ha desat la llengua",
-      "save_error": "No s'ha pogut desar la llengua",
-      "reload_hint": "S'està tornant a carregar..."
+      "dutch": "Neerlandès"
     },
     "value_help": {
       "font_size_notes": "Contingut de la nota",
@@ -450,7 +419,6 @@
       "name_and_target_required": "Cal el nom de l'espai de treball i la destinació",
       "name_exists": "Ja existeix un espai de treball amb aquest nom",
       "name_required": "Cal el nom de l'espai de treball",
-      "no_workspace_selected": "No s'ha seleccionat cap espai de treball",
       "not_found": "No s'ha trobat l'espai de treball",
       "source_target_must_differ": "Els espais de treball d'origen i de destinació han de ser diferents"
     },
@@ -556,7 +524,6 @@
     }
   },
   "display": {
-    "title": "Visualització",
     "cards": {
       "main_font": "Tipus de lletra de l'aplicació",
       "markdown_font": "Tipus de lletra de l'editor Markdown",
@@ -577,8 +544,6 @@
       "notes_without_folders_after": "Mostra les notes després de les carpetes",
       "folder_icon_opens_kanban": "La icona de la carpeta obre el Kanban",
       "folder_count_parentheses": "Nombre de notes entre parèntesis",
-      "show_folder_actions": "Mostra les accions de les carpetes",
-      "kanban_on_folder_click": "Obre la visualització Kanban en fer clic a una carpeta",
       "index_icon_scale": "Escala de les icones de l'índex",
       "icon_rail_scale": "Escala de les icones de la barra lateral d'icones",
       "note_content_width": "Amplada del contingut de la nota",
@@ -598,7 +563,6 @@
       "note_virtual_space": "Espai sota la nota",
       "default_image_border_no_padding": "Vora de les imatges per defecte",
       "icon_sidebar_order": "Disposició de la barra lateral d'icones",
-      "notes_dashboard": "Tauler de notes",
       "spellcheck_html_notes": "Correcció ortogràfica",
       "note_autocapitalize": "Majúscules automàtiques",
       "slash_menu_trigger": "Drecera del menú d'ordres (ordinador)",
@@ -618,7 +582,6 @@
       "display_profiles": "Perfils de visualització"
     },
     "badges": {
-      "font_size_default": "per defecte ({{size}} px)",
       "note_font_size": "{{size}} px",
       "sidebar_font_size": "{{size}} px",
       "menus_font_size": "{{size}}px",
@@ -632,21 +595,11 @@
       "icon_sidebar_order_configure": "Configura",
       "slash_menu_alt_slash": "Alt + /",
       "slash_menu_slash": "/",
-      "toolbar_mode": {
-        "both": "Icones de la barra d'eines + menú d'ordres de barra",
-        "full": "Només la barra d'eines",
-        "slash": "Només l'ordre de barra"
-      },
       "format_toolbar_mode_toolbar": "A la barra d'eines de la nota",
       "format_toolbar_mode_floating": "Flotant damunt de la selecció"
     },
     "alerts": {
       "error_saving_preference": "S'ha produït un error en desar la preferència"
-    },
-    "timezone": {
-      "alerts": {
-        "update_error": "S'ha produït un error en actualitzar el fus horari"
-      }
     }
   },
   "tasklist": {
@@ -656,8 +609,6 @@
     "completed_section_one": "1 tasca completada",
     "completed_section_other": "{{count}} tasques completades",
     "drag_to_reorder": "Arrossegueu per reordenar",
-    "add_to_top": "Afegeix les tasques noves a dalt",
-    "add_to_bottom": "Afegeix les tasques noves a baix",
     "insert_order_top": "A dalt",
     "insert_order_bottom": "A baix",
     "clear_completed": "Esborra les tasques completades",
@@ -670,8 +621,6 @@
     "due_remove": "Elimina la data de venciment",
     "due_remove_time": "Elimina l'hora",
     "move_to_list": "Mou a una altra llista",
-    "mark_important": "Marca com a important",
-    "unmark_important": "Treu la marca d'important",
     "task_options": "Opcions de la tasca",
     "remind_me": "Recorda-m'ho",
     "remind_me_hint": "Es mostra una notificació a la data i l'hora de venciment.",
@@ -760,7 +709,6 @@
       "characters": "Caràcters:",
       "words": "Paraules:",
       "lines": "Línies:",
-      "note_id": "Identificador de la nota:",
       "full_path": "Camí complet:",
       "last_modified_from": "Última modificació des de:",
       "locked": "Bloquejada:",
@@ -804,15 +752,12 @@
       "open_attachments": "Obre els fitxers adjunts",
       "download": "Baixa {{filename}}",
       "open": "Obre {{filename}}",
-      "copy_link": "Copia l'enllaç",
       "move": "Mou a una altra nota"
     },
     "errors": {
       "select_file": "Seleccioneu un fitxer per pujar.",
       "no_note_selected": "No s'ha seleccionat cap nota.",
       "file_too_large": "El fitxer és massa gran (màx.: {{maxSize}}).",
-      "http_error": "Error HTTP: {{status}}",
-      "invalid_server_response": "La resposta del servidor no és vàlida.",
       "upload_failed": "No s'ha pogut pujar: {{error}}",
       "deletion_failed": "No s'ha pogut suprimir: {{error}}",
       "deletion_failed_generic": "No s'ha pogut suprimir.",
@@ -836,12 +781,9 @@
       "attached_one": "Adjuntat: {{filename}}",
       "attached_many": "{{count}} fitxers adjuntats",
       "deleted_success": "S'ha suprimit el fitxer adjunt",
-      "link_copied": "S'ha copiat l'enllaç.",
       "moved_success": "S'ha mogut el fitxer adjunt a «{{heading}}»"
     },
     "page": {
-      "title": "Gestió dels fitxers adjunts",
-      "subtitle": "Gestió dels fitxers adjunts de la nota:",
       "upload_section_title": "Trieu un fitxer adjunt nou",
       "drag_drop_info": "Podeu arrossegar i deixar anar els fitxers a sota:",
       "all_types_accepted": "S'accepten tots els tipus de fitxer (màx. 200 MB)",
@@ -851,8 +793,7 @@
       "preview_alt": "Previsualització",
       "uploaded_prefix": "Pujat: ",
       "open_in_new_tab": "Obre en una pestanya nova",
-      "pdf_label": "PDF",
-      "inline_images_hidden_notice": "Les imatges inserides directament al contingut de la nota també s'emmagatzemen com a fitxers adjunts, però aquí s'amaguen per evitar ambigüitats."
+      "pdf_label": "PDF"
     },
     "modals": {
       "delete": {
@@ -869,21 +810,12 @@
       }
     },
     "list": {
-      "title": "Notes amb fitxers adjunts",
       "no_attachments": "Encara no hi ha cap nota amb fitxers adjunts.",
-      "back_to_notes": "Notes",
-      "manage_attachments": "Gestiona els fitxers adjunts",
-      "attachment_count_singular": "1 fitxer adjunt",
-      "attachment_count_plural": "{{count}} fitxers adjunts",
-      "hint": "Afegiu fitxers adjunts a les notes amb el botó del clip de la barra d'eines.",
       "filter_placeholder": "Filtra pel títol de la nota o el nom del fitxer adjunt...",
       "no_filter_results": "Cap nota no coincideix amb la cerca.",
       "show_thumbnails": "Mostra les miniatures en aquesta llista",
-      "show_inline_images": "Mostra també les imatges que ja són visibles al contingut de la nota",
       "all_file_types": "Tots els tipus",
       "file_type_filter": "Filtra per tipus de fitxer",
-      "grid_view": "Vista de quadrícula",
-      "list_view": "Vista de llista",
       "pager_status": "Pàgina {{page}} de {{pages}}, {{total}} adjunts"
     },
     "context_menu": {
@@ -950,17 +882,13 @@
       "backup_hint": "<strong>Paràmetres > Còpia de seguretat</strong>",
       "current_version": "Versió actual:",
       "latest_available": "Última versió disponible:",
-      "release_notes_button": "Mostra les notes de la versió",
-      "self_hosted": "Instruccions per a instàncies autoallotjades",
-      "cloud": "Instruccions per al núvol"
+      "release_notes_button": "Mostra les notes de la versió"
     },
     "update_check": {
       "title": "S'estan cercant actualitzacions...",
       "status": "Espereu mentre cerquem actualitzacions..."
     },
     "login_display": {
-      "title": "Nom visible a l'inici de sessió",
-      "description": "Definiu el nom que es mostra a la pantalla d'inici de sessió.",
       "placeholder": "Nom visible"
     },
     "custom_css": {
@@ -975,9 +903,7 @@
       "pending_replace": "Se substituirà en desar",
       "delete_confirm": "Voleu suprimir {{name}}? El fitxer s'eliminarà del volum de dades.",
       "upload": "Puja un fitxer CSS",
-      "validation": "Seleccioneu un fitxer CSS.",
-      "placeholder": "custom.css",
-      "hint": "Usuaris de Docker: col·loqueu el fitxer a la carpeta del volum data/css/ (p. ex. data/css/custom.css). Si no, es carrega des de css/custom.css dins de la imatge."
+      "validation": "Seleccioneu un fitxer CSS."
     },
     "theme_list": {
       "title": "Llista de temes",
@@ -1030,13 +956,11 @@
       "code_block_delete": "Botó d'eliminació dels blocs de codi",
       "share_restrict_users": "Compartició: restringeix a usuaris concrets",
       "share_protocol_toggle": "Compartició: commutador HTTPS",
-      "share_shared_with_me": "Compartició: «Compartits amb mi»",
       "filter_placeholder": "Filtra els elements...",
       "no_results": "No s'ha trobat cap element coincident.",
       "show_unchecked_only": "Mostra només els elements desmarcats",
       "no_unchecked_results": "No hi ha cap element desmarcat.",
       "sections": {
-        "home_cards": "Targetes del tauler",
         "create_cards": "Targetes de creació",
         "settings_cards": "Targetes dels paràmetres",
         "toolbar": "Barra d'eines",
@@ -1079,7 +1003,6 @@
       "note_actions_hint": "Elements del menú ⋮ de cada nota a la barra lateral. Si els desmarqueu tots, s'amaga el botó de menú.",
       "theme_toggle": "Canvi de tema",
       "panel_title": "Visibilitat dels elements",
-      "panel_button": "Personalitza la interfície",
       "panel_hint": "Només es mostren els elements d'aquesta pàgina. Amagueu o mostreu qualsevol element marcant-lo o desmarcant-lo a sota.",
       "panel_all_options": "Totes les opcions",
       "panel_saving": "S'està desant...",
@@ -1125,15 +1048,10 @@
       "add_divider": "Afegeix un separador",
       "remove_divider": "Elimina el separador"
     },
-    "language": {
-      "title": "Selecció de la llengua",
-      "description": "Seleccioneu la llengua preferida:"
-    },
     "input": {
       "placeholder": "Introduïu text"
     },
     "main_font": {
-      "title": "Tipus de lletra de l'aplicació",
       "description": "Trieu el tipus de lletra principal de la interfície. Els tipus de lletra diferents d'Inter fan servir els que hi ha instal·lats al dispositiu.",
       "options": {
         "inter": "Inter (per defecte)",
@@ -1141,7 +1059,6 @@
       }
     },
     "markdown_font": {
-      "title": "Tipus de lletra de l'editor Markdown",
       "description": "Tipus de lletra que es fa servir mentre s'edita una nota. La previsualització renderitzada manté el tipus de lletra de l'aplicació. Es fan servir els tipus de lletra instal·lats al dispositiu.",
       "options": {
         "inherit": "Tipus de lletra de l'aplicació (per defecte)",
@@ -1160,8 +1077,6 @@
       "backlinks_label": "Enllaços entrants (px):",
       "outline_label": "Esquema (px):",
       "settings_label": "Pàgina de paràmetres (px):",
-      "default_value": "{{size}} px és el valor per defecte",
-      "preview": "Previsualització",
       "reset": "Restableix",
       "help": {
         "note": "El text de les notes, a l'editor i a la previsualització.",
@@ -1177,15 +1092,7 @@
       }
     },
     "note_width": {
-      "title": "Amplada del contingut de la nota",
-      "description": "Seleccioneu l'amplada màxima del contingut de les notes, com a percentatge de la columna de la nota (100 = amplada completa):",
-      "label": "Amplada màxima (%):",
-      "full_width": "Amplada completa",
-      "default_value": "{{width}}% és el valor per defecte"
-    },
-    "index_icon_scale": {
-      "title": "Escala de les icones de l'índex",
-      "description": "Ajusteu la mida de les icones de la pàgina d'índex (factor d'escala):"
+      "full_width": "Amplada completa"
     },
     "confirm": {
       "title": "Confirmació de l'acció",
@@ -1197,7 +1104,6 @@
       "new_title": "Carpeta nova",
       "new_placeholder": "Nom de la carpeta nova",
       "new_subfolder_placeholder": "Nom de la subcarpeta nova",
-      "create": "Crea",
       "rename_title": "Canvi de nom de la carpeta",
       "rename_placeholder": "Nom nou de la carpeta",
       "delete_title": "Supressió de la carpeta",
@@ -1205,7 +1111,6 @@
       "change_folder": "Canvia la carpeta",
       "move_prefix": "Mou",
       "move_suffix": "a:",
-      "move_prompt": "Mou «{{title}}» a:",
       "no_folder": "Sense carpeta"
     },
     "move_note_folder": {
@@ -1243,7 +1148,6 @@
       "prompt_suffix": "a:",
       "select_target": "Seleccioneu la carpeta pare...",
       "root": "Arrel (nivell superior)",
-      "hint": "La carpeta i totes les notes es mouran com a subcarpeta. Seleccioneu «Arrel» per moure-la al nivell superior.",
       "move": "Mou la carpeta",
       "workspace": "Espai de treball de destinació",
       "parent": "Carpeta pare de destinació"
@@ -1266,8 +1170,6 @@
       "edit_profile_button": "Edita el perfil"
     },
     "create": {
-      "title_in_folder": "Crea a {{folder}}",
-      "folder_fallback": "carpeta",
       "markdown": {
         "title": "Nota"
       },
@@ -1275,9 +1177,7 @@
         "title": "Llista de tasques"
       },
       "linked": {
-        "title": "Drecera",
         "default_heading": "{{note}}",
-        "success": "S'ha creat la drecera",
         "error": "S'ha produït un error en crear la drecera"
       },
       "subfolder": {
@@ -1288,26 +1188,15 @@
       }
     },
     "folder_icon": {
-      "title": "Canvi de la icona de la carpeta",
       "default_icon": "Defineix la icona per defecte",
-      "reset": "Restaura el comportament per defecte",
       "search_placeholder": "Cerqueu icones...",
       "default_color": "Per defecte",
       "apply_to_folder_title": "Aplica el color al títol de la carpeta",
       "apply_to_note_title": "Aplica el color al títol de la nota"
     },
-    "linked_selector": {
-      "title": "Creació d'una drecera a partir d'una nota",
-      "description": "Creeu una drecera a partir d'una nota per poder-hi fer referència des d'una altra carpeta.",
-      "search_placeholder": "Cerqueu notes...",
-      "recent_label": "Notes recents"
-    },
     "linked_folder_selector": {
       "title": "Tria de la carpeta de la drecera",
-      "description": "Seleccioneu la carpeta on es crearà la drecera:",
-      "search_label": "Filtra les carpetes",
       "search_placeholder": "Cerqueu carpetes...",
-      "folder_label": "Carpeta de destinació",
       "root": "Arrel (sense carpeta)"
     },
     "delete_linked_note": {
@@ -1420,8 +1309,6 @@
       }
     },
     "timezone": {
-      "title": "Fus horari",
-      "description": "Seleccioneu el fus horari:",
       "groups": {
         "europe": "Europa",
         "america": "Amèrica",
@@ -1443,7 +1330,6 @@
         "custom": "Personalitzat"
       },
       "custom_placeholder": "YYYY-MM-DD HH:mm:ss",
-      "custom_hint": "Elements: YYYY, MMMM, MMM, MM, dddd, ddd, DD, D, HH, h, hh, mm, ss, A",
       "custom_invalid": "Introduïu un format personalitzat vàlid.",
       "tokens_title": "Elements:",
       "tokens": {
@@ -1464,12 +1350,9 @@
       }
     },
     "markdown_default_view_mode": {
-      "title": "Mode de visualització per defecte",
-      "description": "Trieu com s'obren les notes:",
       "options": {
         "preview": "Previsualització",
         "edit": "Edició",
-        "split": "Dividit (editor i previsualització un al costat de l'altre)",
         "split_short": "Dividit",
         "last": "Últim mode fet servir",
         "live": "Previsualització en directe",
@@ -1490,7 +1373,6 @@
         "custom": "Personalitzat"
       },
       "custom_placeholder": "DD MMMM YYYY",
-      "custom_hint": "Elements: YYYY, YY, MMMM, MMM, MM, dddd, ddd, DD, D. Cal un any, un mes i un dia.",
       "custom_invalid": "Introduïu un format personalitzat vàlid, amb un any, un mes i un dia.",
       "hint": "Les entrades existents mantenen el títol i continuen vinculades al seu dia.",
       "tokens_title": "Elements:",
@@ -1538,7 +1420,6 @@
         "unit": "dies, una revisió automàtica per dia",
         "safety_unit": "revisions de seguretat"
       },
-      "badge": "{{count}} dies per nota",
       "badge_with_safety": "{{count}} dies, {{safety}} de seguretat per nota",
       "warning_title": "Les revisions només emmagatzemen el text de la nota. Els fitxers adjunts i les imatges no es copien mai.",
       "warning": "Els fitxers adjunts i les imatges es conserven al disc fins i tot després d'eliminar-los d'una nota, mentre alguna de les seves revisions encara els contingui. Només s'alliberen quan se suprimeix o caduca l'última revisió que els conté (com a màxim al cap de {{days}} dies) o quan la nota se suprimeix permanentment."
@@ -1657,13 +1538,8 @@
       "tags": "Etiquetes",
       "favorites": "Preferits",
       "recent": "Notes recents",
-      "public": "Compartits",
       "attachments": "Fitxers adjunts",
       "no_folder": "Sense carpeta"
-    },
-    "favorites": {
-      "empty": "Encara no hi ha cap nota preferida.",
-      "filter_placeholder": "Filtra pel títol o pel nom de la carpeta..."
     },
     "drop_zone": {
       "remove_from_folder": "Deixeu anar aquí per treure-la de la carpeta"
@@ -1720,7 +1596,6 @@
       "cut_note": "Retalla",
       "paste_note": "Enganxa aquí",
       "enter_note_name": "Introduïu un títol per a la nota",
-      "attachments": "Fitxers adjunts",
       "keep_offline": "Conserva fora de línia",
       "stop_offline": "Deixa de conservar fora de línia",
       "available_offline": "Disponible fora de línia en aquest navegador",
@@ -1782,7 +1657,6 @@
     "custom": "Color personalitzat",
     "remove": "Elimina el color",
     "apply_error": "No s'ha pogut actualitzar el color de la nota.",
-    "filter": "Filtra per color",
     "filter_all": "Totes les notes",
     "filter_any": "Qualsevol color",
     "filter_none": "Sense color",
@@ -1825,7 +1699,6 @@
     "tags_placeholder": "etiqueta1, etiqueta2",
     "move": "Mou",
     "applying": "S'està aplicant...",
-    "selected": "seleccionades",
     "select_all": "Selecciona totes les visibles",
     "deselect_all": "Desselecciona-ho tot",
     "move_to": "Mou a...",
@@ -1846,9 +1719,7 @@
   "update": {
     "new_available": "🎉 Hi ha una actualització nova disponible.",
     "new_version_available": "Si gestioneu vós mateix aquesta instal·lació, seguiu les instruccions de GitHub <a href=\"https://github.com/timothepoznanski/poznote/blob/main/docs/README.ca.md#actualització-de-laplicació\" target=\"_blank\">aquí</a> per actualitzar-la. Si no, l'ha d'actualitzar el vostre proveïdor d'allotjament.",
-    "description": "Les dades es conservaran durant l'actualització.",
     "up_to_date": "✅ El Poznote està actualitzat",
-    "error_loading_version": "S'ha produït un error en carregar la versió",
     "error_getting_version": "S'ha produït un error en obtenir la versió"
   },
   "slash_menu": {
@@ -1869,14 +1740,12 @@
     "align_center": "Centre",
     "align_right": "Dreta",
     "align_justify": "Justificat",
-    "red": "Vermell",
     "bold": "Negreta",
     "italic": "Cursiva",
     "highlight": "Ressaltat",
     "strikethrough": "Ratllat",
     "code": "Codi",
     "inline_code": "Codi en línia",
-    "code_block_normal": "Bloc normal",
     "code_block": "Bloc de codi",
     "list": "Llista",
     "bullet_list": "Llista de pics",
@@ -1932,9 +1801,6 @@
     "toggle": "Desplegable",
     "toggle_placeholder": "Desplegable",
     "toggle_content_placeholder": "Escriviu aquí dins del desplegable...",
-    "code_block_placeholder_before": "Escriviu text aquí...",
-    "code_block_placeholder_after": "Escriviu text aquí...",
-    "youtube_video": "Vídeo de YouTube",
     "youtube_modal_title": "Inserció d'un vídeo de YouTube",
     "youtube_url_label": "URL o identificador del vídeo de YouTube:",
     "youtube_url_prompt": "Introduïu l'URL o l'identificador del vídeo de YouTube:",
@@ -1943,7 +1809,6 @@
     "youtube_invalid_url": "L'URL de YouTube no és vàlid",
     "mp4_video": "Vídeo MP4",
     "mp4_uploading": "S'està pujant el vídeo...",
-    "mp4_upload_success": "S'ha pujat el vídeo correctament.",
     "mp4_no_note": "No s'ha seleccionat cap nota",
     "mp4_invalid_file": "Seleccioneu un vídeo MP4.",
     "mp4_upload_failed": "No s'ha pogut pujar: {{error}}",
@@ -2002,31 +1867,15 @@
     "git_file": "Fitxer d’un repositori Git"
   },
   "api": {
-    "settings": {
-      "key_required": "cal la clau",
-      "invalid_action": "l'acció no és vàlida",
-      "internal_error": "error intern"
-    },
     "errors": {
       "workspace_not_found": "No s'ha trobat l'espai de treball",
       "folder_not_found": "No s'ha trobat la carpeta",
       "note_quota_reached": "S'ha arribat al límit de notes: aquesta instància permet com a màxim {{max}} notes per a aquest usuari (paperera inclosa).",
       "storage_quota_reached": "S'ha arribat al límit d'emmagatzematge: aquesta instància permet com a màxim {{max}} MB d'emmagatzematge per a aquest usuari.",
-      "linked_note_already_exists": "Ja hi ha una drecera per a aquesta nota",
-      "method_not_allowed": "Mètode no permès",
-      "invalid_action": "L'acció no és vàlida",
-      "internal_server_error": "Error intern del servidor",
-      "duplicate_title_in_folder": "Ja hi ha una altra nota amb el mateix títol en aquesta carpeta.",
-      "note_id_required": "cal el note_id",
       "note_not_found": "No s'ha trobat la nota",
-      "invalid_custom_token": "L'enllaç personalitzat no és vàlid.\n\nEs permeten:\n\nlletres, números, -, _, . (de 4 a 128 caràcters)",
-      "token_already_in_use": "L'enllaç personalitzat ja està en ús",
-      "no_token_generated": "No s'ha generat cap enllaç",
-      "server_error": "Error del servidor: {{error}}",
       "storage_s3_quota_reached": "S'ha arribat al límit d'emmagatzematge a S3: aquesta instància permet com a màxim {{max}} MB d'emmagatzematge a S3 per a aquest usuari.",
       "backups_s3_quota_reached": "S'ha arribat al límit de còpies de seguretat a S3: aquesta instància permet com a màxim {{max}} MB d'arxius de còpia de seguretat per a aquest usuari.",
       "cannot_delete_last_workspace": "No es pot suprimir l'últim espai de treball",
-      "workspace_required": "Cal l'espai de treball",
       "attachment_not_found": "No s'ha trobat el fitxer adjunt",
       "attachment_move_same_note": "Aquest fitxer adjunt ja és en aquella nota",
       "attachment_move_target_not_found": "No s'ha trobat la nota de destinació",
@@ -2034,11 +1883,7 @@
     }
   },
   "ui": {
-    "login_display": {
-      "prompt": "Nom visible a l'inici de sessió (deixeu-ho buit per esborrar-lo):"
-    },
     "alerts": {
-      "saved": "S'ha desat",
       "save_error": "S'ha produït un error en desar",
       "network_error": "Error de xarxa",
       "request_failed": "No s'ha pogut fer la sol·licitud"
@@ -2053,8 +1898,7 @@
       "lavender": "Lavanda",
       "sepia": "Sèpia",
       "terminal": "Terminal"
-    },
-    "choose": "Trieu un tema"
+    }
   },
   "table": {
     "context_menu": {
@@ -2108,19 +1952,14 @@
     },
     "errors": {
       "create_task_list": "S'ha produït un error en crear la llista de tasques",
-      "create_task_list_prefix": "S'ha produït un error en crear la llista de tasques: ",
-      "create_markdown_note": "S'ha produït un error en crear la nota",
-      "create_markdown_note_prefix": "S'ha produït un error en crear la nota: ",
-      "conversion_failed_prefix": "Error de conversió: {{error}}"
+      "create_markdown_note": "S'ha produït un error en crear la nota"
     },
     "toolbar": {
       "favorite_add": "Afegeix als preferits",
       "favorite_remove": "Elimina dels preferits",
-      "public_note": "Comparteix la nota",
       "attachments_with_count": "Fitxers adjunts ({{count}})",
       "menu_actions": "Accions del menú",
       "note_width": "Amplada de la nota",
-      "note_width_current": "Amplada de la nota: {{width}}",
       "note_width_default": "Per defecte ({{width}})",
       "split_width": "Amplada de la visualització dividida",
       "split_resize": "Arrossegueu per canviar la mida de les subfinestres",
@@ -2145,10 +1984,8 @@
     },
     "public_modal": {
       "title": "URL compartit",
-      "renew": "Renova",
       "renew_token": "Renova l'enllaç",
       "manage": "Edita",
-      "custom_token": "Enllaç personalitzat (opcional)",
       "custom_token_placeholder": "el-meu-enllac-1",
       "indexable": "Permet la indexació als motors de cerca",
       "indexable_mobile": "Permet la indexació",
@@ -2227,10 +2064,6 @@
       "preview_mode_hint": "Sou en mode de previsualització. Passeu al mode d'edició amb el botó de la barra d'eines per començar a escriure en Markdown.",
       "split_preview_placeholder": "La previsualització apareixerà aquí a mesura que escriviu..."
     },
-    "panes": {
-      "edit": "Edició",
-      "preview": "Previsualització"
-    },
     "images": {
       "delete_confirm": {
         "title": "Supressió de la imatge",
@@ -2253,15 +2086,6 @@
     "colors": {
       "none": "Cap"
     },
-    "font_size": {
-      "very_small": "Molt petita",
-      "small": "Petita",
-      "normal": "Normal",
-      "large": "Gran",
-      "very_large": "Molt gran",
-      "huge": "Enorme",
-      "giant": "Gegant"
-    },
     "table_picker": {
       "title": "Inserció d'una taula",
       "rows_placeholder": "Files",
@@ -2279,21 +2103,15 @@
       "highlight": "Ressaltat",
       "bullet_list": "Llista de pics",
       "numbered_list": "Llista numerada",
-      "font_size": "Mida de la lletra",
       "code_block": "Bloc de codi",
       "inline_code": "Codi en línia",
       "clear_formatting": "Esborra el format",
-      "insert_excalidraw": "Insereix un diagrama d'Excalidraw",
-      "insert_emoji": "Insereix un emoji",
-      "insert_table": "Insereix una taula",
       "toggle_checklist": "Commuta la llista de comprovació",
       "remove_checklist": "Elimina les caselles de selecció",
-      "add_separator": "Afegeix un separador",
       "insert_note_reference": "Insereix una referència a una nota",
       "open_in_new_tab": "Obre en una pestanya",
       "create_linked_note": "Crea una drecera",
       "search_replace": "Cerca i substitueix",
-      "split_view": "Commuta la visualització dividida",
       "view_cycle_live": "Passa a la previsualització en directe",
       "view_cycle_rich": "Passa al text enriquit",
       "view_cycle_split": "Passa a la visualització dividida",
@@ -2366,9 +2184,6 @@
     }
   },
   "backup_export": {
-    "page": {
-      "title": "Còpia de seguretat / Exportació"
-    },
     "common": {
       "all_workspaces": "tots els espais de treball",
       "skip_s3_attachments": "No incloguis els fitxers adjunts d'S3 al ZIP (arxiu més lleuger)",
@@ -2466,24 +2281,18 @@
     }
   },
   "login": {
-    "page": {
-      "title": "Inici de sessió"
-    },
     "redirecting": "S'està redirigint...",
     "show_password": "Mostra la contrasenya",
     "hide_password": "Amaga la contrasenya",
     "admin_warning": "Inicieu la sessió amb el nom d'usuari <code>{{username}}</code> i la contrasenya <code>admin</code>. Un cop dins, canvieu immediatament la contrasenya als paràmetres. També podeu canviar el nom d'usuari.",
     "fields": {
-      "username": "Nom d'usuari",
       "username_or_email": "Nom d'usuari o adreça electrònica",
-      "password": "Contrasenya",
-      "profile": "Seleccioneu el perfil"
+      "password": "Contrasenya"
     },
     "remember_me": "Recorda'm durant {{days}} dies",
     "remember_me_one": "Recorda'm durant 1 dia",
     "button": "Inicia la sessió",
     "oidc_other_account": "Inicia la sessió amb un altre compte",
-    "no_profiles": "No hi ha cap perfil d'usuari disponible. Poseu-vos en contacte amb l'administrador.",
     "errors": {
       "invalid_credentials": "El nom d'usuari o la contrasenya no són correctes.",
       "oidc_disabled": "Un administrador ha desactivat el vostre compte. Poseu-vos-hi en contacte per obtenir més informació.",
@@ -2529,15 +2338,7 @@
     "idle_signed_out": "S'ha tancat la sessió automàticament després d'un període d'inactivitat. Torneu a iniciar la sessió per tornar on éreu."
   },
   "restore_import": {
-    "page": {
-      "title": "Restauració / Importació"
-    },
-    "advanced": {
-      "show": "Mostra les opcions d'importació avançades",
-      "hide": "Amaga les opcions d'importació avançades"
-    },
     "messages": {
-      "database_restored": "S'ha restaurat la base de dades correctament.",
       "complete_backup_restored": "{{message}}",
       "notes_imported": "S'han importat {{count}} notes a l'espai de treball «{{workspace}}», carpeta «{{folder}}».",
       "attachments_imported": "{{message}}",
@@ -2565,9 +2366,6 @@
     "errors": {
       "complete_restore_form_not_found": "No s'ha trobat el formulari de restauració completa. Torneu-ho a provar.",
       "form_not_found": "No s'ha trobat el formulari. Torneu-ho a provar.",
-      "select_backup_first": "Primer seleccioneu un fitxer de còpia de seguretat.",
-      "restore_error": "Error de restauració: {{error}}",
-      "no_backup_file_or_upload": "No s'ha proporcionat cap fitxer de còpia de seguretat o s'ha produït un error en pujar-lo.",
       "complete_restore_error": "Error de la restauració completa: {{error}}{{message}}",
       "no_complete_backup_file_or_upload": "No s'ha proporcionat cap fitxer de còpia de seguretat completa o s'ha produït un error en pujar-lo.",
       "import_error": "Error d'importació: {{error}}",
@@ -2607,16 +2405,12 @@
       "no_backup_found_hint": "Primer executeu l'ordre docker cp.",
       "completed_successfully_prefix": "La restauració per còpia directa de fitxers ha finalitzat correctament.",
       "failed_prefix": "No s'ha pogut fer la restauració per còpia directa de fitxers:",
-      "backup_not_found_for_restoration": "No s'ha trobat el fitxer de còpia de seguretat per a la restauració.",
-      "buttons": {
-        "yes_restore_direct_copy": "Sí, restaura per còpia directa"
-      }
+      "backup_not_found_for_restoration": "No s'ha trobat el fitxer de còpia de seguretat per a la restauració."
     },
     "individual_notes": {
       "default_title_with_date": "Nota importada {{date}}",
       "file_count_one": "1 nota",
       "file_count_many": "{{count}} notes",
-      "summary": "S'importaran {{fileText}} a l'espai de treball del Poznote sense assignar-les a cap carpeta.",
       "errors": {
         "too_many_files": "Heu seleccionat massa fitxers. Màxim permès: {{max}}. N'heu seleccionat: {{count}}.",
         "workspace_not_found": "L'espai de treball no existeix",
@@ -2660,14 +2454,11 @@
         "workspace": "Espai de treball de destinació",
         "loading": "S'està carregant...",
         "folder": "Carpeta de destinació",
-        "optional": "opcional",
         "frontmatter_warning": "Una clau folder a la capçalera YAML d'un fitxer Markdown té prioritat sobre la carpeta de destinació. Aquesta carpeta ja ha d'existir; si no, la nota es crea a l'arrel de l'espai de treball.",
         "zip_folders_description": "Si el ZIP conté carpetes, es crearan automàticament com a carpetes al Poznote i se'n conservarà la jerarquia (subcarpetes incloses).",
         "no_folder": "Sense carpeta (nivell arrel)",
         "select_files": "Seleccioneu els fitxers",
         "supported_formats": "Formats admesos: .html, .md, .markdown, .txt, .json, .zip",
-        "description_html": "Importeu fitxers HTML, Markdown, de text o JSON individuals, o un arxiu ZIP que contingui diversos fitxers.<br><br>El títol es crearà automàticament a partir del nom del fitxer (sense extensió), tret que hi hagi una clau title definida a la capçalera YAML dels fitxers MD.<br><br><strong>Llistes de tasques:</strong> els fitxers .json que contenen matrius de tasques i els fitxers .md amb sintaxi de caselles (- [ ] o - [x]) s'importen automàticament com a llistes de tasques.",
-        "helper": "Podeu seleccionar diversos fitxers alhora (màxim 50 fitxers). Formats admesos: .html, .md, .markdown, .txt, .json",
         "dropzone_title": "Deixeu anar fitxers aquí o feu clic per navegar",
         "clear_selection": "Elimina la selecció",
         "selected_count": "{{count}} fitxers seleccionats",
@@ -2750,10 +2541,6 @@
       "ok": "D'acord",
       "no_zip_selected_title": "No s'ha seleccionat cap fitxer ZIP",
       "no_zip_selected_restore": "Seleccioneu un fitxer ZIP de còpia de seguretat completa abans de continuar amb la restauració.",
-      "no_zip_selected_notes": "Seleccioneu un fitxer ZIP que contingui notes abans d’importar.",
-      "no_zip_selected_attachments": "Seleccioneu un fitxer ZIP que contingui fitxers adjunts abans de continuar amb la importació.",
-      "no_sql_selected_title": "No s'ha seleccionat cap fitxer SQL",
-      "no_sql_selected_body": "Seleccioneu un fitxer SQL abans de continuar amb la importació de la base de dades.",
       "no_files_selected_title": "No s'ha seleccionat cap fitxer",
       "no_files_selected_body": "Seleccioneu un o més fitxers HTML o Markdown abans de continuar amb la importació.",
       "too_many_files_title": "Heu seleccionat massa fitxers",
@@ -2814,122 +2601,13 @@
       "summary": "Notes importades: {{imported}}; actualitzades: {{updated}}."
     }
   },
-  "markdown_guide": {
-    "page_title": "Guia de Markdown",
-    "title": "Guia de Markdown",
-    "toc": {
-      "label": "Taula de continguts",
-      "title": "Taula de continguts"
-    },
-    "common": {
-      "syntax": "Sintaxi",
-      "result": "Resultat"
-    },
-    "sections": {
-      "headers": {
-        "title": "Títols",
-        "heading1": "Títol 1",
-        "heading2": "Títol 2",
-        "heading3": "Títol 3"
-      },
-      "text_formatting": {
-        "title": "Format del text",
-        "bold": "text en negreta",
-        "italic": "text en cursiva",
-        "strikethrough": "text ratllat",
-        "inline_code": "codi en línia"
-      },
-      "unordered_lists": {
-        "title": "Llistes no ordenades",
-        "item_one": "Element u",
-        "item_two": "Element dos",
-        "nested_item": "Element imbricat"
-      },
-      "ordered_lists": {
-        "title": "Llistes ordenades",
-        "first": "Primer",
-        "second": "Segon",
-        "third": "Tercer"
-      },
-      "checkboxes": {
-        "title": "Caselles de selecció",
-        "unchecked_note": "Element sense marcar (només un espai)",
-        "unchecked": "Element sense marcar",
-        "checked": "Element marcat"
-      },
-      "images": {
-        "title": "Imatges",
-        "alt_text": "Text alternatiu",
-        "preview": "(previsualització de la imatge)"
-      },
-      "urls": {
-        "title": "URL",
-        "link_text": "Text de l'enllaç"
-      },
-      "code_blocks": {
-        "title": "Blocs de codi"
-      },
-      "quotes": {
-        "title": "Cites",
-        "quote_text": "Això és una cita",
-        "quote_line2": "que ocupa dues línies"
-      },
-      "line_breaks": {
-        "title": "Salts de línia",
-        "description": "Un sol salt de línia en mode d'edició crea un salt de línia a la previsualització.",
-        "first_line": "Primera línia",
-        "second_line": "Segona línia"
-      },
-      "horizontal_rule": {
-        "title": "Línia horitzontal"
-      },
-      "tables": {
-        "title": "Taules",
-        "col_name": "Nom",
-        "col_value": "Valor"
-      },
-      "math": {
-        "title": "Equacions matemàtiques",
-        "inline": {
-          "title": "Equacions en línia"
-        },
-        "block": {
-          "title": "Equacions en bloc"
-        },
-        "examples": {
-          "title": "Més exemples"
-        }
-      },
-      "mermaid": {
-        "title": "Diagrames Mermaid",
-        "node_a": "Escriu en Markdown",
-        "node_b": "Cal un diagrama?",
-        "node_c": "Fes servir Mermaid",
-        "node_d": "Continua escrivint",
-        "edge_yes": "Sí",
-        "edge_no": "No"
-      }
-    }
-  },
   "public": {
-    "button": "Notes compartides",
-    "view_public_notes": "Mostra les notes compartides",
-    "page": {
-      "title": "Notes compartides",
-      "no_public_notes": "Encara no hi ha cap nota compartida.",
-      "public_hint": "Compartiu una nota fent clic al botó del núvol de la barra d'eines de la nota."
-    },
     "filter_placeholder": "Filtra pel nom o l'enllaç...",
     "no_filter_results": "Cap element no coincideix amb la cerca.",
-    "filter_all": "Tot",
-    "filter_notes": "Notes",
-    "filter_folders": "Carpetes",
     "sort_label": "Ordena els elements compartits",
     "sort_name": "Ordena per nom",
     "sort_updated": "Ordena per última edició",
     "sort_shared": "Ordena per data de compartició",
-    "no_shared_notes": "Encara no hi ha cap nota compartida.",
-    "no_shared_folders": "Encara no hi ha cap carpeta compartida.",
     "no_shares": "Encara no hi ha cap compartició.",
     "no_shares_hint": "Compartir una nota o una carpeta li dona un enllaç que s'obre en qualsevol navegador, sense cap compte de Poznote.",
     "no_shares_note": "Per compartir una nota, obriu-la i feu clic a {{icon}} a la seva barra d'eines, o trieu «{{share}}» al seu menú de la barra lateral.",
@@ -2939,7 +2617,6 @@
     "no_shares_list": "Les comparticions d'aquest espai de treball es llistaran aquí, juntament amb el que altres usuaris comparteixin amb vós.",
     "restrict_users": "Restringeix a usuaris",
     "restrict_users_mobile": "Restringeix",
-    "restrict_users_placeholder": "Seleccioneu usuaris...",
     "restricted_badge": "Restringit",
     "restricted_help": "Quan està restringit, només els usuaris de la llista poden accedir a aquesta compartició després d'iniciar la sessió.",
     "disabled_badge": "Inaccessible",
@@ -2983,13 +2660,9 @@
     },
     "no_users_found": "No s'ha trobat cap altre usuari",
     "users_loading": "S'estan carregant els usuaris...",
-    "shared_with_me": "Compartits amb mi",
     "shared_by": "Compartit per",
-    "no_shared_with_me": "Encara no s'ha compartit res amb vós.",
-    "tree_tools": "Arbre de carpetes",
     "expand_all": "Amplia-ho tot",
     "collapse_all": "Redueix-ho tot",
-    "tree_search_hint": "Els resultats de la cerca es mostren ampliats automàticament.",
     "expand_folder": "Amplia la carpeta",
     "collapse_folder": "Redueix la carpeta",
     "login_required_title": "Cal iniciar la sessió",
@@ -2998,10 +2671,6 @@
     "access_denied_message": "No teniu permís per veure aquest contingut.",
     "table": {
       "name": "Nom",
-      "note": "Nota",
-      "path": "Camí / carpeta",
-      "url": "URL compartit",
-      "folder": "Carpeta",
       "token": "Enllaç",
       "actions": "Accions"
     },
@@ -3012,18 +2681,10 @@
       "url_copied": "S'ha copiat l'URL.",
       "revoke": "Revoca"
     },
-    "direct_share": "Nota compartida",
     "via_folder": "Compartida a través d'una carpeta",
-    "shared_folder_title": "Carpeta compartida",
     "note_shared_through_folder": "Nota compartida a través d'una carpeta pare",
     "folder_shared_through_parent": "Carpeta compartida a través de la carpeta pare",
     "token_help": "L'enllaç personalitzat és la part única que trieu a l'URL públic. Per exemple, amb projecte-2026 s'obté https://el-vostre-domini.example/projecte-2026 per a una nota o https://el-vostre-domini.example/folder/projecte-2026 per a una carpeta.",
-    "indexable": "Indexable",
-    "password_protected": "Protegit amb contrasenya",
-    "add_password_title": "Afegeix protecció amb contrasenya",
-    "change_password_title": "Canvia la contrasenya",
-    "password_remove_hint": "Deixeu-ho buit per eliminar la protecció amb contrasenya.",
-    "enter_new_password": "Introduïu una contrasenya nova",
     "protection": {
       "title": "Protegit amb contrasenya",
       "note_heading": "Protegida amb contrasenya",
@@ -3074,22 +2735,11 @@
   "kanban": {
     "uncategorized": "Sense categoria",
     "actions": {
-      "enable": "Activa la visualització Kanban",
-      "disable": "Desactiva la visualització Kanban",
       "open": "Obre la visualització Kanban"
     },
     "add_column": "Afegeix una columna",
     "new_column_title": "Columna nova",
     "new_column_placeholder": "Nom de la columna",
-    "notifications": {
-      "activated_title": "S'ha activat la visualització Kanban",
-      "activated_message": "Aquesta carpeta ara és en mode Kanban. Feu clic a la icona per obrir el tauler."
-    },
-    "list": {
-      "filter_placeholder": "Filtra pel nom del tauler...",
-      "no_boards": "Encara no hi ha cap tauler Kanban.",
-      "hint": "Activeu la visualització Kanban en una carpeta per veure-la aquí."
-    },
     "completed": {
       "show": "Mostra les completades",
       "hide": "Amaga les completades",
@@ -3122,8 +2772,6 @@
     }
   },
   "sidebar": {
-    "display": "Visualització",
-    "home": "Tauler",
     "settings": "Paràmetres",
     "create": "Crea",
     "expand_all_folders": "Amplia totes les carpetes",
@@ -3136,8 +2784,7 @@
       "title": "Altres comptes",
       "error": "No s'han pogut carregar les notes d'aquest compte",
       "empty": "No hi ha notes",
-      "open": "Obre aquest compte",
-      "view_here": "Mostra en una pestanya, sense canviar de compte"
+      "open": "Obre aquest compte"
     },
     "show_offline_dots": "Mostra els punts de fora de línia",
     "hide_offline_dots": "Amaga els punts de fora de línia",
@@ -3183,19 +2830,9 @@
     }
   },
   "home": {
-    "title": "Tauler",
-    "dashboard": "Tauler",
     "folders": "Carpetes",
-    "shared_notes": "Notes compartides",
-    "shared_folders": "Carpetes compartides",
     "shares": "Comparticions",
-    "kanban": "Kanban",
-    "note": "nota",
-    "notes": "notes",
-    "support_poznote": "Doneu suport al Poznote",
-    "version": "Versió",
     "filter_placeholder": "Filtra...",
-    "no_filter_results": "No s'ha trobat cap resultat.",
     "graph": "Graf"
   },
   "search": {
@@ -3604,25 +3241,16 @@
     "warning": "No us refieu d'aquesta funció com a única còpia de seguretat.\nExporteu les dades periòdicament amb la funció de còpia de seguretat de Paràmetres.",
     "confirm_push": "Voleu enviar totes les notes i els fitxers adjunts a {{provider}}? Els fitxers existents s'actualitzaran i els fitxers que ja no són al Poznote s'eliminaran del repositori.",
     "confirm_pull": "Voleu obtenir totes les notes i els fitxers adjunts de {{provider}}? Les dades locals se sobreescriuran amb la versió remota. Les notes que no es trobin a {{provider}} es mouran a la paperera.",
-    "confirm_auto_pull": "S'ha iniciat una sessió nova. Voleu obtenir els canvis de {{provider}}?",
     "confirm_auto_pull_warning": "S'ha iniciat una sessió nova. Voleu obtenir els canvis de {{provider}}?\n\nLes notes locals que no es trobin a {{provider}} es mouran a la paperera.",
-    "auto_pull_complete": "S'han obtingut els canvis de Git. S'està actualitzant la pàgina...",
-    "auto_pull_no_changes": "S'han obtingut els canvis de Git. No s'ha trobat cap canvi.",
-    "pulling": "S'estan obtenint els canvis...",
     "starting": "S'està sincronitzant...",
     "completed": "Completat.",
     "config": {
-      "title": "Configuració",
       "status": "Estat",
       "repository": "Repositori",
       "branch": "Branca",
-      "mode": "Mode de sincronització",
       "token": "Testimoni d'accés",
       "token_set": "Configurat",
-      "token_missing": "No configurat",
       "not_configured": "No configurat",
-      "not_configured_yet": "Per configurar",
-      "hint": "La sincronització amb {{provider}} està desactivada. Un administrador la pot activar a Paràmetres > Eines d'administració.",
       "hint_enable": "La sincronització amb Git està desactivada. Un administrador la pot activar a Paràmetres > Eines d'administració.",
       "provider": "Proveïdor",
       "api_base": "URL base de l'API",
@@ -3639,31 +3267,14 @@
       "saving": "S'ha desat la configuració"
     },
     "test": {
-      "title": "Prova de connexió",
       "button": "Prova la connexió"
     },
-    "last_sync": {
-      "title": "Última sincronització",
-      "action": "Acció",
-      "time": "Hora",
-      "pushed": "Enviat",
-      "pulled": "Obtingut",
-      "notes": "notes"
-    },
     "actions": {
-      "title": "Accions de sincronització",
-      "workspace": "Espai de treball: {{workspace}}",
-      "target_workspace": "Espai de treball de destinació",
-      "all_workspaces": "Tots els espais de treball",
       "home_hint": "L'enviament i l'obtenció es poden fer des de la barra lateral de l'inici",
       "push": {
-        "title": "Envia a {{provider}}",
-        "description": "Exporta totes les notes i els fitxers adjunts a {{provider}} com a fitxers plans. Actualitza els fitxers existents i elimina els fitxers que ja no existeixen al Poznote.",
         "button": "Envia"
       },
       "pull": {
-        "title": "Obtén de {{provider}}",
-        "description": "Importa totes les notes i els fitxers adjunts de {{provider}}. Sobreescriu el contingut local i mou a la paperera les notes que no són al repositori.",
         "button": "Obtén"
       }
     },
@@ -3686,15 +3297,6 @@
       "show_changes": "Només els canvis",
       "show_all": "Mostra-ho tot",
       "no_changes": "No s'ha trobat cap canvi a la depuració."
-    },
-    "not_configured": {
-      "title": "La sincronització amb {{provider}} no està configurada",
-      "description": "Per fer servir la sincronització amb {{provider}}, heu de configurar les credencials de {{provider}} al fitxer .env.",
-      "steps_title": "Instruccions de configuració",
-      "step1": "Creeu un testimoni d'accés personal de {{provider}} amb l'abast 'repo'",
-      "step2": "Creeu un repositori de {{provider}} (públic o privat) per a les notes",
-      "step3": "Afegiu la configuració al fitxer .env",
-      "step4": "Reinicieu l'aplicació perquè els canvis tinguin efecte"
     }
   },
   "sort": {
@@ -3772,8 +3374,6 @@
     }
   },
   "workspace_menu": {
-    "acting_as": " (actuant com a {{user}})",
-    "workspaces": "Espais de treball",
     "logout": "Tanca la sessió"
   },
   "page_title": {
@@ -3788,27 +3388,17 @@
       "scan_button": "Cerca fitxers orfes",
       "delete_button": "Suprimeix els fitxers orfes",
       "delete_confirm": "Segur que voleu suprimir permanentment aquests fitxers?",
-      "table_user_id": "Identificador d'usuari",
       "table_total_files": "Total de fitxers",
-      "table_orphans_found": "Fitxers orfes trobats",
       "table_details": "Fitxers",
-      "orphans_label": "orfes",
       "deleted_files": "S'han suprimit {{count}} fitxers",
       "table_user_id_short": "Usuari",
       "table_orphans_found_short": "Orfes",
-      "view_files": "Mostra {{count}} fitxers",
-      "modal_title": "Fitxers orfes",
-      "modal_title_user": "Fitxers orfes - Usuari",
-      "files_label": "fitxers"
+      "view_files": "Mostra {{count}} fitxers"
     },
     "storage_stats": {
       "title": "Estadístiques d'emmagatzematge",
       "description": "Nombre de notes i espai de disc que fa servir cada compte.",
       "quota_click_tip": "Consell: feu clic a un valor de quota de la taula per canviar-lo per a aquell compte.",
-      "user_description": "Nombre de notes i espai de disc que fa servir el vostre compte.",
-      "user_s3_notice": "Els fitxers adjunts s'emmagatzemen a l'emmagatzematge S3 en lloc de localment, tal com ho ha configurat l'administrador.",
-      "db_help": "La base de dades emmagatzema els paràmetres i el text sense format de les notes, que es fa servir per a les cerques ràpides.",
-      "files_help": "Els fitxers són el contingut de les vostres notes.",
       "table_id": "ID",
       "table_account": "Compte",
       "table_notes": "Notes",
@@ -4005,7 +3595,6 @@
     }
   },
   "backlinks": {
-    "title": "Enllaços entrants",
     "mentions": {
       "show": "Mostra el text al voltant de cada enllaç",
       "hide": "Amaga el text al voltant de cada enllaç",
@@ -4014,14 +3603,11 @@
     }
   },
   "multiuser": {
-    "acting_as": "actuant com a {{user}}",
     "admin": {
       "maintenance": {
         "title": "Regeneració de la base de dades principal",
-        "subtitle": "Restaura els perfils d'usuari i els enllaços de compartició pública",
         "description": "La base de dades principal (master.db) emmagatzema la informació dels usuaris, els seus enllaços públics i els paràmetres globals del Poznote. Si aquest fitxer es perd o es corromp, o si alguns enllaços públics deixen de funcionar després de copiar o moure manualment carpetes d'usuari, aquesta eina analitza les carpetes 'data/users' per tornar a registrar automàticament els comptes, recuperar-ne els noms reals de les bases de dades personals i restaurar tots els enllaços de compartició pública.",
         "repair_registry": "Regenera",
-        "repair_registry_confirm": "S'analitzaran totes les carpetes d'usuari i es regenerarà la base de dades principal. Voleu continuar?",
         "repair_registry_success": "S'ha regenerat la base de dades principal correctament:\n\n- {{scanned}} carpetes analitzades\n- {{added}} usuaris restaurats\n- {{links}} enllaços compartits regenerats",
         "repair_registry_skipped": "- {{skipped}} enllaços compartits conservats per un altre compte",
         "repair_registry_error": "Error de regeneració: {{error}}"
@@ -4048,7 +3634,6 @@
       "export_csv": "Exporta a CSV",
       "edit_user": "Edició de l'usuari",
       "filter_placeholder": "Filtra els usuaris...",
-      "hide_inactive": "Amaga els comptes desactivats",
       "pager": {
         "previous": "Anterior",
         "next": "Següent",
@@ -4063,7 +3648,6 @@
       "toggle_admin": "Concedeix o revoca els privilegis d'administrador",
       "admin_id_1_locked": "No es pot treure el rol d'administrador a l'usuari amb ID 1",
       "email_usage_note": "Els usuaris poden iniciar la sessió amb l'adreça electrònica en lloc del nom d'usuari. Les adreces electròniques també es fan servir per a l'autenticació OIDC i per als correus de recordatori, si estan configurats.",
-      "admin_note": "Feu servir la casella Admin. per concedir o revocar els privilegis d'administrador a un altre usuari.",
       "account_access": {
         "column": "Accés a notes",
         "title": "Accés a notes",
@@ -4092,18 +3676,7 @@
       "password_management": {
         "manage_password": "Contrasenya",
         "reset_password": "Restableix la contrasenya",
-        "set_password": "Defineix la contrasenya",
         "reset_to_default": "Restableix la contrasenya per defecte",
-        "modal_help": "Definiu una contrasenya personalitzada per a aquest compte o restabliu la contrasenya per defecte.",
-        "current_mode": "Mode actual",
-        "set_help": "Almenys 4 caràcters.",
-        "reset_help": "Elimina la contrasenya personalitzada i torna a la contrasenya per defecte d'aquest usuari.",
-        "reset_confirm": "Voleu restablir la contrasenya per defecte de «{{username}}»?",
-        "set_new_password": "Contrasenya nova per a «{{username}}»:",
-        "reset_success": "S'ha restablert la contrasenya per defecte.",
-        "set_success": "S'ha actualitzat la contrasenya correctament.",
-        "status_custom": "Personalitzada",
-        "status_default": "Per defecte",
         "status_custom_detail": "Aquest usuari fa servir una contrasenya personalitzada.",
         "status_default_detail": "Aquest usuari fa servir la contrasenya per defecte.",
         "changed_at_prefix": "Actualitzada:",
@@ -4192,8 +3765,7 @@
       "mismatch": "Les contrasenyes noves no coincideixen",
       "too_short": "La contrasenya ha de tenir almenys 4 caràcters",
       "incorrect_current": "La contrasenya actual no és correcta"
-    },
-    "success": "S'ha canviat la contrasenya correctament."
+    }
   },
   "app_passwords": {
     "status": {
@@ -4331,11 +3903,9 @@
   },
   "oidc_admin": {
     "title": "Configuració d'OIDC",
-    "description": "Configureu l'autenticació OpenID Connect (SSO). Per seguretat, l'identificador i el secret del client es configuren al fitxer .env.",
     "saved": "S'ha desat la configuració d'OIDC correctament.",
     "error_saving": "S'ha produït un error en desar alguns paràmetres. Torneu-ho a provar.",
     "error_csrf": "L'enviament del formulari no és vàlid. Torneu-ho a provar.",
-    "deprecated": "Obsolet",
     "section_general": "General",
     "section_credentials": "Credencials",
     "section_advanced": "Avançat",
@@ -4345,8 +3915,6 @@
       "enabled": "Activa l'autenticació OIDC",
       "provider_name": "Nom del proveïdor",
       "issuer": "URL de l'emissor",
-      "client_id": "Identificador del client",
-      "client_secret": "Secret del client",
       "scopes": "Àmbits",
       "discovery_url": "URL de descobriment",
       "redirect_uri": "URI de redirecció",
@@ -4359,7 +3927,6 @@
       "max_users": "Nombre màxim de comptes",
       "allowed_users": "Usuaris permesos",
       "api_audience": "Audiència del JWT de l'API",
-      "disable_normal_login": "Desactiva l'inici de sessió amb nom d'usuari i contrasenya (només SSO)",
       "disable_basic_auth": "Desactiva l'autenticació HTTP Basic per a l'API"
     },
     "hints": {
@@ -4379,7 +3946,6 @@
       "max_users_current": "Actualment: {{count}} perfils.",
       "allowed_users": "Escriviu una adreça electrònica o un nom d'usuari i premeu Retorn per afegir-lo. Deixeu-ho buit per permetre tots els usuaris autenticats.",
       "api_audience": "Declaració aud acceptada per a les sol·licituds de l'API amb JWT Bearer d'OIDC. Deixeu-ho buit per fer servir l'identificador del client. Feu servir comes per a diverses audiències.",
-      "disable_normal_login": "Quan està activat, a la pàgina d'inici de sessió només hi ha disponible l'inici de sessió amb OIDC",
       "disable_normal_login_env": "Per desactivar l'inici de sessió amb contrasenya (només SSO), definiu POZNOTE_OIDC_DISABLE_NORMAL_LOGIN=true al fitxer .env.",
       "disable_normal_login_active": "(Actiu actualment)",
       "sso_only_admin_password": "Podeu fer que aquesta instància sigui només SSO definint POZNOTE_OIDC_DISABLE_NORMAL_LOGIN=true al fitxer .env.",
@@ -4399,17 +3965,9 @@
     "disabled": "S'ha desactivat la configuració d'SMTP.",
     "error_saving": "S'ha produït un error en desar la configuració d'SMTP.",
     "error_csrf": "L'enviament del formulari no és vàlid. Torneu-ho a provar.",
-    "section_delivery": "Enviament dels correus de recordatori",
     "section_provider": "Proveïdor SMTP",
-    "section_links": "Enllaços",
-    "section_test": "Prova",
     "security_none": "Cap",
-    "actions": {
-      "enable": "Activa l'SMTP",
-      "disable": "Desactiva l'SMTP"
-    },
     "status": {
-      "configured": "Configurat",
       "not_configured": "No configurat"
     },
     "fields": {
@@ -4419,22 +3977,14 @@
       "security": "Xifratge",
       "username": "Nom d'usuari",
       "password": "Contrasenya",
-      "clear_password": "Esborra la contrasenya emmagatzemada",
       "from_email": "Adreça electrònica del remitent",
-      "from_name": "Nom del remitent",
-      "app_url": "URL de l'aplicació",
-      "test_recipient": "Destinatari de la prova"
+      "from_name": "Nom del remitent"
     },
     "hints": {
-      "enabled": "Quan està activat, el Poznote pot fer servir aquest proveïdor SMTP per enviar correus.",
       "security_summary": "STARTTLS normalment fa servir el port 587 i passa a TLS després de connectar-se. SSL/TLS està xifrat des de la connexió, normalment al port 465. Cap no fa servir cap xifratge.",
       "security_tls": "STARTTLS: connexió estàndard i després pas a TLS, normalment al port 587.",
       "security_ssl": "SSL/TLS: xifrat des de la connexió, normalment al port 465.",
-      "security_none": "Cap: sense xifratge, només per a un relé local o una xarxa de confiança.",
-      "password_configured": "Hi ha una contrasenya configurada. Deixeu-ho en blanc per conservar-la.",
-      "password_empty": "No hi ha cap contrasenya configurada.",
-      "app_url": "Es fa servir per incloure un enllaç directe a la nota als correus de recordatori. Aquest valor es detecta automàticament; editeu-lo si el vostre URL públic és diferent.",
-      "test_recipient": "Feu-ho servir per verificar el proveïdor abans d'activar la configuració d'SMTP."
+      "security_none": "Cap: sense xifratge, només per a un relé local o una xarxa de confiança."
     },
     "test": {
       "button": "Envia un correu de prova",
@@ -4545,8 +4095,6 @@
     "removed": "S'ha eliminat el recordatori",
     "repeats": "Es repeteix",
     "just_now": "Ara mateix",
-    "new_notifications": "Teniu",
-    "notification_s": "notificacions",
     "email": {
       "subject": "Recordatori: {{note}}",
       "intro": "Teniu un recordatori pendent al Poznote.",
@@ -4561,13 +4109,6 @@
     },
     "modal": {
       "title": "Recordatori",
-      "date_label": "Data i hora",
-      "in_30min": "30 min",
-      "in_1h": "1 hora",
-      "in_3h": "3 hores",
-      "tomorrow": "Demà",
-      "in_1week": "1 setmana",
-      "remove": "Elimina el recordatori",
       "email_toggle": "Envia'm un correu",
       "email_hint": "A {{email}}",
       "select_date": "Seleccioneu una data i una hora",
@@ -4610,7 +4151,6 @@
   "note_lock": {
     "banner": "Només lectura: {{user}} està editant aquesta nota.",
     "current_user_other_tab": "Només lectura: el mateix usuari ja està editant aquesta nota en una altra pestanya o en un altre dispositiu.",
-    "checking": "S'està comprovant l'accés d'edició...",
     "unavailable": "Només lectura: no es pot verificar l'accés d'edició d'aquesta nota.",
     "another_user": "un altre usuari",
     "popup_title": "Atenció",
@@ -4649,7 +4189,6 @@
     "note_changed_conflict": "Aquesta nota s'ha modificat fora d'aquesta pestanya mentre teníeu canvis no desats aquí. Els dos conjunts de canvis se superposen i no s'han pogut combinar automàticament."
   },
   "dashboard": {
-    "title": "Tauler de notes",
     "empty": "Encara no hi ha cap nota preferida. Marqueu notes com a preferides per fixar-les en aquest tauler.",
     "filter_placeholder": "Filtra pel títol, el contingut o l'etiqueta...",
     "pin_note": "Fixa a dalt",
@@ -4657,18 +4196,11 @@
     "pin_error": "No s'ha pogut actualitzar l'estat de fixació.",
     "reorder_error": "No s'ha pogut desar l'ordre de les targetes.",
     "others_section": "Altres",
-    "unpin": "Elimina dels preferits",
-    "no_folder": "Altres notes",
-    "toggle_all": "Mostra totes les notes",
-    "toggle_favorites": "Mostra només les preferides",
     "view": {
-      "button": "Visualització",
-      "size": "Mida de les targetes",
       "size_small": "Petita",
       "size_medium": "Mitjana",
       "size_large": "Gran",
       "size_wide": "Ampla",
-      "layout": "Disposició",
       "layout_grid": "Quadrícula",
       "layout_list": "Llista",
       "full_height": "Targetes d'alçada completa"
@@ -4676,7 +4208,6 @@
     "scope": {
       "title": "Abast",
       "hint": "Trieu els espais de treball que es mostraran. Una etiqueta selecciona tots els espais de treball que la tenen.",
-      "menu_item": "Diversos espais de treball...",
       "all": "Tots els espais de treball",
       "by_tag": "Per etiqueta",
       "workspaces": "Espais de treball",
@@ -4692,7 +4223,6 @@
       "manage_workspaces": "Gestiona els espais de treball"
     },
     "modified": {
-      "button": "Filtra per l'última modificació",
       "any": "En qualsevol moment",
       "today": "Avui",
       "week": "Últims 7 dies",
@@ -4701,7 +4231,6 @@
       "year": "Últims 12 mesos"
     },
     "tag_filter": {
-      "button": "Filtra per etiqueta",
       "all": "Totes les etiquetes",
       "empty": "No hi ha etiquetes en aquest tauler.",
       "search": "Filtra les etiquetes...",
@@ -5216,7 +4745,6 @@
     "progress": "{{completed}} de {{total}} tasques completades",
     "filter_all": "Totes",
     "filter_open": "Per fer",
-    "filter_important": "Importants",
     "filter_overdue": "Vençudes",
     "filter_dated": "Amb data de venciment",
     "filter_completed": "Completades",
@@ -5570,12 +5098,6 @@
         "subfolder_singular_html": "<strong>• {{count}}</strong> subcarpeta també se suprimirà"
       }
     },
-    "empty": {
-      "confirm_button": "Envia les notes a la paperera",
-      "confirm_message": "Segur que voleu moure totes les notes de «{{folder}}» a la paperera?",
-      "success_moved_to_trash": "S'han mogut a la paperera totes les notes de la carpeta: {{folder}}",
-      "title": "Buidatge de la carpeta"
-    },
     "errors": {
       "cannot_rename_system_folders": "No es pot canviar el nom de les carpetes del sistema",
       "check_content_prefix": "S'ha produït un error en comprovar el contingut de la carpeta: {{error}}",
@@ -5583,7 +5105,6 @@
       "create_title": "No s'ha pogut crear la carpeta",
       "delete_prefix": "S'ha produït un error en suprimir la carpeta: {{error}}",
       "duplicate_prefix": "S'ha produït un error en duplicar la carpeta: {{error}}",
-      "empty_folder_prefix": "S'ha produït un error en buidar la carpeta: {{error}}",
       "generic_prefix": "Error: {{error}}",
       "load_prefix": "S'ha produït un error en carregar les carpetes: {{error}}",
       "move_files_prefix": "S'ha produït un error en moure els fitxers: {{error}}",
@@ -5733,11 +5254,6 @@
     "tab_close": "Tanca la pestanya",
     "delete_line": "Elimina la línia",
     "tree_open_new_tab": "Obre la nota en una pestanya nova, o el tauler Kanban de la carpeta"
-  },
-  "account_note": {
-    "banner": "Nota del compte {{account}}, només lectura",
-    "open_to_edit": "Obre per editar",
-    "not_found": "Aquesta nota ja no està disponible."
   },
   "tree_selection": {
     "count": "{{count}} seleccionats",
@@ -5900,7 +5416,6 @@
       "disabled": "Les notes fora de línia estan desactivades.",
       "disabled_hint": "Trieu quants dies de notes cal conservar a Paràmetres, Notes fora de línia.",
       "no_notes": "No hi ha notes disponibles fora de línia.",
-      "no_folders": "No hi ha cap carpeta conservada fora de línia.",
       "own_account_only": "Les còpies fora de línia només es conserven per al vostre compte."
     },
     "info": {

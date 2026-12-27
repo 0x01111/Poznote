@@ -8,8 +8,7 @@
   },
   "markdown_syntax": {
     "menu_item": "마크다운 구문",
-    "page_title": "마크다운 구문",
-    "heading": "Poznote에서 지원하는 마크다운 구문"
+    "page_title": "마크다운 구문"
   },
   "common": {
     "ok": "확인",
@@ -21,7 +20,6 @@
     "rename": "이름 바꾸기",
     "move": "이동",
     "close": "닫기",
-    "disable": "비활성화",
     "enabled": "활성화됨",
     "disabled": "비활성화됨",
     "not_defined": "설정되지 않음",
@@ -29,17 +27,12 @@
     "back_to_notes": "노트",
     "home": "홈",
     "back_to_home": "대시보드",
-    "back_to_settings": "설정으로 돌아가기",
     "back": "뒤로",
     "error": "오류",
     "success": "성공",
     "warning": "경고",
     "notification": "알림",
     "information": "정보",
-    "caution": "주의",
-    "tip": "팁",
-    "important": "중요",
-    "note": "참고",
     "untitled": "제목 없음",
     "access_denied": "접근이 거부되었습니다",
     "apply": "적용",
@@ -65,11 +58,6 @@
     "calendar": "달력",
     "confirm_action": "작업 확인",
     "confirmation": "확인",
-    "date": {
-      "days_ago": "일 전",
-      "today": "오늘",
-      "yesterday": "어제"
-    },
     "duplicate": "복제",
     "login": {
       "button": "로그인"
@@ -126,13 +114,10 @@
       "install_app": "기기에 Poznote를 앱(PWA)으로 설치합니다.",
       "check_updates": "최신 버전의 Poznote를 사용할 수 있는지 확인하세요.",
       "backup_export": "노트, 첨부 파일 및 데이터베이스를 백업으로 다운로드하세요.",
-      "restore_import": "백업을 복원하거나 노트를 이 인스턴스로 가져옵니다.",
-      "storage_stats_user": "노트 및 첨부 파일이 사용하는 저장 용량을 확인하세요.",
       "delete_account": "계정과 모든 데이터를 영구적으로 삭제하세요.",
       "login_display": "로그인 페이지에 표시되는 제목을 사용자 지정합니다.",
       "language": "인터페이스 언어를 변경합니다.",
       "main_font": "애플리케이션 전체에 사용되는 글꼴을 선택하세요.",
-      "markdown_font": "마크다운 편집기에서 사용되는 글꼴을 선택하세요.",
       "markdown_default_view_mode": "노트가 미리보기, 편집, 실시간 미리보기, 서식 있는 텍스트 또는 분할 모드에서 열릴지 선택하세요.",
       "markdown_new_note_view_mode": "새 노트를 분할, 편집, 실시간 미리보기 또는 서식 있는 텍스트 모드 중 어느 것으로 열지 선택하세요. 실시간 미리보기나 서식 있는 텍스트를 선택하면 다른 노트도 같은 보기로 바뀝니다. 휴대폰에서는 새 노트가 분할 모드로 열리지 않습니다.",
       "font_size": "노트, 사이드바, 코드 블록, 폴더 경로·태그·첨부 파일·백링크 행, 목차 및 설정 페이지의 글꼴 크기를 조정합니다.",
@@ -143,10 +128,7 @@
       "note_age_filter": "선택한 일수 내에 업데이트된 노트만 표시합니다.",
       "tasklist_insert_order": "새 할 일을 할 일 목록의 상단에 추가할지 하단에 추가할지 선택합니다.",
       "diary_date_format": "새 일기 항목의 제목을 지정하는 데 사용되는 날짜 형식을 선택합니다.",
-      "show_created": "노트 헤더에 생성 날짜를 표시합니다.",
-      "note_icons": "목록의 노트 제목 옆에 사용자 지정 아이콘을 표시합니다.",
       "note_color_palette": "노트에 사용할 수 있는 색상 팔레트를 사용자 지정합니다.",
-      "folder_counts": "각 폴더 옆에 노트 수를 표시합니다.",
       "notes_without_folders": "폴더 목록 앞 대신 폴더 목록 뒤에 폴더 없이 노트를 표시합니다.",
       "folder_icon_opens_kanban": "노트 목록에서 폴더 아이콘을 클릭하면 아이콘 선택기 대신 해당 폴더의 칸반 보기가 열립니다. 아이콘은 폴더 메뉴나 칸반 보기에서 계속 변경할 수 있습니다.",
       "folder_count_parentheses": "폴더의 노트 수를 작은 배지 대신 (12)처럼 괄호 안에 표시합니다.",
@@ -187,7 +169,6 @@
       "orphan_scanner": "더 이상 노트에 속하지 않는 첨부 파일을 찾아 정리하세요.",
       "storage_stats": "이 인스턴스의 모든 사용자에 대한 저장용량 사용량을 확인하세요.",
       "activity_log": "계정 삭제, 백업, 복원, 휴지통 비우기 및 작업 공간 삭제 등 민감한 작업을 검토합니다.",
-      "version": "GitHub에서 이 버전의 릴리스 노트를 엽니다.",
       "github": "GitHub에서 Poznote 소스 코드를 엽니다.",
       "api_rest": "Poznote REST API에 대한 정보를 표시합니다.",
       "website": "공식 Poznote 웹사이트를 엽니다.",
@@ -256,8 +237,6 @@
       "sidebar": "사이드바",
       "note_content": "노트 내용",
       "diary": "일기",
-      "other": "기타",
-      "about": "정보",
       "documentation": "정보"
     },
     "groups": {
@@ -288,19 +267,13 @@
       "backup_export": "백업/내보내기",
       "restore_import": "복원/가져오기",
       "git_sync": "Git 동기화",
-      "check_updates": "업데이트 확인",
       "version": "버전",
-      "api_docs": "API 문서",
       "documentation": "문서 GitHub",
       "discussions": "GitHub 토론",
-      "news": "Poznote 블로그",
       "website": "Poznote 웹사이트",
       "tips": "팁",
       "discord": "Discord",
-      "github_star": "GitHub에서 별표 남기기",
-      "guestbook": "Poznote 방명록",
       "support": "Poznote 후원",
-      "buy_me_a_coffee": "커피 한 잔 후원하기",
       "install_extension": "확장 프로그램 설치",
       "install_app": "애플리케이션 설치(PWA)",
       "custom_css": "사용자 지정 CSS 경로",
@@ -377,11 +350,7 @@
       "korean": "한국어",
       "japanese": "일본어",
       "catalan": "카탈루냐어",
-      "dutch": "네덜란드어",
-      "login_page": "로그인 페이지 언어:",
-      "saved": "언어 설정이 저장되었습니다",
-      "save_error": "언어를 저장할 수 없습니다.",
-      "reload_hint": "새로고침 중..."
+      "dutch": "네덜란드어"
     },
     "value_help": {
       "font_size_notes": "노트 내용",
@@ -450,7 +419,6 @@
       "name_and_target_required": "작업 공간 이름 및 대상이 필요합니다.",
       "name_exists": "이 이름을 가진 작업 공간이 이미 존재합니다.",
       "name_required": "작업 공간 이름이 필요합니다",
-      "no_workspace_selected": "작업 공간이 선택되지 않았습니다.",
       "not_found": "작업 공간을 찾을 수 없습니다",
       "source_target_must_differ": "소스와 대상 작업 공간은 달라야 합니다."
     },
@@ -556,7 +524,6 @@
     }
   },
   "display": {
-    "title": "화면 표시",
     "cards": {
       "main_font": "앱 글꼴",
       "markdown_font": "마크다운 편집기 글꼴",
@@ -577,8 +544,6 @@
       "notes_without_folders_after": "폴더 뒤에 노트 표시",
       "folder_icon_opens_kanban": "폴더 아이콘으로 칸반 보기 열기",
       "folder_count_parentheses": "폴더 개수를 괄호로 표시",
-      "show_folder_actions": "폴더 작업 표시",
-      "kanban_on_folder_click": "폴더 클릭 시 칸반 보기 열기",
       "index_icon_scale": "인덱스 아이콘 크기 조정",
       "icon_rail_scale": "아이콘 사이드바 아이콘 크기",
       "note_content_width": "노트 내용 폭",
@@ -598,7 +563,6 @@
       "note_virtual_space": "노트 아래 여백",
       "default_image_border_no_padding": "기본 이미지 테두리",
       "icon_sidebar_order": "아이콘 사이드바 레이아웃",
-      "notes_dashboard": "노트 보드",
       "spellcheck_html_notes": "맞춤법 검사",
       "note_autocapitalize": "자동 대문자",
       "slash_menu_trigger": "명령 메뉴 바로가기(컴퓨터)",
@@ -618,7 +582,6 @@
       "display_profiles": "표시 프로필"
     },
     "badges": {
-      "font_size_default": "기본값({{size}}px)",
       "note_font_size": "{{size}}px",
       "sidebar_font_size": "{{size}}px",
       "menus_font_size": "{{size}}px",
@@ -632,21 +595,11 @@
       "icon_sidebar_order_configure": "설정",
       "slash_menu_alt_slash": "Alt + /",
       "slash_menu_slash": "/",
-      "toolbar_mode": {
-        "both": "도구 모음 아이콘 + 슬래시 명령 메뉴",
-        "full": "도구 모음만",
-        "slash": "슬래시 명령만"
-      },
       "format_toolbar_mode_toolbar": "노트 도구 모음에서",
       "format_toolbar_mode_floating": "선택한 내용 위에 표시"
     },
     "alerts": {
       "error_saving_preference": "환경설정을 저장하는 중에 오류가 발생했습니다."
-    },
-    "timezone": {
-      "alerts": {
-        "update_error": "시간대를 업데이트하는 중에 오류가 발생했습니다."
-      }
     }
   },
   "tasklist": {
@@ -656,8 +609,6 @@
     "completed_section_one": "완료된 작업 1개",
     "completed_section_other": "완료된 작업 {{count}}개",
     "drag_to_reorder": "드래그하여 재정렬하세요.",
-    "add_to_top": "새 할 일을 상단에 추가",
-    "add_to_bottom": "새 할 일을 하단에 추가",
     "insert_order_top": "상단",
     "insert_order_bottom": "하단",
     "clear_completed": "완료한 할 일 지우기",
@@ -670,8 +621,6 @@
     "due_remove": "마감일 삭제",
     "due_remove_time": "시간 삭제",
     "move_to_list": "다른 목록으로 이동",
-    "mark_important": "중요 표시",
-    "unmark_important": "중요 표시 해제",
     "task_options": "할 일 옵션",
     "remind_me": "알림",
     "remind_me_hint": "마감일 및 시간에 알림이 발생합니다.",
@@ -760,7 +709,6 @@
       "characters": "문자 수:",
       "words": "단어 수:",
       "lines": "줄 수:",
-      "note_id": "노트 ID:",
       "full_path": "전체 경로:",
       "last_modified_from": "마지막 수정 위치:",
       "locked": "잠김:",
@@ -804,15 +752,12 @@
       "open_attachments": "첨부 파일 열기",
       "download": "{{filename}} 다운로드",
       "open": "{{filename}} 열기",
-      "copy_link": "링크 복사",
       "move": "다른 노트로 이동"
     },
     "errors": {
       "select_file": "업로드할 파일을 선택해주세요.",
       "no_note_selected": "노트를 선택하지 않았습니다.",
       "file_too_large": "파일이 너무 큽니다(최대: {{maxSize}}).",
-      "http_error": "HTTP 오류: {{status}}",
-      "invalid_server_response": "서버 응답이 잘못되었습니다.",
       "upload_failed": "업로드 실패: {{error}}",
       "deletion_failed": "삭제 실패: {{error}}",
       "deletion_failed_generic": "삭제에 실패했습니다.",
@@ -836,12 +781,9 @@
       "attached_one": "첨부됨: {{filename}}",
       "attached_many": "파일 {{count}}개 첨부됨",
       "deleted_success": "첨부 파일이 삭제되었습니다.",
-      "link_copied": "링크가 복사되었습니다!",
       "moved_success": "첨부 파일이 \"{{heading}}\"로 이동되었습니다."
     },
     "page": {
-      "title": "첨부 파일 관리",
-      "subtitle": "노트에 대한 첨부 파일 관리:",
       "upload_section_title": "새 첨부 파일 선택",
       "drag_drop_info": "아래에 파일을 끌어서 놓을 수 있습니다(여러 개 가능).",
       "all_types_accepted": "모든 파일 형식 허용(최대 200MB)",
@@ -851,8 +793,7 @@
       "preview_alt": "미리보기",
       "uploaded_prefix": "업로드된 날짜: ",
       "open_in_new_tab": "새 탭에서 열기",
-      "pdf_label": "PDF",
-      "inline_images_hidden_notice": "노트 내용에 직접 삽입된 이미지는 여전히 첨부 파일로 저장되지만 모호함을 피하기 위해 여기에 숨겨져 있습니다."
+      "pdf_label": "PDF"
     },
     "modals": {
       "delete": {
@@ -869,21 +810,12 @@
       }
     },
     "list": {
-      "title": "첨부 파일이 있는 노트",
       "no_attachments": "아직 첨부 파일이 있는 노트가 없습니다.",
-      "back_to_notes": "노트",
-      "manage_attachments": "첨부 파일 관리",
-      "attachment_count_singular": "첨부 파일 1개",
-      "attachment_count_plural": "첨부 파일 {{count}}개",
-      "hint": "도구 모음에 있는 클립 버튼을 사용하여 노트에 첨부 파일을 추가하세요.",
       "filter_placeholder": "노트 제목 또는 첨부 파일 이름으로 필터링...",
       "no_filter_results": "검색어와 일치하는 노트가 없습니다.",
       "show_thumbnails": "이 목록에 미리보기 이미지 표시",
-      "show_inline_images": "노트 내용에 이미 표시된 이미지도 표시합니다.",
       "all_file_types": "모든 유형",
       "file_type_filter": "파일 형식으로 필터링",
-      "grid_view": "격자 보기",
-      "list_view": "목록 보기",
       "pager_status": "{{pages}}페이지 중 {{page}}페이지, 첨부 파일 {{total}}개"
     },
     "context_menu": {
@@ -950,17 +882,13 @@
       "backup_hint": "<strong>설정 > 백업</strong>",
       "current_version": "현재 버전:",
       "latest_available": "최신 버전:",
-      "release_notes_button": "릴리스 노트 보기",
-      "self_hosted": "자체 호스팅 지침",
-      "cloud": "클라우드 지침"
+      "release_notes_button": "릴리스 노트 보기"
     },
     "update_check": {
       "title": "업데이트 확인 중...",
       "status": "업데이트를 확인하는 동안 잠시 기다려 주세요..."
     },
     "login_display": {
-      "title": "로그인 표시 이름",
-      "description": "로그인 화면에 표시되는 이름을 설정합니다.",
       "placeholder": "표시 이름"
     },
     "custom_css": {
@@ -975,9 +903,7 @@
       "pending_replace": "저장 시 교체됨",
       "delete_confirm": "{{name}}를 삭제하시겠습니까? 파일이 데이터 볼륨에서 제거됩니다.",
       "upload": "CSS 파일 업로드",
-      "validation": "CSS 파일을 선택하세요.",
-      "placeholder": "custom.css",
-      "hint": "Docker 사용자: 파일을 data/css/ 볼륨 폴더(예: data/css/custom.css)에 저장하세요. 그렇지 않으면 이미지 내부의 css/custom.css에서 로드됩니다."
+      "validation": "CSS 파일을 선택하세요."
     },
     "theme_list": {
       "title": "테마 목록",
@@ -1030,13 +956,11 @@
       "code_block_delete": "코드 블록 삭제 버튼",
       "share_restrict_users": "공유: 특정 사용자로 제한",
       "share_protocol_toggle": "공유: HTTPS 토글",
-      "share_shared_with_me": "공유: \"나와 공유됨\"",
       "filter_placeholder": "항목 필터링...",
       "no_results": "일치하는 항목이 없습니다.",
       "show_unchecked_only": "선택하지 않은 항목만 표시",
       "no_unchecked_results": "선택 취소된 항목이 없습니다.",
       "sections": {
-        "home_cards": "대시보드 카드",
         "create_cards": "카드 만들기",
         "settings_cards": "설정 카드",
         "toolbar": "도구 모음",
@@ -1079,7 +1003,6 @@
       "note_actions_hint": "사이드바에 있는 각 노트의 ⋮ 메뉴 항목. 모두 선택을 취소하면 메뉴 버튼이 숨겨집니다.",
       "theme_toggle": "테마 토글",
       "panel_title": "화면 요소 표시",
-      "panel_button": "인터페이스 사용자 지정",
       "panel_hint": "이 페이지의 요소만 나열됩니다. 아래를 선택하거나 선택 취소하여 요소를 숨기거나 표시하세요.",
       "panel_all_options": "모든 옵션",
       "panel_saving": "저장 중…",
@@ -1125,15 +1048,10 @@
       "add_divider": "구분 기호 추가",
       "remove_divider": "구분 기호 제거"
     },
-    "language": {
-      "title": "언어 선택",
-      "description": "원하는 언어를 선택하세요:"
-    },
     "input": {
       "placeholder": "텍스트를 입력하세요"
     },
     "main_font": {
-      "title": "앱 글꼴",
       "description": "기본 인터페이스 글꼴을 선택합니다. Inter 이외의 글꼴은 기기에 설치된 글꼴을 사용합니다.",
       "options": {
         "inter": "Inter(기본값)",
@@ -1141,7 +1059,6 @@
       }
     },
     "markdown_font": {
-      "title": "마크다운 편집기 글꼴",
       "description": "노트를 편집하는 동안 사용되는 글꼴입니다. 렌더링된 미리보기는 앱 글꼴을 유지합니다. 글꼴은 기기에 설치된 글꼴을 사용합니다.",
       "options": {
         "inherit": "앱 글꼴(기본값)",
@@ -1160,8 +1077,6 @@
       "backlinks_label": "백링크(px):",
       "outline_label": "목차(px):",
       "settings_label": "설정 페이지(px):",
-      "default_value": "{{size}} px는 기본값입니다.",
-      "preview": "미리보기",
       "reset": "기본값으로 재설정",
       "help": {
         "note": "노트 본문(편집기와 미리 보기).",
@@ -1177,15 +1092,7 @@
       }
     },
     "note_width": {
-      "title": "노트 내용 너비",
-      "description": "노트 열의 백분율로 노트 내용의 최대 너비를 선택합니다(100 = 전체 너비).",
-      "label": "최대 너비(%):",
-      "full_width": "전체 폭",
-      "default_value": "{{width}} %가 기본값입니다."
-    },
-    "index_icon_scale": {
-      "title": "인덱스 아이콘 크기 조정",
-      "description": "색인 페이지의 아이콘 크기를 조정합니다(배율):"
+      "full_width": "전체 폭"
     },
     "confirm": {
       "title": "작업 확인",
@@ -1197,7 +1104,6 @@
       "new_title": "새 폴더",
       "new_placeholder": "새 폴더 이름",
       "new_subfolder_placeholder": "새 하위 폴더 이름",
-      "create": "만들기",
       "rename_title": "폴더 이름 바꾸기",
       "rename_placeholder": "새 폴더 이름",
       "delete_title": "폴더 삭제",
@@ -1205,7 +1111,6 @@
       "change_folder": "폴더 변경",
       "move_prefix": "이동",
       "move_suffix": "에:",
-      "move_prompt": "\"{{title}}\"를 다음으로 이동합니다.",
       "no_folder": "폴더 없음"
     },
     "move_note_folder": {
@@ -1243,7 +1148,6 @@
       "prompt_suffix": "이동할 위치:",
       "select_target": "상위 폴더 선택...",
       "root": "루트(최상위 수준)",
-      "hint": "이렇게 하면 폴더와 해당 폴더의 모든 노트가 하위 폴더로 이동됩니다. 최상위 레벨로 이동하려면 \"루트\"를 선택하세요.",
       "move": "폴더 이동",
       "workspace": "대상 작업 공간",
       "parent": "대상 상위 폴더"
@@ -1266,8 +1170,6 @@
       "edit_profile_button": "프로필 편집"
     },
     "create": {
-      "title_in_folder": "{{folder}}에서 생성",
-      "folder_fallback": "폴더",
       "markdown": {
         "title": "노트"
       },
@@ -1275,9 +1177,7 @@
         "title": "할 일 목록"
       },
       "linked": {
-        "title": "바로가기",
         "default_heading": "{{note}}",
-        "success": "바로가기가 생성되었습니다.",
         "error": "바로가기를 만드는 중에 오류가 발생했습니다."
       },
       "subfolder": {
@@ -1288,26 +1188,15 @@
       }
     },
     "folder_icon": {
-      "title": "폴더 아이콘 변경",
       "default_icon": "기본 아이콘 설정",
-      "reset": "기본 동작 복원",
       "search_placeholder": "아이콘 검색...",
       "default_color": "기본값",
       "apply_to_folder_title": "폴더 제목에 색상 적용",
       "apply_to_note_title": "노트 제목에 색상 적용"
     },
-    "linked_selector": {
-      "title": "노트에서 바로가기 만들기",
-      "description": "다른 폴더에서 참조할 수 있도록 노트에서 바로가기를 만듭니다.",
-      "search_placeholder": "노트 검색...",
-      "recent_label": "최근 노트"
-    },
     "linked_folder_selector": {
       "title": "바로가기를 위한 폴더 선택",
-      "description": "바로가기가 생성될 폴더를 선택하세요.",
-      "search_label": "폴더 필터링",
       "search_placeholder": "폴더 검색...",
-      "folder_label": "대상 폴더",
       "root": "루트(폴더 없음)"
     },
     "delete_linked_note": {
@@ -1420,8 +1309,6 @@
       }
     },
     "timezone": {
-      "title": "시간대",
-      "description": "시간대를 선택하세요:",
       "groups": {
         "europe": "유럽",
         "america": "아메리카",
@@ -1443,7 +1330,6 @@
         "custom": "사용자 지정"
       },
       "custom_placeholder": "YYYY-MM-DD HH:mm:ss",
-      "custom_hint": "토큰: YYYY, MMMM, MMM, MM, dddd, ddd, DD, D, HH, h, hh, mm, ss, A",
       "custom_invalid": "유효한 사용자 지정 형식을 입력하세요.",
       "tokens_title": "토큰:",
       "tokens": {
@@ -1464,12 +1350,9 @@
       }
     },
     "markdown_default_view_mode": {
-      "title": "기본 보기 모드",
-      "description": "노트 열기 방법을 선택하세요.",
       "options": {
         "preview": "미리보기",
         "edit": "편집",
-        "split": "분할(편집기와 미리보기 나란히)",
         "split_short": "분할",
         "last": "마지막으로 사용한 모드",
         "live": "실시간 미리보기",
@@ -1490,7 +1373,6 @@
         "custom": "사용자 지정"
       },
       "custom_placeholder": "DD MMMM YYYY",
-      "custom_hint": "토큰: YYYY, YY, MMMM, MMM, MM, dddd, ddd, DD, D. 연, 월, 일이 필요합니다.",
       "custom_invalid": "연도, 월, 일이 포함된 유효한 사용자 지정 형식을 입력하세요.",
       "hint": "기존 항목은 제목을 유지하고 해당 날짜와 계속 연결됩니다.",
       "tokens_title": "토큰:",
@@ -1538,7 +1420,6 @@
         "unit": "일 동안 보관(자동 수정 이력 하루 1개)",
         "safety_unit": "편집 보호 이력"
       },
-      "badge": "노트당 {{count}}일 보관",
       "badge_with_safety": "노트당 {{count}}일 보관, 편집 보호 이력 {{safety}}개",
       "warning_title": "수정 이력은 노트 텍스트만 저장합니다. 첨부 파일과 이미지는 복사하지 않습니다.",
       "warning": "노트에서 첨부 파일이나 이미지를 제거해도 수정 이력에 남아 있다면 디스크에 계속 보관됩니다. 해당 파일을 포함한 마지막 수정 이력이 삭제되거나 만료될 때(최대 {{days}}일), 또는 노트가 영구적으로 삭제될 때만 디스크에서 제거됩니다."
@@ -1657,13 +1538,8 @@
       "tags": "태그",
       "favorites": "즐겨찾기",
       "recent": "최근 노트",
-      "public": "공유됨",
       "attachments": "첨부 파일",
       "no_folder": "폴더 없음"
-    },
-    "favorites": {
-      "empty": "아직 즐겨찾는 노트가 없습니다.",
-      "filter_placeholder": "제목 또는 폴더 이름으로 필터링..."
     },
     "drop_zone": {
       "remove_from_folder": "폴더에서 제거하려면 여기에 드롭하세요."
@@ -1720,7 +1596,6 @@
       "cut_note": "잘라내기",
       "paste_note": "여기에 붙여넣으세요",
       "enter_note_name": "노트 제목을 입력하세요",
-      "attachments": "첨부 파일",
       "keep_offline": "오프라인 보관",
       "stop_offline": "오프라인 보관 해제",
       "available_offline": "이 브라우저에서는 오프라인으로 사용 가능",
@@ -1782,7 +1657,6 @@
     "custom": "사용자 지정 색상",
     "remove": "색상 제거",
     "apply_error": "노트 색상을 업데이트할 수 없습니다.",
-    "filter": "색상으로 필터링",
     "filter_all": "모든 노트",
     "filter_any": "모든 색상",
     "filter_none": "색상 없음",
@@ -1825,7 +1699,6 @@
     "tags_placeholder": "태그1, 태그2",
     "move": "이동",
     "applying": "적용 중...",
-    "selected": "선택됨",
     "select_all": "보이는 항목 모두 선택",
     "deselect_all": "모두 선택 취소",
     "move_to": "다음으로 이동하세요...",
@@ -1846,9 +1719,7 @@
   "update": {
     "new_available": "🎉 새로운 업데이트가 가능합니다!",
     "new_version_available": "직접 설치를 관리하고 있다면 GitHub의 <a href=\"https://github.com/timothepoznanski/poznote/blob/main/docs/README.ko.md#앱-업데이트\" target=\"_blank\">업데이트 안내</a>에 따라 업데이트하세요. 호스팅 서비스를 이용하고 있다면 해당 제공자가 업데이트해야 합니다.",
-    "description": "데이터는 업데이트 중에도 보존됩니다.",
     "up_to_date": "✅ Poznote가 최신 상태입니다",
-    "error_loading_version": "버전을 로드하는 중에 오류가 발생했습니다.",
     "error_getting_version": "버전을 가져오는 중 오류가 발생했습니다."
   },
   "slash_menu": {
@@ -1869,14 +1740,12 @@
     "align_center": "가운데",
     "align_right": "오른쪽",
     "align_justify": "양쪽 맞춤",
-    "red": "빨간색",
     "bold": "굵게",
     "italic": "이탤릭체",
     "highlight": "강조 표시",
     "strikethrough": "취소선",
     "code": "코드",
     "inline_code": "인라인 코드",
-    "code_block_normal": "일반 블록",
     "code_block": "코드 블록",
     "list": "목록",
     "bullet_list": "글머리 기호 목록",
@@ -1932,9 +1801,6 @@
     "toggle": "토글 목록",
     "toggle_placeholder": "토글 목록",
     "toggle_content_placeholder": "토글 목록 안에 내용을 입력하세요…",
-    "code_block_placeholder_before": "여기에 텍스트를 작성하세요…",
-    "code_block_placeholder_after": "여기에 텍스트를 작성하세요…",
-    "youtube_video": "유튜브 영상",
     "youtube_modal_title": "YouTube 비디오 삽입",
     "youtube_url_label": "YouTube URL 또는 동영상 ID:",
     "youtube_url_prompt": "YouTube 동영상 URL 또는 ID 입력:",
@@ -1943,7 +1809,6 @@
     "youtube_invalid_url": "잘못된 YouTube URL",
     "mp4_video": "MP4 비디오",
     "mp4_uploading": "동영상 업로드 중...",
-    "mp4_upload_success": "동영상이 업로드되었습니다!",
     "mp4_no_note": "노트가 선택되지 않았습니다.",
     "mp4_invalid_file": "MP4 비디오를 선택하세요.",
     "mp4_upload_failed": "업로드 실패: {{error}}",
@@ -2002,31 +1867,15 @@
     "git_file": "Git 저장소의 파일"
   },
   "api": {
-    "settings": {
-      "key_required": "키가 필요합니다",
-      "invalid_action": "잘못된 작업",
-      "internal_error": "내부 오류"
-    },
     "errors": {
       "workspace_not_found": "작업 공간을 찾을 수 없습니다",
       "folder_not_found": "폴더를 찾을 수 없습니다",
       "note_quota_reached": "노트 제한에 도달함: 이 인스턴스는 이 사용자에게 최대 {{max}} 노트(휴지통 포함)을 허용합니다.",
       "storage_quota_reached": "저장소 한도에 도달함: 이 인스턴스는 이 사용자에게 최대 {{max}}MB의 저장소를 허용합니다.",
-      "linked_note_already_exists": "이 노트에 대한 바로가기가 이미 존재합니다.",
-      "method_not_allowed": "허용되지 않는 방법",
-      "invalid_action": "잘못된 작업",
-      "internal_server_error": "내부 서버 오류",
-      "duplicate_title_in_folder": "이 폴더에는 동일한 제목의 다른 노트가 있습니다.",
-      "note_id_required": "note_id가 필요합니다.",
       "note_not_found": "노트를 찾을 수 없습니다",
-      "invalid_custom_token": "사용자 지정 링크가 잘못되었습니다.\n\n허용됨:\n\n문자, 숫자, -, _, . (4~128자)",
-      "token_already_in_use": "이미 사용 중인 사용자 지정 링크",
-      "no_token_generated": "링크가 생성되지 않았습니다.",
-      "server_error": "서버 오류: {{error}}",
       "storage_s3_quota_reached": "S3 저장소 한도에 도달함: 이 인스턴스는 이 사용자에게 최대 {{max}}MB의 S3 저장소를 허용합니다.",
       "backups_s3_quota_reached": "S3 백업 한도 도달: 이 인스턴스는 이 사용자에게 최대 {{max}}MB의 백업 아카이브를 허용합니다.",
       "cannot_delete_last_workspace": "마지막 작업 공간을 삭제할 수 없습니다.",
-      "workspace_required": "작업 공간이 필요합니다",
       "attachment_not_found": "첨부 파일을 찾을 수 없습니다",
       "attachment_move_same_note": "이 첨부 파일은 이미 해당 노트에 있습니다.",
       "attachment_move_target_not_found": "이동할 노트를 찾을 수 없습니다.",
@@ -2034,11 +1883,7 @@
     }
   },
   "ui": {
-    "login_display": {
-      "prompt": "로그인 표시 이름(지우려면 비어 있음):"
-    },
     "alerts": {
-      "saved": "저장됨",
       "save_error": "저장 오류",
       "network_error": "네트워크 오류",
       "request_failed": "요청에 실패했습니다"
@@ -2053,8 +1898,7 @@
       "lavender": "라벤더",
       "sepia": "세피아",
       "terminal": "터미널"
-    },
-    "choose": "테마를 선택하세요"
+    }
   },
   "table": {
     "context_menu": {
@@ -2108,19 +1952,14 @@
     },
     "errors": {
       "create_task_list": "할 일 목록 생성 중 오류 발생",
-      "create_task_list_prefix": "할 일 목록 생성 중 오류 발생: ",
-      "create_markdown_note": "노트 생성 중 오류 발생",
-      "create_markdown_note_prefix": "노트 생성 중 오류 발생: ",
-      "conversion_failed_prefix": "변환 오류: {{error}}"
+      "create_markdown_note": "노트 생성 중 오류 발생"
     },
     "toolbar": {
       "favorite_add": "즐겨찾기에 추가",
       "favorite_remove": "즐겨찾기에서 제거",
-      "public_note": "노트 공유",
       "attachments_with_count": "첨부 파일({{count}})",
       "menu_actions": "메뉴 작업",
       "note_width": "노트 폭",
-      "note_width_current": "노트 폭: {{width}}",
       "note_width_default": "기본값({{width}})",
       "split_width": "분할 뷰 너비",
       "split_resize": "창 크기를 조정하려면 드래그하세요.",
@@ -2145,10 +1984,8 @@
     },
     "public_modal": {
       "title": "공유 URL",
-      "renew": "갱신",
       "renew_token": "링크 갱신",
       "manage": "편집",
-      "custom_token": "사용자 지정 링크(선택사항)",
       "custom_token_placeholder": "내-사용자 지정-링크-1",
       "indexable": "검색 엔진의 색인 생성 허용",
       "indexable_mobile": "인덱싱 허용",
@@ -2227,10 +2064,6 @@
       "preview_mode_hint": "현재 미리보기 모드입니다. 마크다운 작성을 시작하려면 도구 모음의 버튼을 사용하여 편집 모드로 전환하세요.",
       "split_preview_placeholder": "입력하는 동안 여기에 미리보기가 표시됩니다..."
     },
-    "panes": {
-      "edit": "편집",
-      "preview": "미리보기"
-    },
     "images": {
       "delete_confirm": {
         "title": "이미지 삭제",
@@ -2253,15 +2086,6 @@
     "colors": {
       "none": "없음"
     },
-    "font_size": {
-      "very_small": "매우 작음",
-      "small": "작게",
-      "normal": "보통",
-      "large": "크게",
-      "very_large": "매우 크게",
-      "huge": "아주 크게",
-      "giant": "최대 크기"
-    },
     "table_picker": {
       "title": "표 삽입",
       "rows_placeholder": "행",
@@ -2279,21 +2103,15 @@
       "highlight": "강조 표시",
       "bullet_list": "글머리 기호 목록",
       "numbered_list": "번호가 매겨진 목록",
-      "font_size": "글꼴 크기",
       "code_block": "코드 블록",
       "inline_code": "인라인 코드",
       "clear_formatting": "서식 지우기",
-      "insert_excalidraw": "Excalidraw 다이어그램 삽입",
-      "insert_emoji": "이모티콘 삽입",
-      "insert_table": "표 삽입",
       "toggle_checklist": "체크리스트 전환",
       "remove_checklist": "체크박스 제거",
-      "add_separator": "구분 기호 추가",
       "insert_note_reference": "노트 참조 삽입",
       "open_in_new_tab": "탭에서 열기",
       "create_linked_note": "바로가기 만들기",
       "search_replace": "검색 및 바꾸기",
-      "split_view": "분할 보기 전환",
       "view_cycle_live": "실시간 미리보기로 전환",
       "view_cycle_rich": "서식 있는 텍스트로 전환",
       "view_cycle_split": "분할 보기로 전환",
@@ -2366,9 +2184,6 @@
     }
   },
   "backup_export": {
-    "page": {
-      "title": "백업/내보내기"
-    },
     "common": {
       "all_workspaces": "모든 작업 공간",
       "skip_s3_attachments": "ZIP에 S3 첨부 파일 제외(백업 파일 크기 감소)",
@@ -2466,24 +2281,18 @@
     }
   },
   "login": {
-    "page": {
-      "title": "로그인"
-    },
     "redirecting": "리디렉션 중...",
     "show_password": "비밀번호 표시",
     "hide_password": "비밀번호 숨기기",
     "admin_warning": "사용자 이름 <code>{{username}}</code> 및 비밀번호 <code>admin</code>로 로그인하세요. 로그인 후 설정에서 즉시 비밀번호를 변경하세요. 사용자 이름을 변경할 수도 있습니다.",
     "fields": {
-      "username": "사용자 이름",
       "username_or_email": "사용자 이름 또는 이메일",
-      "password": "비밀번호",
-      "profile": "프로필을 선택하세요"
+      "password": "비밀번호"
     },
     "remember_me": "{{days}}일 동안 로그인 유지",
     "remember_me_one": "1일 동안 로그인 유지",
     "button": "로그인",
     "oidc_other_account": "다른 계정으로 로그인",
-    "no_profiles": "사용 가능한 사용자 프로필이 없습니다. 관리자에게 문의하세요.",
     "errors": {
       "invalid_credentials": "사용자 이름이나 비밀번호가 잘못되었습니다.",
       "oidc_disabled": "계정은 관리자에 의해 비활성화되었습니다. 자세한 내용은 해당 기관에 문의하세요.",
@@ -2529,15 +2338,7 @@
     "idle_signed_out": "일정 시간 활동이 없어 자동으로 로그아웃되었습니다. 이전 위치로 돌아가려면 다시 로그인하세요."
   },
   "restore_import": {
-    "page": {
-      "title": "복원/가져오기"
-    },
-    "advanced": {
-      "show": "고급 가져오기 옵션 표시",
-      "hide": "고급 가져오기 옵션 숨기기"
-    },
     "messages": {
-      "database_restored": "데이터베이스가 복원되었습니다!",
       "complete_backup_restored": "{{message}}",
       "notes_imported": "노트 {{count}}개를 작업 공간 \"{{workspace}}\", 폴더 \"{{folder}}\"로 가져왔습니다.",
       "attachments_imported": "{{message}}",
@@ -2565,9 +2366,6 @@
     "errors": {
       "complete_restore_form_not_found": "전체 복원 양식을 찾을 수 없습니다. 다시 시도해 주세요.",
       "form_not_found": "양식을 찾을 수 없습니다. 다시 시도해 주세요.",
-      "select_backup_first": "먼저 백업 파일을 선택하세요.",
-      "restore_error": "복원 오류: {{error}}",
-      "no_backup_file_or_upload": "백업 파일이 제공되지 않았거나 업로드 오류가 발생했습니다.",
       "complete_restore_error": "전체 복원 오류: {{error}}{{message}}",
       "no_complete_backup_file_or_upload": "완전한 백업 파일이 제공되지 않았거나 업로드 오류가 발생했습니다.",
       "import_error": "가져오기 오류: {{error}}",
@@ -2607,16 +2405,12 @@
       "no_backup_found_hint": "먼저 docker cp 명령을 실행하세요.",
       "completed_successfully_prefix": "직접 파일 복사 복원이 완료되었습니다!",
       "failed_prefix": "직접 파일 복사 복원 실패:",
-      "backup_not_found_for_restoration": "복원할 백업 파일을 찾을 수 없습니다.",
-      "buttons": {
-        "yes_restore_direct_copy": "예, 직접 복사본에서 복원"
-      }
+      "backup_not_found_for_restoration": "복원할 백업 파일을 찾을 수 없습니다."
     },
     "individual_notes": {
       "default_title_with_date": "가져온 노트 {{date}}",
       "file_count_one": "노트 1개",
       "file_count_many": "노트 {{count}}개",
-      "summary": "이렇게 하면 {{fileText}}를 폴더에 할당하지 않고 Poznote 작업 공간으로 가져옵니다.",
       "errors": {
         "too_many_files": "선택한 파일이 너무 많습니다. 최대 허용 개수: {{max}}개 (현재 선택한 파일: {{count}}개)",
         "workspace_not_found": "작업 공간이 존재하지 않습니다",
@@ -2660,14 +2454,11 @@
         "workspace": "대상 작업 공간",
         "loading": "불러오는 중...",
         "folder": "대상 폴더",
-        "optional": "선택사항",
         "frontmatter_warning": "Markdown 파일 머리말의 folder 키가 대상 폴더보다 우선합니다. 해당 폴더가 이미 있어야 하며, 없으면 노트가 작업 공간의 루트에 생성됩니다.",
         "zip_folders_description": "ZIP에 폴더가 포함되어 있으면 Poznote에 폴더가 자동으로 생성되어 계층 구조(하위 폴더 포함)가 유지됩니다.",
         "no_folder": "폴더 없음(루트 수준)",
         "select_files": "파일 선택",
         "supported_formats": "지원됨: .html, .md, .markdown, .txt, .json, .zip",
-        "description_html": "개별 HTML, 마크다운, 텍스트, JSON 파일 또는 여러 파일을 담은 ZIP 파일을 가져옵니다.<br><br>마크다운 파일의 front matter에 title 키가 지정되어 있지 않으면 파일 이름에서 확장자를 제외한 부분으로 노트 제목을 자동 생성합니다.<br><br><strong>할 일 목록:</strong> tasks 배열이 담긴 .json 파일과 체크박스 문법(- [ ] 또는 - [x])을 사용하는 .md 파일은 자동으로 할 일 목록으로 가져옵니다.",
-        "helper": "한 번에 여러 파일을 선택할 수 있습니다(최대 50개 파일). 지원되는 형식: .html, .md, .markdown, .txt, .json",
         "dropzone_title": "파일을 여기에 놓거나 클릭하여 찾아보기",
         "clear_selection": "선택 항목 제거",
         "selected_count": "{{count}}개 파일 선택됨",
@@ -2750,10 +2541,6 @@
       "ok": "확인",
       "no_zip_selected_title": "선택한 ZIP 파일이 없습니다.",
       "no_zip_selected_restore": "복원을 진행하기 전에 전체 백업 ZIP 파일을 선택하세요.",
-      "no_zip_selected_notes": "가져오기 전에 노트가 들어 있는 ZIP 파일을 선택하세요.",
-      "no_zip_selected_attachments": "가져오기를 진행하기 전에 첨부 파일이 포함된 ZIP 파일을 선택하세요.",
-      "no_sql_selected_title": "선택한 SQL 파일이 없습니다.",
-      "no_sql_selected_body": "데이터베이스 가져오기를 진행하기 전에 SQL 파일을 선택하세요.",
       "no_files_selected_title": "선택한 파일이 없습니다.",
       "no_files_selected_body": "가져오기를 진행하기 전에 하나 이상의 HTML 또는 마크다운 파일을 선택하세요.",
       "too_many_files_title": "선택한 파일이 너무 많습니다.",
@@ -2814,122 +2601,13 @@
       "summary": "노트 {{imported}}개를 가져오고 {{updated}}개를 업데이트했습니다."
     }
   },
-  "markdown_guide": {
-    "page_title": "마크다운 가이드",
-    "title": "마크다운 가이드",
-    "toc": {
-      "label": "목차",
-      "title": "목차"
-    },
-    "common": {
-      "syntax": "구문",
-      "result": "결과"
-    },
-    "sections": {
-      "headers": {
-        "title": "제목 문단",
-        "heading1": "제목 1",
-        "heading2": "제목 2",
-        "heading3": "제목 3"
-      },
-      "text_formatting": {
-        "title": "텍스트 서식",
-        "bold": "굵은 글씨",
-        "italic": "이탤릭체 텍스트",
-        "strikethrough": "취소선",
-        "inline_code": "인라인 코드"
-      },
-      "unordered_lists": {
-        "title": "글머리 기호 목록",
-        "item_one": "항목 1",
-        "item_two": "항목 2",
-        "nested_item": "중첩된 항목"
-      },
-      "ordered_lists": {
-        "title": "번호 목록",
-        "first": "첫 번째",
-        "second": "두 번째",
-        "third": "세 번째"
-      },
-      "checkboxes": {
-        "title": "체크박스",
-        "unchecked_note": "체크되지 않은 항목(한칸만!)",
-        "unchecked": "선택하지 않은 항목",
-        "checked": "선택한 항목"
-      },
-      "images": {
-        "title": "이미지",
-        "alt_text": "대체 텍스트",
-        "preview": "(이미지 미리보기)"
-      },
-      "urls": {
-        "title": "URL",
-        "link_text": "링크 텍스트"
-      },
-      "code_blocks": {
-        "title": "코드 블록"
-      },
-      "quotes": {
-        "title": "인용문",
-        "quote_text": "이것은 인용문입니다",
-        "quote_line2": "두 줄에 걸쳐"
-      },
-      "line_breaks": {
-        "title": "줄 바꿈",
-        "description": "편집 모드에서 한 줄 바꿈을 하면 미리보기에서 줄 바꿈이 생성됩니다.",
-        "first_line": "첫 번째 줄",
-        "second_line": "두 번째 줄"
-      },
-      "horizontal_rule": {
-        "title": "수평선"
-      },
-      "tables": {
-        "title": "표",
-        "col_name": "이름",
-        "col_value": "값"
-      },
-      "math": {
-        "title": "수식",
-        "inline": {
-          "title": "인라인 수식"
-        },
-        "block": {
-          "title": "블록 수식"
-        },
-        "examples": {
-          "title": "더 많은 예"
-        }
-      },
-      "mermaid": {
-        "title": "Mermaid 다이어그램",
-        "node_a": "마크다운 쓰기",
-        "node_b": "다이어그램이 필요하십니까?",
-        "node_c": "Mermaid 사용",
-        "node_d": "계속해서 글을 쓰세요",
-        "edge_yes": "예",
-        "edge_no": "아니요"
-      }
-    }
-  },
   "public": {
-    "button": "공유 노트",
-    "view_public_notes": "공유된 노트 보기",
-    "page": {
-      "title": "공유 노트",
-      "no_public_notes": "아직 공유된 노트가 없습니다.",
-      "public_hint": "노트 도구 모음에서 클라우드 버튼을 클릭하여 노트를 공유하세요."
-    },
     "filter_placeholder": "이름이나 링크로 필터링...",
     "no_filter_results": "검색어와 일치하는 항목이 없습니다.",
-    "filter_all": "모두",
-    "filter_notes": "노트",
-    "filter_folders": "폴더",
     "sort_label": "공유 정렬",
     "sort_name": "이름순 정렬",
     "sort_updated": "마지막 편집순 정렬",
     "sort_shared": "공유 날짜순 정렬",
-    "no_shared_notes": "아직 공유된 노트가 없습니다.",
-    "no_shared_folders": "아직 공유 폴더가 없습니다.",
     "no_shares": "아직 공유가 없습니다.",
     "no_shares_hint": "노트나 폴더를 공유하면 Poznote 계정 없이도 어떤 브라우저에서나 열 수 있는 링크가 만들어집니다.",
     "no_shares_note": "노트를 공유하려면 노트를 열고 도구 모음에서 {{icon}} 버튼을 클릭하거나, 사이드바의 노트 메뉴에서 \"{{share}}\" 항목을 선택하세요.",
@@ -2939,7 +2617,6 @@
     "no_shares_list": "이 작업 공간의 공유와 다른 사용자가 나와 공유한 항목이 여기에 표시됩니다.",
     "restrict_users": "사용자로 제한",
     "restrict_users_mobile": "제한",
-    "restrict_users_placeholder": "사용자 선택...",
     "restricted_badge": "제한됨",
     "restricted_help": "제한되면 나열된 사용자만 로그인 후 이 공유에 접근할 수 있습니다.",
     "disabled_badge": "접근 불가",
@@ -2983,13 +2660,9 @@
     },
     "no_users_found": "다른 사용자를 찾을 수 없습니다.",
     "users_loading": "사용자 불러오는 중...",
-    "shared_with_me": "나와 공유됨",
     "shared_by": "공유자:",
-    "no_shared_with_me": "아직 공유된 내용이 없습니다.",
-    "tree_tools": "폴더 트리",
     "expand_all": "모두 펼치기",
     "collapse_all": "모두 접기",
-    "tree_search_hint": "검색 결과는 자동으로 확장되어 표시됩니다.",
     "expand_folder": "폴더 확장",
     "collapse_folder": "폴더 축소",
     "login_required_title": "로그인 필요",
@@ -2998,10 +2671,6 @@
     "access_denied_message": "이 내용을 볼 수 있는 권한이 없습니다.",
     "table": {
       "name": "이름",
-      "note": "노트",
-      "path": "경로/폴더",
-      "url": "공유 URL",
-      "folder": "폴더",
       "token": "링크",
       "actions": "작업"
     },
@@ -3012,18 +2681,10 @@
       "url_copied": "URL이 복사되었습니다!",
       "revoke": "철회"
     },
-    "direct_share": "공유 노트",
     "via_folder": "폴더를 통해 공유됨",
-    "shared_folder_title": "공유 폴더",
     "note_shared_through_folder": "상위 폴더를 통해 공유된 노트",
     "folder_shared_through_parent": "상위 폴더를 통해 공유된 폴더",
     "token_help": "사용자 지정 링크는 공개 URL에서 직접 정하는 고유한 부분입니다. 예를 들어 project-2026을 사용하면 노트 URL은 https://your-domain.example/project-2026 이며, 폴더 URL은 https://your-domain.example/folder/project-2026 입니다.",
-    "indexable": "인덱싱 가능",
-    "password_protected": "비밀번호로 보호됨",
-    "add_password_title": "비밀번호 보호 추가",
-    "change_password_title": "비밀번호 변경",
-    "password_remove_hint": "비밀번호 보호를 제거하려면 비워두세요.",
-    "enter_new_password": "새 비밀번호를 입력하세요",
     "protection": {
       "title": "비밀번호로 보호됨",
       "note_heading": "비밀번호로 보호됨",
@@ -3074,22 +2735,11 @@
   "kanban": {
     "uncategorized": "분류되지 않음",
     "actions": {
-      "enable": "칸반 보기 활성화",
-      "disable": "칸반 보기 비활성화",
       "open": "칸반 보기 열기"
     },
     "add_column": "열 추가",
     "new_column_title": "새 열",
     "new_column_placeholder": "열 이름",
-    "notifications": {
-      "activated_title": "칸반 보기 활성화됨",
-      "activated_message": "이 폴더는 이제 칸반 모드에 있습니다. 해당 아이콘을 클릭하여 보드를 엽니다."
-    },
-    "list": {
-      "filter_placeholder": "보드 이름으로 필터링...",
-      "no_boards": "아직 칸반 보드가 없습니다.",
-      "hint": "여기에서 보려면 폴더에서 칸반 보기를 활성화하세요."
-    },
     "completed": {
       "show": "완료한 항목 표시",
       "hide": "완료한 항목 숨기기",
@@ -3122,8 +2772,6 @@
     }
   },
   "sidebar": {
-    "display": "화면 표시",
-    "home": "대시보드",
     "settings": "설정",
     "create": "만들기",
     "expand_all_folders": "모든 폴더 확장",
@@ -3136,8 +2784,7 @@
       "title": "기타 계정",
       "error": "이 계정의 노트를 로드할 수 없습니다.",
       "empty": "노트 없음",
-      "open": "이 계정 열기",
-      "view_here": "계정을 전환하지 않고 탭에 표시"
+      "open": "이 계정 열기"
     },
     "show_offline_dots": "오프라인 점 표시",
     "hide_offline_dots": "오프라인 점 숨기기",
@@ -3183,19 +2830,9 @@
     }
   },
   "home": {
-    "title": "대시보드",
-    "dashboard": "대시보드",
     "folders": "폴더",
-    "shared_notes": "공유 노트",
-    "shared_folders": "공유 폴더",
     "shares": "공유 관리",
-    "kanban": "칸반",
-    "note": "노트",
-    "notes": "노트",
-    "support_poznote": "Poznote 후원",
-    "version": "버전",
     "filter_placeholder": "필터...",
-    "no_filter_results": "검색된 결과가 없습니다.",
     "graph": "그래프"
   },
   "search": {
@@ -3604,25 +3241,16 @@
     "warning": "이 기능만을 유일한 백업 수단으로 사용하지 마세요.\n설정의 백업 기능으로 데이터를 정기적으로 내보내세요.",
     "confirm_push": "모든 노트와 첨부 파일을 {{provider}} 저장소로 푸시(보내기)하시겠습니까? 기존 파일은 업데이트되며, Poznote에 더 이상 없는 파일은 원격 저장소에서 삭제됩니다.",
     "confirm_pull": "{{provider}}에서 모든 노트와 첨부 파일을 가져오기(풀)하시겠습니까? 로컬 데이터는 원격 버전으로 덮어쓰며, {{provider}}에 없는 로컬 노트는 휴지통으로 이동합니다.",
-    "confirm_auto_pull": "새 세션이 시작되었습니다. {{provider}}에서 변경 사항을 가져오시겠습니까?",
     "confirm_auto_pull_warning": "새 세션이 시작되었습니다. {{provider}}에서 변경 사항을 가져오시겠습니까?\n\n{{provider}}에 없는 로컬 노트는 휴지통으로 이동합니다.",
-    "auto_pull_complete": "Git 가져오기가 완료되었습니다. 페이지를 새로 고치는 중...",
-    "auto_pull_no_changes": "Git 가져오기가 완료되었습니다. 변경 사항이 없습니다.",
-    "pulling": "변경 사항을 가져오는 중...",
     "starting": "동기화 중...",
     "completed": "완료되었습니다!",
     "config": {
-      "title": "설정",
       "status": "상태",
       "repository": "저장소",
       "branch": "브랜치",
-      "mode": "동기화 모드",
       "token": "접근 토큰",
       "token_set": "설정됨",
-      "token_missing": "설정되지 않음",
       "not_configured": "설정되지 않음",
-      "not_configured_yet": "설정하려면",
-      "hint": "{{provider}} 동기화가 비활성화되었습니다. 관리자는 설정 > 관리 도구에서 이를 활성화할 수 있습니다.",
       "hint_enable": "Git 동기화가 비활성화되었습니다. 관리자는 설정 > 관리 도구에서 이를 활성화할 수 있습니다.",
       "provider": "공급자",
       "api_base": "API 기본 URL",
@@ -3639,31 +3267,14 @@
       "saving": "설정이 저장되었습니다"
     },
     "test": {
-      "title": "연결 테스트",
       "button": "연결 테스트"
     },
-    "last_sync": {
-      "title": "마지막 동기화",
-      "action": "작업",
-      "time": "시간",
-      "pushed": "보내기 완료",
-      "pulled": "가져오기 완료",
-      "notes": "노트"
-    },
     "actions": {
-      "title": "동기화 작업",
-      "workspace": "작업 공간: {{workspace}}",
-      "target_workspace": "대상 작업 공간",
-      "all_workspaces": "모든 작업 공간",
       "home_hint": "홈 사이드바에서도 보내기와 가져오기를 실행할 수 있습니다.",
       "push": {
-        "title": "{{provider}}로 푸시(보내기)",
-        "description": "모든 노트와 첨부 파일을 일반 파일 형태로 {{provider}}에 내보냅니다. 기존 파일을 업데이트하고 Poznote에 더 이상 없는 파일은 제거합니다.",
         "button": "푸시(보내기)"
       },
       "pull": {
-        "title": "{{provider}}에서 가져오기(풀)",
-        "description": "{{provider}}에서 모든 노트와 첨부 파일을 가져옵니다. 로컬 내용을 덮어쓰고 저장소에 없는 노트를 휴지통으로 이동합니다.",
         "button": "가져오기(풀)"
       }
     },
@@ -3686,15 +3297,6 @@
       "show_changes": "변경 사항만",
       "show_all": "모두 표시",
       "no_changes": "디버그에서 변경 사항을 찾을 수 없습니다."
-    },
-    "not_configured": {
-      "title": "{{provider}} 동기화가 설정되지 않음",
-      "description": "{{provider}} 동기화를 사용하려면 .env 파일에서 {{provider}} 자격 증명을 설정해야 합니다.",
-      "steps_title": "설정 지침",
-      "step1": "'repo' 범위를 사용하여 {{provider}} 개인 접근 토큰을 생성합니다.",
-      "step2": "노트에 대한 {{provider}} 저장소(공개 또는 비공개)를 생성합니다.",
-      "step3": ".env 파일에 설정 추가",
-      "step4": "변경 사항을 적용하려면 애플리케이션을 다시 시작하세요."
     }
   },
   "sort": {
@@ -3772,8 +3374,6 @@
     }
   },
   "workspace_menu": {
-    "acting_as": " ({{user}} 계정으로 사용 중)",
-    "workspaces": "작업 공간",
     "logout": "로그아웃"
   },
   "page_title": {
@@ -3788,27 +3388,17 @@
       "scan_button": "미사용 파일 검사",
       "delete_button": "미사용 파일 삭제",
       "delete_confirm": "이 파일을 영구적으로 삭제하시겠습니까?",
-      "table_user_id": "사용자 ID",
       "table_total_files": "총 파일 수",
-      "table_orphans_found": "미사용 파일 수",
       "table_details": "파일",
-      "orphans_label": "미사용 파일",
       "deleted_files": "{{count}} 파일을 삭제했습니다.",
       "table_user_id_short": "사용자",
       "table_orphans_found_short": "미사용 파일",
-      "view_files": "{{count}} 파일 보기",
-      "modal_title": "미사용 파일",
-      "modal_title_user": "미사용 파일 - 사용자",
-      "files_label": "파일"
+      "view_files": "{{count}} 파일 보기"
     },
     "storage_stats": {
       "title": "저장 공간 통계",
       "description": "노트의 개수와 각 계정이 사용하는 디스크 공간입니다.",
       "quota_click_tip": "팁: 해당 계정에 대한 사용 한도 값을 변경하려면 표에서 사용 한도 값을 클릭하세요.",
-      "user_description": "계정에서 사용하는 노트 수 및 디스크 공간입니다.",
-      "user_s3_notice": "첨부 파일은 관리자가 설정한 대로 로컬이 아닌 S3 저장소에 저장됩니다.",
-      "db_help": "데이터베이스는 빠른 검색에 사용되는 노트의 설정과 원시 텍스트를 저장합니다.",
-      "files_help": "파일은 노트의 내용입니다.",
       "table_id": "ID",
       "table_account": "계정",
       "table_notes": "노트",
@@ -4005,7 +3595,6 @@
     }
   },
   "backlinks": {
-    "title": "백링크",
     "mentions": {
       "show": "각 링크 주변 텍스트 표시",
       "hide": "각 링크 주변 텍스트 숨기기",
@@ -4014,14 +3603,11 @@
     }
   },
   "multiuser": {
-    "acting_as": "{{user}} 계정으로 사용 중",
     "admin": {
       "maintenance": {
         "title": "마스터 데이터베이스 재구축",
-        "subtitle": "사용자 프로필 및 공개 공유 링크 복원",
         "description": "마스터 데이터베이스(master.db)는 사용자 정보, 공개 링크, Poznote의 공통 설정을 저장합니다. 이 파일이 손실되거나 손상된 경우, 또는 사용자 폴더를 직접 복사·이동한 뒤 일부 공개 링크가 작동하지 않는 경우 이 도구를 사용하세요. 'data/users' 폴더를 검사하여 계정을 다시 등록하고, 개인 데이터베이스에서 실제 이름을 복구하며, 공개 공유 링크를 복원합니다.",
         "repair_registry": "재구축",
-        "repair_registry_confirm": "그러면 모든 사용자 폴더를 검색하고 마스터 데이터베이스를 다시 구축합니다. 계속하시겠습니까?",
         "repair_registry_success": "마스터 데이터베이스가 재구축되었습니다.\n\n- {{scanned}} 폴더 검색\n- {{added}} 사용자 복원\n- {{links}} 공유 링크 재구축",
         "repair_registry_skipped": "- 다른 계정에 보관된 {{skipped}} 공유 링크",
         "repair_registry_error": "재구축 오류: {{error}}"
@@ -4048,7 +3634,6 @@
       "export_csv": "CSV 내보내기",
       "edit_user": "사용자 편집",
       "filter_placeholder": "사용자 필터링...",
-      "hide_inactive": "비활성화된 계정 숨기기",
       "pager": {
         "previous": "이전",
         "next": "다음",
@@ -4063,7 +3648,6 @@
       "toggle_admin": "관리자 권한 부여 또는 취소",
       "admin_id_1_locked": "사용자 ID 1에서는 관리자 역할을 제거할 수 없습니다.",
       "email_usage_note": "사용자는 사용자 이름 대신 이메일 주소를 사용하여 로그인할 수 있습니다. 이메일 주소는 설정된 경우 OIDC 인증 및 알림 이메일에도 사용됩니다.",
-      "admin_note": "다른 사용자에게 관리자 권한을 부여하거나 취소하려면 관리 확인란을 사용하세요.",
       "account_access": {
         "column": "노트 접근",
         "title": "노트 접근",
@@ -4092,18 +3676,7 @@
       "password_management": {
         "manage_password": "비밀번호",
         "reset_password": "비밀번호 재설정",
-        "set_password": "비밀번호 설정",
         "reset_to_default": "기본 비밀번호로 재설정",
-        "modal_help": "이 계정에 대한 사용자 지정 비밀번호를 설정하거나 기본값으로 재설정하세요.",
-        "current_mode": "현재 모드",
-        "set_help": "최소 4자 이상입니다.",
-        "reset_help": "사용자 지정 비밀번호를 제거하고 이 사용자의 기본 비밀번호로 되돌립니다.",
-        "reset_confirm": "\"{{username}}\"의 비밀번호를 기본값으로 재설정하시겠습니까?",
-        "set_new_password": "\"{{username}}\"의 새 비밀번호:",
-        "reset_success": "비밀번호가 기본값으로 재설정되었습니다.",
-        "set_success": "비밀번호가 업데이트되었습니다.",
-        "status_custom": "사용자 지정",
-        "status_default": "기본값",
         "status_custom_detail": "이 사용자는 사용자 지정 비밀번호를 사용합니다.",
         "status_default_detail": "이 사용자는 기본 비밀번호를 사용합니다.",
         "changed_at_prefix": "업데이트됨:",
@@ -4192,8 +3765,7 @@
       "mismatch": "새 비밀번호가 일치하지 않습니다.",
       "too_short": "비밀번호는 4자 이상이어야 합니다.",
       "incorrect_current": "현재 비밀번호가 올바르지 않습니다."
-    },
-    "success": "비밀번호가 변경되었습니다."
+    }
   },
   "app_passwords": {
     "status": {
@@ -4331,11 +3903,9 @@
   },
   "oidc_admin": {
     "title": "OIDC 설정",
-    "description": "OpenID Connect(SSO) 인증을 설정합니다. 보안을 위해 클라이언트 ID와 클라이언트 비밀번호는 .env 파일에 설정됩니다.",
     "saved": "OIDC 설정이 저장되었습니다.",
     "error_saving": "일부 설정을 저장하는 중에 오류가 발생했습니다. 다시 시도해 주세요.",
     "error_csrf": "잘못된 양식 제출입니다. 다시 시도해 주세요.",
-    "deprecated": "더 이상 사용되지 않음",
     "section_general": "일반",
     "section_credentials": "자격 증명",
     "section_advanced": "고급",
@@ -4345,8 +3915,6 @@
       "enabled": "OIDC 인증 활성화",
       "provider_name": "제공자 이름",
       "issuer": "발급자 URL",
-      "client_id": "클라이언트 ID",
-      "client_secret": "클라이언트 시크릿",
       "scopes": "스코프",
       "discovery_url": "디스커버리 URL",
       "redirect_uri": "리디렉션 URI",
@@ -4359,7 +3927,6 @@
       "max_users": "최대 계정 수",
       "allowed_users": "허용된 사용자",
       "api_audience": "API JWT 대상",
-      "disable_normal_login": "사용자 이름/비밀번호 로그인 비활성화(SSO에만 해당)",
       "disable_basic_auth": "API에 대한 HTTP 기본 인증 비활성화"
     },
     "hints": {
@@ -4379,7 +3946,6 @@
       "max_users_current": "현재: {{count}} 프로필.",
       "allowed_users": "이메일이나 사용자 이름을 입력하고 Enter를 눌러 추가하세요. 인증된 모든 사용자를 허용하려면 비워 두세요.",
       "api_audience": "OIDC Bearer JWT API 요청에 대한 감사 요청이 수락되었습니다. 클라이언트 ID를 사용하려면 비워 두세요. 여러 대상에 대해 쉼표를 사용하세요.",
-      "disable_normal_login": "활성화되면 로그인 페이지에서는 OIDC 로그인만 가능합니다.",
       "disable_normal_login_env": "비밀번호 로그인을 비활성화하려면(SSO에만 해당) .env 파일에서 POZNOTE_OIDC_DISABLE_NORMAL_LOGIN=true를 설정합니다.",
       "disable_normal_login_active": "(현재 활동 중)",
       "sso_only_admin_password": ".env 파일에서 POZNOTE_OIDC_DISABLE_NORMAL_LOGIN=true를 설정하여 이 인스턴스를 SSO 전용으로 만들 수 있습니다.",
@@ -4399,17 +3965,9 @@
     "disabled": "SMTP 설정이 비활성화되었습니다.",
     "error_saving": "SMTP 설정을 저장하는 중에 오류가 발생했습니다.",
     "error_csrf": "잘못된 양식 제출입니다. 다시 시도해 주세요.",
-    "section_delivery": "알림 이메일 전달",
     "section_provider": "SMTP 공급자",
-    "section_links": "링크",
-    "section_test": "테스트",
     "security_none": "없음",
-    "actions": {
-      "enable": "SMTP 활성화",
-      "disable": "SMTP 비활성화"
-    },
     "status": {
-      "configured": "설정됨",
       "not_configured": "설정되지 않음"
     },
     "fields": {
@@ -4419,22 +3977,14 @@
       "security": "암호화",
       "username": "사용자 이름",
       "password": "비밀번호",
-      "clear_password": "저장된 비밀번호 지우기",
       "from_email": "보낸 사람 이메일",
-      "from_name": "보낸 사람 이름",
-      "app_url": "앱 URL",
-      "test_recipient": "테스트 수신자"
+      "from_name": "보낸 사람 이름"
     },
     "hints": {
-      "enabled": "활성화되면 Poznote는 이 SMTP 공급자를 사용하여 이메일을 보낼 수 있습니다.",
       "security_summary": "STARTTLS는 일반적으로 포트 587을 사용하며 연결 후 TLS로 업그레이드됩니다. SSL/TLS는 일반적으로 포트 465의 연결에서 암호화됩니다. '없음'은 연결을 암호화하지 않습니다.",
       "security_tls": "STARTTLS: 표준 연결 후 TLS(일반적으로 포트 587)로 업그레이드합니다.",
       "security_ssl": "SSL/TLS: 연결에서 암호화되며 일반적으로 포트 465입니다.",
-      "security_none": "없음: 암호화가 없으며 로컬 릴레이 또는 신뢰할 수 있는 네트워크에만 해당됩니다.",
-      "password_configured": "비밀번호가 설정되었습니다. 보관하려면 비워두세요.",
-      "password_empty": "비밀번호가 설정되지 않았습니다.",
-      "app_url": "알림 이메일에 직접 노트 링크를 포함하는 데 사용됩니다. 이 값은 자동으로 감지됩니다. 공개 URL이 다른 경우 수정하세요.",
-      "test_recipient": "SMTP 설정을 활성화하기 전에 공급자를 확인하려면 이를 사용합니다."
+      "security_none": "없음: 암호화가 없으며 로컬 릴레이 또는 신뢰할 수 있는 네트워크에만 해당됩니다."
     },
     "test": {
       "button": "테스트 이메일 보내기",
@@ -4545,8 +4095,6 @@
     "removed": "알림이 삭제됨",
     "repeats": "반복",
     "just_now": "지금 막",
-    "new_notifications": "받은",
-    "notification_s": "알림",
     "email": {
       "subject": "알림: {{note}}",
       "intro": "Poznote에 설정한 알림 시간이 되었습니다.",
@@ -4561,13 +4109,6 @@
     },
     "modal": {
       "title": "알림",
-      "date_label": "날짜 및 시간",
-      "in_30min": "30분",
-      "in_1h": "1시간",
-      "in_3h": "3시간",
-      "tomorrow": "내일",
-      "in_1week": "1주",
-      "remove": "알림 삭제",
       "email_toggle": "이메일 알림 받기",
       "email_hint": "{{email}}로",
       "select_date": "날짜와 시간을 선택하세요.",
@@ -4610,7 +4151,6 @@
   "note_lock": {
     "banner": "읽기 전용: {{user}}가 현재 이 노트를 편집 중입니다.",
     "current_user_other_tab": "읽기 전용: 다른 탭이나 기기에서 이 계정으로 노트를 편집하고 있습니다.",
-    "checking": "편집 권한 확인 중...",
     "unavailable": "읽기 전용: 이 노트의 편집 권한을 확인할 수 없습니다.",
     "another_user": "다른 사용자",
     "popup_title": "주의",
@@ -4649,7 +4189,6 @@
     "note_changed_conflict": "이 노트는 여기에 저장되지 않은 변경 사항이 있는 동안 이 탭 외부에서 수정되었습니다. 두 가지 변경 사항 세트가 겹쳐서 자동으로 병합될 수 없습니다."
   },
   "dashboard": {
-    "title": "노트 보드",
     "empty": "아직 즐겨찾는 노트가 없습니다. 노트를 즐겨찾기로 표시하여 이 보드에 고정하세요.",
     "filter_placeholder": "제목, 내용 또는 태그로 필터링...",
     "pin_note": "상단에 고정",
@@ -4657,18 +4196,11 @@
     "pin_error": "고정된 상태를 업데이트할 수 없습니다.",
     "reorder_error": "카드 순서를 저장할 수 없습니다.",
     "others_section": "기타",
-    "unpin": "즐겨찾기에서 제거",
-    "no_folder": "기타 노트",
-    "toggle_all": "노트 모두 표시",
-    "toggle_favorites": "즐겨찾기만 표시",
     "view": {
-      "button": "보기",
-      "size": "카드 크기",
       "size_small": "S - 작게",
       "size_medium": "M - 보통",
       "size_large": "L - 크게",
       "size_wide": "W - 넓게",
-      "layout": "레이아웃",
       "layout_grid": "그리드",
       "layout_list": "목록",
       "full_height": "내용 높이에 맞춘 카드"
@@ -4676,7 +4208,6 @@
     "scope": {
       "title": "범위",
       "hint": "표시할 작업 공간을 선택하세요. 태그를 선택하면 해당 태그가 지정된 모든 작업 공간이 표시됩니다.",
-      "menu_item": "여러 개의 작업 공간...",
       "all": "모든 작업 공간",
       "by_tag": "태그별",
       "workspaces": "작업 공간",
@@ -4692,7 +4223,6 @@
       "manage_workspaces": "작업 공간 관리"
     },
     "modified": {
-      "button": "마지막 수정으로 필터링",
       "any": "언제든지",
       "today": "오늘",
       "week": "지난 7일",
@@ -4701,7 +4231,6 @@
       "year": "지난 12개월"
     },
     "tag_filter": {
-      "button": "태그로 필터링",
       "all": "모든 태그",
       "empty": "이 보드에는 태그가 없습니다.",
       "search": "태그 필터링...",
@@ -5216,7 +4745,6 @@
     "progress": "{{total}} 할 일 중 {{completed}} 할 일 완료",
     "filter_all": "모두",
     "filter_open": "해야 할 일",
-    "filter_important": "중요",
     "filter_overdue": "기한 지남",
     "filter_dated": "마감일 있음",
     "filter_completed": "완료됨",
@@ -5570,12 +5098,6 @@
         "subfolder_singular_html": "<strong>• {{count}}</strong> 하위 폴더도 삭제됩니다."
       }
     },
-    "empty": {
-      "confirm_button": "노트를 휴지통으로 보내기",
-      "confirm_message": "모든 노트를 \"{{folder}}\"에서 휴지통으로 이동하시겠습니까?",
-      "success_moved_to_trash": "모든 노트가 {{folder}} 폴더에서 휴지통으로 이동되었습니다.",
-      "title": "빈 폴더"
-    },
     "errors": {
       "cannot_rename_system_folders": "시스템 폴더의 이름을 바꿀 수 없습니다",
       "check_content_prefix": "폴더 내용 확인 오류: {{error}}",
@@ -5583,7 +5105,6 @@
       "create_title": "폴더 생성 중 오류 발생",
       "delete_prefix": "폴더 삭제 오류: {{error}}",
       "duplicate_prefix": "폴더 복제 중 오류 발생: {{error}}",
-      "empty_folder_prefix": "폴더 비우기 오류: {{error}}",
       "generic_prefix": "오류: {{error}}",
       "load_prefix": "폴더 불러오는 중 오류 발생: {{error}}",
       "move_files_prefix": "파일 이동 오류: {{error}}",
@@ -5733,11 +5254,6 @@
     "tab_close": "탭 닫기",
     "delete_line": "줄 삭제",
     "tree_open_new_tab": "새 탭에서 노트 열기 또는 폴더의 칸반 보드 열기"
-  },
-  "account_note": {
-    "banner": "{{account}} 계정의 노트, 읽기 전용",
-    "open_to_edit": "수정하려면 열어주세요",
-    "not_found": "이 노트는 더 이상 사용할 수 없습니다."
   },
   "tree_selection": {
     "count": "{{count}}개 선택됨",
@@ -5900,7 +5416,6 @@
       "disabled": "오프라인 노트가 꺼졌습니다.",
       "disabled_hint": "설정, 오프라인 노트에서 노트를 며칠 동안 보관할지 선택하세요.",
       "no_notes": "오프라인에서 사용할 수 있는 노트가 없습니다.",
-      "no_folders": "오프라인으로 보관한 폴더가 없습니다.",
       "own_account_only": "오프라인 사본은 본인 계정의 노트만 보관합니다."
     },
     "info": {

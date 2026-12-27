@@ -8,8 +8,7 @@
   },
   "markdown_syntax": {
     "menu_item": "Markdownの記法",
-    "page_title": "Markdownの記法",
-    "heading": "Poznoteで使えるMarkdownの記法"
+    "page_title": "Markdownの記法"
   },
   "common": {
     "ok": "OK",
@@ -21,7 +20,6 @@
     "rename": "名前を変更",
     "move": "移動",
     "close": "閉じる",
-    "disable": "無効にする",
     "enabled": "有効",
     "disabled": "無効",
     "not_defined": "未設定",
@@ -29,17 +27,12 @@
     "back_to_notes": "ノート",
     "home": "ホーム",
     "back_to_home": "ダッシュボード",
-    "back_to_settings": "設定に戻る",
     "back": "戻る",
     "error": "エラー",
     "success": "成功",
     "warning": "警告",
     "notification": "通知",
     "information": "情報",
-    "caution": "注意",
-    "tip": "ヒント",
-    "important": "重要",
-    "note": "メモ",
     "untitled": "無題",
     "access_denied": "アクセスが拒否されました",
     "apply": "適用",
@@ -65,11 +58,6 @@
     "calendar": "カレンダー",
     "confirm_action": "操作の確認",
     "confirmation": "確認",
-    "date": {
-      "days_ago": "日前",
-      "today": "今日",
-      "yesterday": "昨日"
-    },
     "duplicate": "複製",
     "login": {
       "button": "ログイン"
@@ -126,13 +114,10 @@
       "install_app": "Poznoteをアプリとして端末にインストールします（PWA）。",
       "check_updates": "Poznoteの新しいバージョンがあるかを確認します。",
       "backup_export": "ノート、添付ファイル、データベースをバックアップとしてダウンロードします。",
-      "restore_import": "バックアップを復元するか、このインスタンスにノートをインポートします。",
-      "storage_stats_user": "ノートと添付ファイルが使用しているストレージ容量を確認します。",
       "delete_account": "アカウントとそのすべてのデータを完全に削除します。",
       "login_display": "ログインページに表示するタイトルをカスタマイズします。",
       "language": "インターフェースの言語を変更します。",
       "main_font": "アプリ全体で使うフォントを選択します。",
-      "markdown_font": "Markdownエディターで使うフォントを選択します。",
       "markdown_default_view_mode": "ノートをプレビュー、編集、ライブプレビュー、リッチテキスト、分割のどのモードで開くかを選択します。",
       "markdown_new_note_view_mode": "新しいノートを分割、編集、ライブプレビュー、リッチテキストのどのモードで開くかを選択します。ライブプレビューまたはリッチテキストを選ぶと、他のノートもその表示に切り替わります。スマートフォンでは、新しいノートが分割モードで開くことはありません。",
       "font_size": "ノート、サイドバー、コードブロック、フォルダーのパス・タグ・添付ファイル・バックリンクの行、アウトライン、設定ページのフォントサイズを調整します。",
@@ -143,10 +128,7 @@
       "note_age_filter": "選択した日数以内に更新されたノートだけを表示します。",
       "tasklist_insert_order": "新しいタスクをタスクリストの先頭と末尾のどちらに追加するかを選択します。",
       "diary_date_format": "新しい日記のエントリのタイトルに使う日付形式を選択します。",
-      "show_created": "ノートのヘッダーに作成日を表示します。",
-      "note_icons": "一覧のノートのタイトルの横に、カスタムアイコンを表示します。",
       "note_color_palette": "ノートに使えるカラーパレットをカスタマイズします。",
-      "folder_counts": "各フォルダーの横にノートの数を表示します。",
       "notes_without_folders": "フォルダーのないノートを、フォルダー一覧の前ではなく後に表示します。",
       "folder_icon_opens_kanban": "ノート一覧でフォルダーのアイコンをクリックすると、アイコンの選択ではなく、そのフォルダーのカンバン表示が開きます。アイコンは、フォルダーのメニューやカンバン表示から変更できます。",
       "folder_count_parentheses": "フォルダーのノート数を、小さなバッジではなく「(12)」のように括弧で表示します。",
@@ -187,7 +169,6 @@
       "orphan_scanner": "どのノートにも属さなくなった添付ファイルを見つけて削除します。",
       "storage_stats": "このインスタンスの全ユーザーのストレージ使用量を確認します。",
       "activity_log": "重要な操作（アカウントの削除、バックアップ、復元、ゴミ箱を空にする操作、ワークスペースの削除）を確認します。",
-      "version": "このバージョンのリリースノートをGitHubで開きます。",
       "github": "PoznoteのソースコードをGitHubで開きます。",
       "api_rest": "PoznoteのREST APIに関する情報を表示します。",
       "website": "Poznoteの公式サイトを開きます。",
@@ -256,8 +237,6 @@
       "sidebar": "サイドバー",
       "note_content": "ノートの内容",
       "diary": "日記",
-      "other": "その他",
-      "about": "Poznoteについて",
       "documentation": "Poznoteについて"
     },
     "groups": {
@@ -288,19 +267,13 @@
       "backup_export": "バックアップ/エクスポート",
       "restore_import": "復元/インポート",
       "git_sync": "Git同期",
-      "check_updates": "アップデートの確認",
       "version": "バージョン",
-      "api_docs": "APIドキュメント",
       "documentation": "GitHubのドキュメント",
       "discussions": "GitHubのディスカッション",
-      "news": "Poznoteブログ",
       "website": "Poznoteの公式サイト",
       "tips": "ヒント",
       "discord": "Discord",
-      "github_star": "GitHubでスターを付ける",
-      "guestbook": "Poznoteゲストブック",
       "support": "Poznoteを支援",
-      "buy_me_a_coffee": "Buy me a coffee",
       "install_extension": "拡張機能をインストール",
       "install_app": "アプリをインストール（PWA）",
       "custom_css": "カスタムCSS",
@@ -377,11 +350,7 @@
       "korean": "韓国語",
       "japanese": "日本語",
       "catalan": "カタルーニャ語",
-      "dutch": "オランダ語",
-      "login_page": "ログインページの言語：",
-      "saved": "言語を保存しました",
-      "save_error": "言語を保存できませんでした",
-      "reload_hint": "再読み込み中..."
+      "dutch": "オランダ語"
     },
     "value_help": {
       "font_size_notes": "ノートの内容",
@@ -450,7 +419,6 @@
       "name_and_target_required": "ワークスペース名と移動先が必要です",
       "name_exists": "同じ名前のワークスペースがすでにあります",
       "name_required": "ワークスペース名が必要です",
-      "no_workspace_selected": "ワークスペースが選択されていません",
       "not_found": "ワークスペースが見つかりません",
       "source_target_must_differ": "移動元と移動先には別のワークスペースを指定してください"
     },
@@ -556,7 +524,6 @@
     }
   },
   "display": {
-    "title": "表示",
     "cards": {
       "main_font": "アプリのフォント",
       "markdown_font": "Markdownエディターのフォント",
@@ -577,8 +544,6 @@
       "notes_without_folders_after": "フォルダーのないノートをフォルダーの後に表示",
       "folder_icon_opens_kanban": "フォルダーのアイコンでカンバンを開く",
       "folder_count_parentheses": "フォルダーのノート数を括弧で表示",
-      "show_folder_actions": "フォルダーの操作を表示",
-      "kanban_on_folder_click": "フォルダーのクリックでカンバン表示を開く",
       "index_icon_scale": "ノート一覧のアイコンの拡大率",
       "icon_rail_scale": "アイコンサイドバーのアイコンの拡大率",
       "note_content_width": "ノートの内容の幅",
@@ -598,7 +563,6 @@
       "note_virtual_space": "ノートの下の余白",
       "default_image_border_no_padding": "画像の既定の枠線（余白なし）",
       "icon_sidebar_order": "アイコンサイドバーのレイアウト",
-      "notes_dashboard": "ノートボード",
       "spellcheck_html_notes": "スペルチェック",
       "note_autocapitalize": "自動大文字化",
       "slash_menu_trigger": "コマンドメニューのショートカット（パソコン）",
@@ -618,7 +582,6 @@
       "display_profiles": "表示プロファイル"
     },
     "badges": {
-      "font_size_default": "既定（{{size}}px）",
       "note_font_size": "{{size}}px",
       "sidebar_font_size": "{{size}}px",
       "menus_font_size": "{{size}}px",
@@ -632,21 +595,11 @@
       "icon_sidebar_order_configure": "設定",
       "slash_menu_alt_slash": "Alt + /",
       "slash_menu_slash": "/",
-      "toolbar_mode": {
-        "both": "ツールバーのアイコンとスラッシュコマンドメニュー",
-        "full": "ツールバーのみ",
-        "slash": "スラッシュコマンドのみ"
-      },
       "format_toolbar_mode_toolbar": "ノートのツールバー内",
       "format_toolbar_mode_floating": "選択範囲の上に表示"
     },
     "alerts": {
       "error_saving_preference": "設定の保存中にエラーが発生しました"
-    },
-    "timezone": {
-      "alerts": {
-        "update_error": "タイムゾーンの更新中にエラーが発生しました"
-      }
     }
   },
   "tasklist": {
@@ -656,8 +609,6 @@
     "completed_section_one": "完了したタスク 1 件",
     "completed_section_other": "完了したタスク {{count}} 件",
     "drag_to_reorder": "ドラッグして並べ替え",
-    "add_to_top": "新しいタスクを先頭に追加",
-    "add_to_bottom": "新しいタスクを末尾に追加",
     "insert_order_top": "先頭",
     "insert_order_bottom": "末尾",
     "clear_completed": "完了したタスクを削除",
@@ -670,8 +621,6 @@
     "due_remove": "期限を解除",
     "due_remove_time": "時刻を解除",
     "move_to_list": "別のリストに移動",
-    "mark_important": "重要マークを付ける",
-    "unmark_important": "重要マークを解除",
     "task_options": "タスクのオプション",
     "remind_me": "リマインダーを設定",
     "remind_me_hint": "期限の日時に通知が届きます。",
@@ -760,7 +709,6 @@
       "characters": "文字数：",
       "words": "単語数：",
       "lines": "行数：",
-      "note_id": "ノートID：",
       "full_path": "フルパス：",
       "last_modified_from": "最終更新元:",
       "locked": "ロック:",
@@ -804,15 +752,12 @@
       "open_attachments": "添付ファイルを開く",
       "download": "{{filename}}をダウンロード",
       "open": "{{filename}} を開く",
-      "copy_link": "リンクをコピー",
       "move": "別のノートに移動"
     },
     "errors": {
       "select_file": "アップロードするファイルを選択してください。",
       "no_note_selected": "ノートが選択されていません。",
       "file_too_large": "ファイルが大きすぎます（上限：{{maxSize}}）。",
-      "http_error": "HTTPエラー：{{status}}",
-      "invalid_server_response": "サーバーの応答が無効です。",
       "upload_failed": "アップロードできませんでした：{{error}}",
       "deletion_failed": "削除できませんでした：{{error}}",
       "deletion_failed_generic": "削除できませんでした。",
@@ -836,12 +781,9 @@
       "attached_one": "添付しました：{{filename}}",
       "attached_many": "{{count}} 個のファイルを添付しました",
       "deleted_success": "添付ファイルを削除しました",
-      "link_copied": "リンクをコピーしました！",
       "moved_success": "添付ファイルを「{{heading}}」に移動しました"
     },
     "page": {
-      "title": "添付ファイルの管理",
-      "subtitle": "次のノートの添付ファイルを管理：",
       "upload_section_title": "新しい添付ファイルを選択",
       "drag_drop_info": "下にファイルをドラッグ＆ドロップできます（複数可）：",
       "all_types_accepted": "すべての種類のファイルをアップロードできます（最大200MB）",
@@ -851,8 +793,7 @@
       "preview_alt": "プレビュー",
       "uploaded_prefix": "アップロード日時：",
       "open_in_new_tab": "新しいタブで開く",
-      "pdf_label": "PDF",
-      "inline_images_hidden_notice": "ノートの本文に直接挿入した画像も添付ファイルとして保存されていますが、混乱を避けるため、ここには表示していません。"
+      "pdf_label": "PDF"
     },
     "modals": {
       "delete": {
@@ -869,21 +810,12 @@
       }
     },
     "list": {
-      "title": "添付ファイルのあるノート",
       "no_attachments": "添付ファイルのあるノートはまだありません。",
-      "back_to_notes": "ノート",
-      "manage_attachments": "添付ファイルの管理",
-      "attachment_count_singular": "添付ファイル1件",
-      "attachment_count_plural": "添付ファイル{{count}}件",
-      "hint": "ツールバーのクリップボタンで、ノートに添付ファイルを追加できます。",
       "filter_placeholder": "ノートのタイトルまたは添付ファイル名で絞り込み...",
       "no_filter_results": "検索に一致するノートはありません。",
       "show_thumbnails": "この一覧にサムネイルを表示",
-      "show_inline_images": "ノートの本文に表示されている画像も表示",
       "all_file_types": "すべての種類",
       "file_type_filter": "ファイルの種類で絞り込み",
-      "grid_view": "グリッド表示",
-      "list_view": "リスト表示",
       "pager_status": "{{pages}} ページ中 {{page}} ページ目、添付ファイル {{total}} 件"
     },
     "context_menu": {
@@ -950,17 +882,13 @@
       "backup_hint": "<strong>設定 > バックアップ/エクスポート</strong>",
       "current_version": "現在のバージョン：",
       "latest_available": "最新のバージョン：",
-      "release_notes_button": "リリースノートを表示",
-      "self_hosted": "セルフホストの場合の手順",
-      "cloud": "クラウドの場合の手順"
+      "release_notes_button": "リリースノートを表示"
     },
     "update_check": {
       "title": "アップデートを確認中...",
       "status": "アップデートを確認しています。しばらくお待ちください..."
     },
     "login_display": {
-      "title": "ログイン画面の表示名",
-      "description": "ログイン画面に表示する名前を設定します。",
       "placeholder": "表示名"
     },
     "custom_css": {
@@ -975,9 +903,7 @@
       "pending_replace": "保存時に置き換え",
       "delete_confirm": "{{name}}を削除しますか？ファイルはデータボリュームから削除されます。",
       "upload": "CSSファイルをアップロード",
-      "validation": "CSSファイルを選択してください。",
-      "placeholder": "custom.css",
-      "hint": "Dockerを使っている場合は、データボリュームのdata/css/フォルダーにファイルを置いてください（例：data/css/custom.css）。それ以外の場合は、イメージ内のcss/custom.cssが読み込まれます。"
+      "validation": "CSSファイルを選択してください。"
     },
     "theme_list": {
       "title": "テーマ一覧",
@@ -1030,13 +956,11 @@
       "code_block_delete": "コードブロックの削除ボタン",
       "share_restrict_users": "共有：特定のユーザーに限定",
       "share_protocol_toggle": "共有：HTTPSの切り替え",
-      "share_shared_with_me": "共有：「共有されたワークスペース」",
       "filter_placeholder": "項目を絞り込み...",
       "no_results": "一致する項目がありません。",
       "show_unchecked_only": "チェックを外した項目だけを表示",
       "no_unchecked_results": "チェックを外した項目はありません。",
       "sections": {
-        "home_cards": "ダッシュボードのカード",
         "create_cards": "作成のカード",
         "settings_cards": "設定のカード",
         "toolbar": "ツールバー",
@@ -1079,7 +1003,6 @@
       "note_actions_hint": "サイドバーの各ノートにある⋮メニューの項目です。すべてのチェックを外すと、メニューボタンが非表示になります。",
       "theme_toggle": "テーマの切り替え",
       "panel_title": "要素の表示",
-      "panel_button": "インターフェースをカスタマイズ",
       "panel_hint": "このページの要素だけが表示されています。下のチェックボックスで、各要素の表示と非表示を切り替えられます。",
       "panel_all_options": "すべてのオプション",
       "panel_saving": "保存中…",
@@ -1125,15 +1048,10 @@
       "add_divider": "区切り線を追加",
       "remove_divider": "区切り線を削除"
     },
-    "language": {
-      "title": "言語の選択",
-      "description": "使用する言語を選択してください："
-    },
     "input": {
       "placeholder": "テキストを入力"
     },
     "main_font": {
-      "title": "アプリのフォント",
       "description": "インターフェースのメインフォントを選択します。Inter以外のフォントは、お使いの端末にインストールされているフォントを使用します。",
       "options": {
         "inter": "Inter（既定）",
@@ -1141,7 +1059,6 @@
       }
     },
     "markdown_font": {
-      "title": "Markdownエディターのフォント",
       "description": "ノートの編集中に使うフォントです。表示されるプレビューはアプリのフォントのままです。お使いの端末にインストールされているフォントを使用します。",
       "options": {
         "inherit": "アプリのフォント（既定）",
@@ -1160,8 +1077,6 @@
       "backlinks_label": "バックリンク（px）：",
       "outline_label": "アウトライン（px）：",
       "settings_label": "設定ページ（px）：",
-      "default_value": "既定値は{{size}}pxです",
-      "preview": "プレビュー",
       "reset": "既定に戻す",
       "help": {
         "note": "ノートの本文（エディターとプレビュー）。",
@@ -1177,15 +1092,7 @@
       }
     },
     "note_width": {
-      "title": "ノートの内容の幅",
-      "description": "ノートの内容の最大幅を、ノートの列に対する割合で選択してください（100 = 全幅）：",
-      "label": "最大幅（%）：",
-      "full_width": "全幅",
-      "default_value": "既定値は{{width}}%です"
-    },
-    "index_icon_scale": {
-      "title": "ノート一覧のアイコンの拡大率",
-      "description": "ノート一覧のアイコンのサイズを調整します（拡大率）："
+      "full_width": "全幅"
     },
     "confirm": {
       "title": "操作の確認",
@@ -1197,7 +1104,6 @@
       "new_title": "新しいフォルダー",
       "new_placeholder": "新しいフォルダー名",
       "new_subfolder_placeholder": "新しいサブフォルダー名",
-      "create": "作成",
       "rename_title": "フォルダーの名前を変更",
       "rename_placeholder": "新しいフォルダー名",
       "delete_title": "フォルダーを削除",
@@ -1205,7 +1111,6 @@
       "change_folder": "フォルダーを変更",
       "move_prefix": "ノート",
       "move_suffix": "の移動先：",
-      "move_prompt": "「{{title}}」の移動先：",
       "no_folder": "フォルダーなし"
     },
     "move_note_folder": {
@@ -1243,7 +1148,6 @@
       "prompt_suffix": "の移動先：",
       "select_target": "親フォルダーを選択...",
       "root": "ルート（最上位）",
-      "hint": "フォルダーとその中のすべてのノートを、サブフォルダーとして移動します。最上位に移動するには「ルート」を選択してください。",
       "move": "フォルダーを移動",
       "workspace": "移動先のワークスペース",
       "parent": "移動先の親フォルダー"
@@ -1266,8 +1170,6 @@
       "edit_profile_button": "プロフィールを編集"
     },
     "create": {
-      "title_in_folder": "{{folder}}に作成",
-      "folder_fallback": "フォルダー",
       "markdown": {
         "title": "ノート"
       },
@@ -1275,9 +1177,7 @@
         "title": "タスクリスト"
       },
       "linked": {
-        "title": "ショートカット",
         "default_heading": "{{note}}",
-        "success": "ショートカットを作成しました",
         "error": "ショートカットの作成中にエラーが発生しました"
       },
       "subfolder": {
@@ -1288,26 +1188,15 @@
       }
     },
     "folder_icon": {
-      "title": "フォルダーのアイコンを変更",
       "default_icon": "既定のアイコンに設定",
-      "reset": "既定の動作に戻す",
       "search_placeholder": "アイコンを検索...",
       "default_color": "既定",
       "apply_to_folder_title": "フォルダー名にも色を適用",
       "apply_to_note_title": "ノートのタイトルにも色を適用"
     },
-    "linked_selector": {
-      "title": "ノートからショートカットを作成",
-      "description": "ノートのショートカットを作成すると、別のフォルダーからそのノートを参照できます。",
-      "search_placeholder": "ノートを検索...",
-      "recent_label": "最近のノート"
-    },
     "linked_folder_selector": {
       "title": "ショートカットを作成するフォルダーを選択",
-      "description": "ショートカットを作成するフォルダーを選択してください：",
-      "search_label": "フォルダーを絞り込み",
       "search_placeholder": "フォルダーを検索...",
-      "folder_label": "作成先のフォルダー",
       "root": "ルート（フォルダーなし）"
     },
     "delete_linked_note": {
@@ -1420,8 +1309,6 @@
       }
     },
     "timezone": {
-      "title": "タイムゾーン",
-      "description": "タイムゾーンを選択してください：",
       "groups": {
         "europe": "ヨーロッパ",
         "america": "アメリカ",
@@ -1443,7 +1330,6 @@
         "custom": "カスタム"
       },
       "custom_placeholder": "YYYY-MM-DD HH:mm:ss",
-      "custom_hint": "使える記号：YYYY、MMMM、MMM、MM、dddd、ddd、DD、D、HH、h、hh、mm、ss、A",
       "custom_invalid": "有効なカスタム形式を入力してください。",
       "tokens_title": "記号：",
       "tokens": {
@@ -1464,12 +1350,9 @@
       }
     },
     "markdown_default_view_mode": {
-      "title": "既定の表示モード",
-      "description": "ノートを開いたときの表示を選択してください：",
       "options": {
         "preview": "プレビュー",
         "edit": "編集",
-        "split": "分割（エディターとプレビューを並べて表示）",
         "split_short": "分割",
         "last": "最後に使ったモード",
         "live": "ライブプレビュー",
@@ -1490,7 +1373,6 @@
         "custom": "カスタム"
       },
       "custom_placeholder": "DD MMMM YYYY",
-      "custom_hint": "使える記号：YYYY、YY、MMMM、MMM、MM、dddd、ddd、DD、D。年、月、日は必須です。",
       "custom_invalid": "年、月、日を含む有効なカスタム形式を入力してください。",
       "hint": "既存のエントリはタイトルが変わらず、その日付との関連付けも保たれます。",
       "tokens_title": "記号：",
@@ -1538,7 +1420,6 @@
         "unit": "日（1日1件の自動リビジョン）",
         "safety_unit": "件の安全用リビジョン"
       },
-      "badge": "ノートごとに{{count}}日",
       "badge_with_safety": "ノートごとに{{count}}日、安全用{{safety}}件",
       "warning_title": "リビジョンに保存されるのはノートのテキストだけです。添付ファイルと画像はコピーされません。",
       "warning": "ノートから外した添付ファイルや画像も、いずれかのリビジョンに含まれている間はディスクに残ります。それらが含まれる最後のリビジョンが削除されるか期限切れになったとき（最長{{days}}日後）、またはノートが完全に削除されたときに、初めて解放されます。"
@@ -1657,13 +1538,8 @@
       "tags": "タグ",
       "favorites": "お気に入り",
       "recent": "最近のノート",
-      "public": "共有中",
       "attachments": "添付ファイル",
       "no_folder": "フォルダーなし"
-    },
-    "favorites": {
-      "empty": "お気に入りのノートはまだありません。",
-      "filter_placeholder": "タイトルまたはフォルダー名で絞り込み..."
     },
     "drop_zone": {
       "remove_from_folder": "ここにドロップすると、フォルダーから外れます"
@@ -1720,7 +1596,6 @@
       "cut_note": "切り取り",
       "paste_note": "ここに貼り付け",
       "enter_note_name": "ノートのタイトルを入力してください",
-      "attachments": "添付ファイル",
       "keep_offline": "オフライン用に保存",
       "stop_offline": "オフライン保存を解除",
       "available_offline": "このブラウザーではオフラインでも利用できます",
@@ -1782,7 +1657,6 @@
     "custom": "カスタムカラー",
     "remove": "色の設定を解除",
     "apply_error": "ノートの色を更新できませんでした。",
-    "filter": "色で絞り込み",
     "filter_all": "すべてのノート",
     "filter_any": "色あり",
     "filter_none": "色なし",
@@ -1825,7 +1699,6 @@
     "tags_placeholder": "タグ1, タグ2",
     "move": "移動",
     "applying": "適用中...",
-    "selected": "件選択中",
     "select_all": "表示中のノートをすべて選択",
     "deselect_all": "すべての選択を解除",
     "move_to": "移動先...",
@@ -1846,9 +1719,7 @@
   "update": {
     "new_available": "🎉 新しいアップデートがあります！",
     "new_version_available": "このインストールをご自身で管理している場合は、GitHubの<a href=\"https://github.com/timothepoznanski/poznote/blob/main/docs/README.ja.md#アプリケーションのアップデート\" target=\"_blank\">こちら</a>の手順に従って更新してください。それ以外の場合は、ホスティング事業者が更新を行う必要があります。",
-    "description": "更新中もデータは保持されます。",
     "up_to_date": "✅ Poznoteは最新です",
-    "error_loading_version": "バージョンの読み込み中にエラーが発生しました",
     "error_getting_version": "バージョンの取得中にエラーが発生しました"
   },
   "slash_menu": {
@@ -1869,14 +1740,12 @@
     "align_center": "中央揃え",
     "align_right": "右揃え",
     "align_justify": "両端揃え",
-    "red": "赤",
     "bold": "太字",
     "italic": "斜体",
     "highlight": "ハイライト",
     "strikethrough": "取り消し線",
     "code": "コード",
     "inline_code": "インラインコード",
-    "code_block_normal": "標準ブロック",
     "code_block": "コードブロック",
     "list": "リスト",
     "bullet_list": "箇条書き",
@@ -1932,9 +1801,6 @@
     "toggle": "折りたたみ",
     "toggle_placeholder": "折りたたみ",
     "toggle_content_placeholder": "ここに折りたたみの中身を書きます…",
-    "code_block_placeholder_before": "ここにテキストを書きます…",
-    "code_block_placeholder_after": "ここにテキストを書きます…",
-    "youtube_video": "YouTube動画",
     "youtube_modal_title": "YouTube動画を挿入",
     "youtube_url_label": "YouTubeのURLまたは動画ID：",
     "youtube_url_prompt": "YouTube動画のURLまたはIDを入力してください：",
@@ -1943,7 +1809,6 @@
     "youtube_invalid_url": "無効なYouTubeのURLです",
     "mp4_video": "MP4動画",
     "mp4_uploading": "動画をアップロード中...",
-    "mp4_upload_success": "動画をアップロードしました！",
     "mp4_no_note": "ノートが選択されていません",
     "mp4_invalid_file": "MP4動画を選択してください。",
     "mp4_upload_failed": "アップロードできませんでした：{{error}}",
@@ -2002,31 +1867,15 @@
     "git_file": "Git リポジトリのファイル"
   },
   "api": {
-    "settings": {
-      "key_required": "キーが必要です",
-      "invalid_action": "無効な操作です",
-      "internal_error": "内部エラー"
-    },
     "errors": {
       "workspace_not_found": "ワークスペースが見つかりません",
       "folder_not_found": "フォルダーが見つかりません",
       "note_quota_reached": "ノート数の上限に達しました。このインスタンスでは、このユーザーのノートは最大{{max}}件です（ゴミ箱を含む）。",
       "storage_quota_reached": "ストレージの上限に達しました。このインスタンスでは、このユーザーのストレージは最大{{max}}MBです。",
-      "linked_note_already_exists": "このノートのショートカットはすでにあります",
-      "method_not_allowed": "許可されていないメソッドです",
-      "invalid_action": "無効な操作です",
-      "internal_server_error": "サーバー内部エラー",
-      "duplicate_title_in_folder": "このフォルダーには、同じタイトルのノートがすでにあります。",
-      "note_id_required": "note_idが必要です",
       "note_not_found": "ノートが見つかりません",
-      "invalid_custom_token": "カスタムリンクが無効です。\n\n使用できる文字：\n\n英字、数字、-、_、.（4〜128文字）",
-      "token_already_in_use": "このカスタムリンクはすでに使われています",
-      "no_token_generated": "リンクが生成されていません",
-      "server_error": "サーバーエラー：{{error}}",
       "storage_s3_quota_reached": "S3ストレージの上限に達しました。このインスタンスでは、このユーザーのS3ストレージは最大{{max}}MBです。",
       "backups_s3_quota_reached": "S3バックアップの上限に達しました。このインスタンスでは、このユーザーのバックアップアーカイブは最大{{max}}MBです。",
       "cannot_delete_last_workspace": "最後のワークスペースは削除できません",
-      "workspace_required": "ワークスペースが必要です",
       "attachment_not_found": "添付ファイルが見つかりません",
       "attachment_move_same_note": "この添付ファイルはすでにそのノートにあります",
       "attachment_move_target_not_found": "移動先のノートが見つかりません",
@@ -2034,11 +1883,7 @@
     }
   },
   "ui": {
-    "login_display": {
-      "prompt": "ログイン画面の表示名（空欄で削除）："
-    },
     "alerts": {
-      "saved": "保存しました",
       "save_error": "保存エラー",
       "network_error": "ネットワークエラー",
       "request_failed": "リクエストに失敗しました"
@@ -2053,8 +1898,7 @@
       "lavender": "ラベンダー",
       "sepia": "セピア",
       "terminal": "ターミナル"
-    },
-    "choose": "テーマを選択"
+    }
   },
   "table": {
     "context_menu": {
@@ -2108,19 +1952,14 @@
     },
     "errors": {
       "create_task_list": "タスクリストの作成中にエラーが発生しました",
-      "create_task_list_prefix": "タスクリストの作成中にエラーが発生しました：",
-      "create_markdown_note": "ノートの作成中にエラーが発生しました",
-      "create_markdown_note_prefix": "ノートの作成中にエラーが発生しました：",
-      "conversion_failed_prefix": "変換エラー：{{error}}"
+      "create_markdown_note": "ノートの作成中にエラーが発生しました"
     },
     "toolbar": {
       "favorite_add": "お気に入りに追加",
       "favorite_remove": "お気に入りから削除",
-      "public_note": "ノートを共有",
       "attachments_with_count": "添付ファイル（{{count}}）",
       "menu_actions": "操作メニュー",
       "note_width": "ノートの幅",
-      "note_width_current": "ノートの幅：{{width}}",
       "note_width_default": "既定（{{width}}）",
       "split_width": "分割表示の幅",
       "split_resize": "ドラッグしてペインのサイズを変更",
@@ -2145,10 +1984,8 @@
     },
     "public_modal": {
       "title": "共有URL",
-      "renew": "再発行",
       "renew_token": "リンクを再発行",
       "manage": "編集",
-      "custom_token": "カスタムリンク（任意）",
       "custom_token_placeholder": "my-custom-link-1",
       "indexable": "検索エンジンによるインデックス登録を許可",
       "indexable_mobile": "インデックス登録を許可",
@@ -2227,10 +2064,6 @@
       "preview_mode_hint": "プレビューモードです。Markdownを書き始めるには、ツールバーのボタンで編集モードに切り替えてください。",
       "split_preview_placeholder": "入力するとここにプレビューが表示されます..."
     },
-    "panes": {
-      "edit": "編集",
-      "preview": "プレビュー"
-    },
     "images": {
       "delete_confirm": {
         "title": "画像を削除",
@@ -2253,15 +2086,6 @@
     "colors": {
       "none": "なし"
     },
-    "font_size": {
-      "very_small": "極小",
-      "small": "小",
-      "normal": "標準",
-      "large": "大",
-      "very_large": "特大",
-      "huge": "超特大",
-      "giant": "最大"
-    },
     "table_picker": {
       "title": "表を挿入",
       "rows_placeholder": "行数",
@@ -2279,21 +2103,15 @@
       "highlight": "ハイライト",
       "bullet_list": "箇条書き",
       "numbered_list": "番号付きリスト",
-      "font_size": "フォントサイズ",
       "code_block": "コードブロック",
       "inline_code": "インラインコード",
       "clear_formatting": "書式をクリア",
-      "insert_excalidraw": "Excalidrawの図を挿入",
-      "insert_emoji": "絵文字を挿入",
-      "insert_table": "表を挿入",
       "toggle_checklist": "チェックリスト形式を切り替え",
       "remove_checklist": "チェックボックスを削除",
-      "add_separator": "区切り線を追加",
       "insert_note_reference": "ノート参照を挿入",
       "open_in_new_tab": "タブで開く",
       "create_linked_note": "ショートカットを作成",
       "search_replace": "検索と置換",
-      "split_view": "分割表示を切り替え",
       "view_cycle_live": "ライブプレビューに切り替え",
       "view_cycle_rich": "リッチテキストに切り替え",
       "view_cycle_split": "分割表示に切り替え",
@@ -2366,9 +2184,6 @@
     }
   },
   "backup_export": {
-    "page": {
-      "title": "バックアップ/エクスポート"
-    },
     "common": {
       "all_workspaces": "すべてのワークスペース",
       "skip_s3_attachments": "S3の添付ファイルをZIPに含めない（アーカイブが軽くなります）",
@@ -2466,24 +2281,18 @@
     }
   },
   "login": {
-    "page": {
-      "title": "ログイン"
-    },
     "redirecting": "リダイレクト中...",
     "show_password": "パスワードを表示",
     "hide_password": "パスワードを非表示",
     "admin_warning": "ユーザー名<code>{{username}}</code>とパスワード<code>admin</code>でログインしてください。ログインしたら、すぐに設定でパスワードを変更してください。ユーザー名も変更できます。",
     "fields": {
-      "username": "ユーザー名",
       "username_or_email": "ユーザー名またはメールアドレスを入力",
-      "password": "パスワードを入力",
-      "profile": "プロフィールを選択"
+      "password": "パスワードを入力"
     },
     "remember_me": "{{days}}日間ログインしたままにする",
     "remember_me_one": "1日間ログインしたままにする",
     "button": "ログイン",
     "oidc_other_account": "別のアカウントでログイン",
-    "no_profiles": "利用できるユーザープロフィールがありません。管理者に問い合わせてください。",
     "errors": {
       "invalid_credentials": "ユーザー名またはパスワードが正しくありません。",
       "oidc_disabled": "このアカウントは管理者によって無効にされています。詳しくは管理者に問い合わせてください。",
@@ -2529,15 +2338,7 @@
     "idle_signed_out": "一定時間操作がなかったため、自動的にログアウトしました。もう一度ログインすると、元の画面に戻れます。"
   },
   "restore_import": {
-    "page": {
-      "title": "復元/インポート"
-    },
-    "advanced": {
-      "show": "インポートの詳細オプションを表示",
-      "hide": "インポートの詳細オプションを非表示"
-    },
     "messages": {
-      "database_restored": "データベースを復元しました！",
       "complete_backup_restored": "{{message}}",
       "notes_imported": "{{count}}件のノートを、ワークスペース「{{workspace}}」のフォルダー「{{folder}}」にインポートしました。",
       "attachments_imported": "{{message}}",
@@ -2565,9 +2366,6 @@
     "errors": {
       "complete_restore_form_not_found": "完全復元のフォームが見つかりません。もう一度お試しください。",
       "form_not_found": "フォームが見つかりません。もう一度お試しください。",
-      "select_backup_first": "先にバックアップファイルを選択してください。",
-      "restore_error": "復元エラー：{{error}}",
-      "no_backup_file_or_upload": "バックアップファイルが指定されていないか、アップロードでエラーが発生しました。",
       "complete_restore_error": "完全復元のエラー：{{error}}{{message}}",
       "no_complete_backup_file_or_upload": "完全バックアップのファイルが指定されていないか、アップロードでエラーが発生しました。",
       "import_error": "インポートエラー：{{error}}",
@@ -2607,16 +2405,12 @@
       "no_backup_found_hint": "先にdocker cpコマンドを実行してください。",
       "completed_successfully_prefix": "直接コピーによる復元が完了しました！",
       "failed_prefix": "直接コピーによる復元に失敗しました：",
-      "backup_not_found_for_restoration": "復元に使うバックアップファイルが見つかりません。",
-      "buttons": {
-        "yes_restore_direct_copy": "はい、直接コピーから復元します"
-      }
+      "backup_not_found_for_restoration": "復元に使うバックアップファイルが見つかりません。"
     },
     "individual_notes": {
       "default_title_with_date": "インポートしたノート（{{date}}）",
       "file_count_one": "1件のノート",
       "file_count_many": "{{count}}件のノート",
-      "summary": "{{fileText}}を、フォルダーに割り当てずにPoznoteのワークスペースにインポートします。",
       "errors": {
         "too_many_files": "選択したファイルが多すぎます。上限は{{max}}件で、選択したのは{{count}}件です。",
         "workspace_not_found": "ワークスペースが存在しません",
@@ -2660,14 +2454,11 @@
         "workspace": "インポート先のワークスペース",
         "loading": "読み込み中...",
         "folder": "インポート先のフォルダー",
-        "optional": "任意",
         "frontmatter_warning": "Markdownファイルのフロントマターにfolderキーがある場合は、インポート先のフォルダーよりもそちらが優先されます。そのフォルダーはあらかじめ存在している必要があり、ない場合はワークスペースのルートにノートが作成されます。",
         "zip_folders_description": "ZIPにフォルダーが含まれている場合は、階層（サブフォルダーを含む）を保ったまま、Poznoteのフォルダーとして自動的に作成されます。",
         "no_folder": "フォルダーなし（ルート）",
         "select_files": "ファイルを選択",
         "supported_formats": "対応形式：.html、.md、.markdown、.txt、.json、.zip",
-        "description_html": "個別のHTML、Markdown、テキスト、JSONファイル、または複数のファイルを含むZIPアーカイブをインポートします。<br><br>タイトルはファイル名（拡張子を除く）から自動的に作成されます。ただし、MDファイルのフロントマターでtitleキーが定義されている場合はそちらが使われます。<br><br><strong>タスクリスト：</strong>tasks配列を含む.jsonファイルと、チェックボックスの記法（- [ ] または - [x]）を含む.mdファイルは、タスクリストとして自動的にインポートされます。",
-        "helper": "一度に複数のファイルを選択できます（最大50件）。対応形式：.html、.md、.markdown、.txt、.json",
         "dropzone_title": "ここにファイルをドロップするか、クリックして選択",
         "clear_selection": "選択を解除",
         "selected_count": "{{count}}件のファイルを選択中",
@@ -2750,10 +2541,6 @@
       "ok": "OK",
       "no_zip_selected_title": "ZIPファイルが選択されていません",
       "no_zip_selected_restore": "復元する前に、完全バックアップのZIPファイルを選択してください。",
-      "no_zip_selected_notes": "インポートする前に、ノートを含む ZIP ファイルを選択してください。",
-      "no_zip_selected_attachments": "インポートする前に、添付ファイルを含むZIPファイルを選択してください。",
-      "no_sql_selected_title": "SQLファイルが選択されていません",
-      "no_sql_selected_body": "データベースをインポートする前に、SQLファイルを選択してください。",
       "no_files_selected_title": "ファイルが選択されていません",
       "no_files_selected_body": "インポートする前に、HTMLまたはMarkdownのファイルを1つ以上、またはZIPアーカイブを選択してください。",
       "too_many_files_title": "選択したファイルが多すぎます",
@@ -2814,122 +2601,13 @@
       "summary": "{{imported}}件のノートをインポートし、{{updated}}件を更新しました。"
     }
   },
-  "markdown_guide": {
-    "page_title": "Markdownガイド",
-    "title": "Markdownガイド",
-    "toc": {
-      "label": "目次",
-      "title": "目次"
-    },
-    "common": {
-      "syntax": "記法",
-      "result": "結果"
-    },
-    "sections": {
-      "headers": {
-        "title": "見出し",
-        "heading1": "見出し1",
-        "heading2": "見出し2",
-        "heading3": "見出し3"
-      },
-      "text_formatting": {
-        "title": "テキストの書式",
-        "bold": "太字のテキスト",
-        "italic": "斜体のテキスト",
-        "strikethrough": "取り消し線",
-        "inline_code": "インラインコード"
-      },
-      "unordered_lists": {
-        "title": "箇条書きリスト",
-        "item_one": "項目1",
-        "item_two": "項目2",
-        "nested_item": "入れ子の項目"
-      },
-      "ordered_lists": {
-        "title": "番号付きリスト",
-        "first": "1つ目",
-        "second": "2つ目",
-        "third": "3つ目"
-      },
-      "checkboxes": {
-        "title": "チェックボックス",
-        "unchecked_note": "未チェックの項目（スペースは1つだけ！）",
-        "unchecked": "未チェックの項目",
-        "checked": "チェック済みの項目"
-      },
-      "images": {
-        "title": "画像",
-        "alt_text": "代替テキスト",
-        "preview": "（画像のプレビュー）"
-      },
-      "urls": {
-        "title": "URL",
-        "link_text": "リンクのテキスト"
-      },
-      "code_blocks": {
-        "title": "コードブロック"
-      },
-      "quotes": {
-        "title": "引用",
-        "quote_text": "これは引用です",
-        "quote_line2": "2行にわたっています"
-      },
-      "line_breaks": {
-        "title": "改行",
-        "description": "編集モードで1回改行すると、プレビューでも改行されます。",
-        "first_line": "1行目",
-        "second_line": "2行目"
-      },
-      "horizontal_rule": {
-        "title": "水平線"
-      },
-      "tables": {
-        "title": "表",
-        "col_name": "名前",
-        "col_value": "値"
-      },
-      "math": {
-        "title": "数式",
-        "inline": {
-          "title": "インライン数式"
-        },
-        "block": {
-          "title": "ブロック数式"
-        },
-        "examples": {
-          "title": "その他の例"
-        }
-      },
-      "mermaid": {
-        "title": "Mermaidの図",
-        "node_a": "Markdownを書く",
-        "node_b": "図が必要？",
-        "node_c": "Mermaidを使う",
-        "node_d": "書き続ける",
-        "edge_yes": "はい",
-        "edge_no": "いいえ"
-      }
-    }
-  },
   "public": {
-    "button": "共有中のノート",
-    "view_public_notes": "共有中のノートを表示",
-    "page": {
-      "title": "共有中のノート",
-      "no_public_notes": "共有中のノートはまだありません。",
-      "public_hint": "ノートのツールバーにある雲のボタンをクリックすると、ノートを共有できます。"
-    },
     "filter_placeholder": "名前またはリンクで絞り込み...",
     "no_filter_results": "検索に一致する項目はありません。",
-    "filter_all": "すべて",
-    "filter_notes": "ノート",
-    "filter_folders": "フォルダー",
     "sort_label": "共有の並べ替え",
     "sort_name": "名前で並べ替え",
     "sort_updated": "最終編集日で並べ替え",
     "sort_shared": "共有日で並べ替え",
-    "no_shared_notes": "共有中のノートはまだありません。",
-    "no_shared_folders": "共有中のフォルダーはまだありません。",
     "no_shares": "共有はまだありません。",
     "no_shares_hint": "ノートやフォルダーを共有すると、Poznoteのアカウントがなくても、どのブラウザーでも開けるリンクが作成されます。",
     "no_shares_note": "ノートを共有するには、ノートを開いてツールバーの {{icon}} をクリックするか、サイドバーのノートのメニューで「{{share}}」を選びます。",
@@ -2939,7 +2617,6 @@
     "no_shares_list": "このワークスペースの共有と、他のユーザーがあなたと共有したものが、ここに一覧表示されます。",
     "restrict_users": "ユーザーを限定",
     "restrict_users_mobile": "限定",
-    "restrict_users_placeholder": "ユーザーを選択...",
     "restricted_badge": "限定",
     "restricted_help": "限定すると、一覧のユーザーだけがログイン後にこの共有にアクセスできます。",
     "disabled_badge": "アクセス不可",
@@ -2983,13 +2660,9 @@
     },
     "no_users_found": "他のユーザーが見つかりません",
     "users_loading": "ユーザーを読み込み中...",
-    "shared_with_me": "自分に共有されたもの",
     "shared_by": "共有者",
-    "no_shared_with_me": "共有されたものはまだありません。",
-    "tree_tools": "フォルダーツリー",
     "expand_all": "すべて展開",
     "collapse_all": "すべて折りたたむ",
-    "tree_search_hint": "検索結果は自動的に展開して表示されます。",
     "expand_folder": "フォルダーを展開",
     "collapse_folder": "フォルダーを折りたたむ",
     "login_required_title": "ログインが必要です",
@@ -2998,10 +2671,6 @@
     "access_denied_message": "このコンテンツを表示する権限がありません。",
     "table": {
       "name": "名前",
-      "note": "ノート",
-      "path": "パス / フォルダー",
-      "url": "共有URL",
-      "folder": "フォルダー",
       "token": "リンク",
       "actions": "操作"
     },
@@ -3012,18 +2681,10 @@
       "url_copied": "URLをコピーしました！",
       "revoke": "取り消す"
     },
-    "direct_share": "直接共有",
     "via_folder": "フォルダー経由で共有",
-    "shared_folder_title": "共有中のフォルダー",
     "note_shared_through_folder": "親フォルダー経由で共有されているノート",
     "folder_shared_through_parent": "親フォルダー経由で共有されているフォルダー",
     "token_help": "カスタムリンクは、公開URLのうち自分で決める部分です。たとえばproject-2026にすると、ノートならhttps://your-domain.example/project-2026、フォルダーならhttps://your-domain.example/folder/project-2026になります。",
-    "indexable": "インデックス登録可",
-    "password_protected": "パスワードで保護",
-    "add_password_title": "パスワードで保護",
-    "change_password_title": "パスワードを変更",
-    "password_remove_hint": "空欄にすると、パスワードによる保護を解除します。",
-    "enter_new_password": "新しいパスワードを入力",
     "protection": {
       "title": "パスワードで保護されています",
       "note_heading": "パスワードで保護されています",
@@ -3074,22 +2735,11 @@
   "kanban": {
     "uncategorized": "未分類",
     "actions": {
-      "enable": "カンバン表示を有効にする",
-      "disable": "カンバン表示を無効にする",
       "open": "カンバン表示を開く"
     },
     "add_column": "列を追加",
     "new_column_title": "新しい列",
     "new_column_placeholder": "列の名前",
-    "notifications": {
-      "activated_title": "カンバン表示を有効にしました",
-      "activated_message": "このフォルダーでカンバン表示を有効にしました。アイコンをクリックするとボードを開けます。"
-    },
-    "list": {
-      "filter_placeholder": "ボード名で絞り込み...",
-      "no_boards": "カンバンボードはまだありません。",
-      "hint": "フォルダーでカンバン表示を有効にすると、ここに表示されます。"
-    },
     "completed": {
       "show": "完了済みを表示",
       "hide": "完了済みを非表示",
@@ -3122,8 +2772,6 @@
     }
   },
   "sidebar": {
-    "display": "表示",
-    "home": "ダッシュボード",
     "settings": "設定",
     "create": "作成",
     "expand_all_folders": "すべてのフォルダーを展開",
@@ -3136,8 +2784,7 @@
       "title": "他のアカウント",
       "error": "このアカウントのノートを読み込めませんでした",
       "empty": "ノートがありません",
-      "open": "このアカウントを開く",
-      "view_here": "アカウントを切り替えずにタブで表示"
+      "open": "このアカウントを開く"
     },
     "show_offline_dots": "オフライン利用可能マークを表示",
     "hide_offline_dots": "オフライン利用可能マークを非表示",
@@ -3183,19 +2830,9 @@
     }
   },
   "home": {
-    "title": "ダッシュボード",
-    "dashboard": "ダッシュボード",
     "folders": "フォルダー",
-    "shared_notes": "共有中のノート",
-    "shared_folders": "共有中のフォルダー",
     "shares": "共有",
-    "kanban": "カンバン",
-    "note": "ノート",
-    "notes": "ノート",
-    "support_poznote": "Poznoteを支援",
-    "version": "バージョン",
     "filter_placeholder": "絞り込み...",
-    "no_filter_results": "結果が見つかりません。",
     "graph": "グラフ"
   },
   "search": {
@@ -3604,25 +3241,16 @@
     "warning": "この機能を唯一のバックアップとして頼らないでください。\n設定のバックアップ機能で、定期的にデータをエクスポートしてください。",
     "confirm_push": "すべてのノートと添付ファイルを{{provider}}にプッシュしますか？既存のファイルは更新され、Poznoteにもう存在しないファイルはリポジトリから削除されます。",
     "confirm_pull": "すべてのノートと添付ファイルを{{provider}}からプルしますか？ローカルのデータはリモートの内容で上書きされます。{{provider}}にないノートはゴミ箱に移動されます。",
-    "confirm_auto_pull": "新しいセッションが始まりました。{{provider}}から変更をプルしますか？",
     "confirm_auto_pull_warning": "新しいセッションが始まりました。{{provider}}から変更をプルしますか？\n\n{{provider}}にないローカルのノートはゴミ箱に移動されます。",
-    "auto_pull_complete": "Gitのプルが完了しました。ページを更新しています...",
-    "auto_pull_no_changes": "Gitのプルが完了しました。変更はありませんでした。",
-    "pulling": "変更をプル中...",
     "starting": "同期中...",
     "completed": "完了しました！",
     "config": {
-      "title": "設定",
       "status": "状態",
       "repository": "リポジトリ",
       "branch": "ブランチ",
-      "mode": "同期モード",
       "token": "アクセストークン",
       "token_set": "設定済み",
-      "token_missing": "未設定",
       "not_configured": "未設定",
-      "not_configured_yet": "設定が必要",
-      "hint": "{{provider}}同期は無効になっています。管理者が「設定 > 管理ツール」で有効にできます。",
       "hint_enable": "Git同期は無効になっています。管理者が「設定 > 管理ツール」で有効にできます。",
       "provider": "プロバイダー",
       "api_base": "APIのベースURL",
@@ -3639,31 +3267,14 @@
       "saving": "設定を保存しました"
     },
     "test": {
-      "title": "接続テスト",
       "button": "接続をテスト"
     },
-    "last_sync": {
-      "title": "最後の同期",
-      "action": "操作",
-      "time": "日時",
-      "pushed": "プッシュ",
-      "pulled": "プル",
-      "notes": "ノート"
-    },
     "actions": {
-      "title": "同期の操作",
-      "workspace": "ワークスペース：{{workspace}}",
-      "target_workspace": "対象のワークスペース",
-      "all_workspaces": "すべてのワークスペース",
       "home_hint": "プッシュとプルは、ホームのサイドバーから実行できます",
       "push": {
-        "title": "{{provider}}にプッシュ",
-        "description": "すべてのノートと添付ファイルを、フォルダー階層を持たない形で{{provider}}にエクスポートします。既存のファイルを更新し、Poznoteにもう存在しないファイルを削除します。",
         "button": "プッシュ"
       },
       "pull": {
-        "title": "{{provider}}からプル",
-        "description": "{{provider}}からすべてのノートと添付ファイルをインポートします。ローカルの内容を上書きし、リポジトリにないノートをゴミ箱に移動します。",
         "button": "プル"
       }
     },
@@ -3686,15 +3297,6 @@
       "show_changes": "変更のみ",
       "show_all": "すべて表示",
       "no_changes": "デバッグ情報に変更はありません。"
-    },
-    "not_configured": {
-      "title": "{{provider}}同期は設定されていません",
-      "description": "{{provider}}との同期を使うには、.envファイルに{{provider}}の認証情報を設定する必要があります。",
-      "steps_title": "設定手順",
-      "step1": "「repo」スコープを持つ{{provider}}の個人用アクセストークンを作成します",
-      "step2": "ノート用の{{provider}}リポジトリ（公開・非公開どちらでも可）を作成します",
-      "step3": ".envファイルに設定を追加します",
-      "step4": "変更を反映するため、アプリケーションを再起動します"
     }
   },
   "sort": {
@@ -3772,8 +3374,6 @@
     }
   },
   "workspace_menu": {
-    "acting_as": "（{{user}}として操作中）",
-    "workspaces": "ワークスペース",
     "logout": "ログアウト"
   },
   "page_title": {
@@ -3788,27 +3388,17 @@
       "scan_button": "孤立したファイルを検出",
       "delete_button": "孤立したファイルを削除",
       "delete_confirm": "これらのファイルを完全に削除しますか？",
-      "table_user_id": "ユーザーID",
       "table_total_files": "ファイルの合計",
-      "table_orphans_found": "孤立したファイル",
       "table_details": "ファイル",
-      "orphans_label": "件の孤立したファイル",
       "deleted_files": "{{count}}件のファイルを削除しました",
       "table_user_id_short": "ユーザー",
       "table_orphans_found_short": "孤立",
-      "view_files": "{{count}}件のファイルを表示",
-      "modal_title": "孤立したファイル",
-      "modal_title_user": "孤立したファイル - ユーザー",
-      "files_label": "件のファイル"
+      "view_files": "{{count}}件のファイルを表示"
     },
     "storage_stats": {
       "title": "ストレージ統計",
       "description": "各アカウントのノート数とディスク使用量です。",
       "quota_click_tip": "ヒント：表の上限の値をクリックすると、そのアカウントの上限を変更できます。",
-      "user_description": "あなたのアカウントのノート数とディスク使用量です。",
-      "user_s3_notice": "管理者の設定により、添付ファイルはローカルではなくS3ストレージに保存されています。",
-      "db_help": "データベースには、設定と、高速な検索に使うノートの生のテキストが保存されています。",
-      "files_help": "ファイルはノートの内容です。",
       "table_id": "ID",
       "table_account": "アカウント",
       "table_notes": "ノート",
@@ -4005,7 +3595,6 @@
     }
   },
   "backlinks": {
-    "title": "バックリンク",
     "mentions": {
       "show": "各リンクの前後のテキストを表示",
       "hide": "各リンクの前後のテキストを非表示",
@@ -4014,14 +3603,11 @@
     }
   },
   "multiuser": {
-    "acting_as": "{{user}}として操作中",
     "admin": {
       "maintenance": {
         "title": "マスターデータベースの再構築",
-        "subtitle": "ユーザープロフィールと公開リンクを復元します",
         "description": "メインのデータベース（master.db）には、ユーザー情報、ユーザーの公開リンク、Poznote全体の設定が保存されています。このファイルが失われたり破損したりした場合や、ユーザーのフォルダーを手動でコピー・移動した後に一部の公開リンクが機能しなくなった場合、このツールは「data/users」フォルダーを調べて、アカウントを自動的に再登録し、各ユーザーの個人用データベースから実名を復元し、すべての公開リンクを復元します。",
         "repair_registry": "再構築",
-        "repair_registry_confirm": "すべてのユーザーのフォルダーを調べて、マスターデータベースを再構築します。続行しますか？",
         "repair_registry_success": "マスターデータベースを再構築しました：\n\n- {{scanned}}件のフォルダーを調査\n- {{added}}人のユーザーを復元\n- {{links}}件の公開リンクを再構築",
         "repair_registry_skipped": "- {{skipped}}件の公開リンクは別のアカウントが保持",
         "repair_registry_error": "再構築エラー：{{error}}"
@@ -4048,7 +3634,6 @@
       "export_csv": "CSVをエクスポート",
       "edit_user": "ユーザーを編集",
       "filter_placeholder": "ユーザーを絞り込み...",
-      "hide_inactive": "無効なアカウントを非表示",
       "pager": {
         "previous": "前へ",
         "next": "次へ",
@@ -4063,7 +3648,6 @@
       "toggle_admin": "管理者権限を付与または取り消し",
       "admin_id_1_locked": "ユーザーID 1から管理者権限を外すことはできません",
       "email_usage_note": "ユーザーは、ユーザー名の代わりにメールアドレスでもログインできます。メールアドレスは、設定されている場合、OIDC認証やリマインダーのメールにも使われます。",
-      "admin_note": "「管理者」のチェックボックスで、他のユーザーに管理者権限を付与または取り消しできます。",
       "account_access": {
         "column": "ノートへのアクセス",
         "title": "ノートへのアクセス",
@@ -4092,18 +3676,7 @@
       "password_management": {
         "manage_password": "パスワード",
         "reset_password": "パスワードをリセット",
-        "set_password": "パスワードを設定",
         "reset_to_default": "既定のパスワードに戻す",
-        "modal_help": "このアカウントにカスタムパスワードを設定するか、既定のパスワードに戻します。",
-        "current_mode": "現在のモード",
-        "set_help": "4文字以上にしてください。",
-        "reset_help": "カスタムパスワードを削除して、このユーザーのパスワードを既定に戻します。",
-        "reset_confirm": "「{{username}}」のパスワードを既定に戻しますか？",
-        "set_new_password": "「{{username}}」の新しいパスワード：",
-        "reset_success": "パスワードを既定に戻しました。",
-        "set_success": "パスワードを更新しました。",
-        "status_custom": "カスタム",
-        "status_default": "既定",
         "status_custom_detail": "このユーザーはカスタムパスワードを使っています。",
         "status_default_detail": "このユーザーは既定のパスワードを使っています。",
         "changed_at_prefix": "更新日時：",
@@ -4192,8 +3765,7 @@
       "mismatch": "新しいパスワードが一致しません",
       "too_short": "パスワードは4文字以上にしてください",
       "incorrect_current": "現在のパスワードが正しくありません"
-    },
-    "success": "パスワードを変更しました。"
+    }
   },
   "app_passwords": {
     "status": {
@@ -4331,11 +3903,9 @@
   },
   "oidc_admin": {
     "title": "OIDCの設定",
-    "description": "OpenID Connect（SSO）による認証を設定します。セキュリティのため、Client IDとClient Secretは.envファイルで設定します。",
     "saved": "OIDCの設定を保存しました。",
     "error_saving": "一部の設定を保存できませんでした。もう一度お試しください。",
     "error_csrf": "フォームの送信内容が無効です。もう一度お試しください。",
-    "deprecated": "非推奨",
     "section_general": "全般",
     "section_credentials": "認証情報",
     "section_advanced": "詳細",
@@ -4345,8 +3915,6 @@
       "enabled": "OIDC認証を有効にする",
       "provider_name": "プロバイダー名",
       "issuer": "Issuer URL",
-      "client_id": "Client ID",
-      "client_secret": "Client Secret",
       "scopes": "スコープ",
       "discovery_url": "Discovery URL",
       "redirect_uri": "リダイレクトURI",
@@ -4359,7 +3927,6 @@
       "max_users": "アカウント数の上限",
       "allowed_users": "許可するユーザー",
       "api_audience": "APIのJWT audience",
-      "disable_normal_login": "ユーザー名とパスワードでのログインを無効にする（SSOのみ）",
       "disable_basic_auth": "APIのHTTP Basic認証を無効にする"
     },
     "hints": {
@@ -4379,7 +3946,6 @@
       "max_users_current": "現在：{{count}}件のプロフィール。",
       "allowed_users": "メールアドレスまたはユーザー名を入力してEnterキーを押すと追加されます。空欄にすると、認証されたすべてのユーザーを許可します。",
       "api_audience": "OIDCのBearer JWTによるAPIリクエストで受け付けるaudクレームです。空欄にするとClient IDを使います。複数指定する場合はカンマで区切ってください。",
-      "disable_normal_login": "有効にすると、ログインページではOIDCでのログインだけが使えます",
       "disable_normal_login_env": "パスワードでのログインを無効にする（SSOのみにする）には、.envファイルでPOZNOTE_OIDC_DISABLE_NORMAL_LOGIN=trueを設定してください。",
       "disable_normal_login_active": "（現在有効）",
       "sso_only_admin_password": ".envファイルでPOZNOTE_OIDC_DISABLE_NORMAL_LOGIN=trueを設定すると、このインスタンスをSSOのみにできます。",
@@ -4399,17 +3965,9 @@
     "disabled": "SMTPの設定を無効にしました。",
     "error_saving": "SMTPの設定の保存中にエラーが発生しました。",
     "error_csrf": "フォームの送信内容が無効です。もう一度お試しください。",
-    "section_delivery": "リマインダーのメール送信",
     "section_provider": "SMTPプロバイダー",
-    "section_links": "リンク",
-    "section_test": "テスト",
     "security_none": "なし",
-    "actions": {
-      "enable": "SMTPを有効にする",
-      "disable": "SMTPを無効にする"
-    },
     "status": {
-      "configured": "設定済み",
       "not_configured": "未設定"
     },
     "fields": {
@@ -4419,22 +3977,14 @@
       "security": "暗号化",
       "username": "ユーザー名",
       "password": "パスワード",
-      "clear_password": "保存されているパスワードを消去",
       "from_email": "送信元のメールアドレス",
-      "from_name": "送信者名",
-      "app_url": "アプリケーションのURL",
-      "test_recipient": "テストの送信先"
+      "from_name": "送信者名"
     },
     "hints": {
-      "enabled": "有効にすると、PoznoteはこのSMTPプロバイダーを使ってメールを送信できます。",
       "security_summary": "STARTTLSは通常ポート587を使い、接続後にTLSに切り替えます。SSL/TLSは接続時から暗号化され、通常はポート465を使います。「なし」は暗号化しません。",
       "security_tls": "STARTTLS：通常の接続の後でTLSに切り替えます。通常はポート587です。",
       "security_ssl": "SSL/TLS：接続時から暗号化されます。通常はポート465です。",
-      "security_none": "なし：暗号化しません。ローカルのリレーや信頼できるネットワークでのみ使ってください。",
-      "password_configured": "パスワードは設定済みです。そのままにする場合は空欄にしてください。",
-      "password_empty": "パスワードは設定されていません。",
-      "app_url": "リマインダーのメールに、ノートへの直接リンクを含めるために使います。この値は自動的に検出されます。公開URLが異なる場合は編集してください。",
-      "test_recipient": "SMTPの設定を有効にする前に、プロバイダーを確認するために使います。"
+      "security_none": "なし：暗号化しません。ローカルのリレーや信頼できるネットワークでのみ使ってください。"
     },
     "test": {
       "button": "テストメールを送信",
@@ -4545,8 +4095,6 @@
     "removed": "リマインダーを解除しました",
     "repeats": "繰り返し",
     "just_now": "たった今",
-    "new_notifications": "未読の通知：",
-    "notification_s": "件",
     "email": {
       "subject": "リマインダー：{{note}}",
       "intro": "Poznoteのリマインダーの時刻になりました。",
@@ -4561,13 +4109,6 @@
     },
     "modal": {
       "title": "リマインダー",
-      "date_label": "日付と時刻",
-      "in_30min": "30分後",
-      "in_1h": "1時間後",
-      "in_3h": "3時間後",
-      "tomorrow": "明日",
-      "in_1week": "1週間後",
-      "remove": "リマインダーを解除",
       "email_toggle": "メールでも通知する",
       "email_hint": "{{email}}宛て",
       "select_date": "日付と時刻を選択してください",
@@ -4610,7 +4151,6 @@
   "note_lock": {
     "banner": "閲覧のみ：{{user}}がこのノートを編集中です。",
     "current_user_other_tab": "閲覧のみ：このノートは、同じユーザーが別のタブまたは別の端末で編集中です。",
-    "checking": "編集権限を確認中...",
     "unavailable": "閲覧のみ：このノートの編集権限を確認できません。",
     "another_user": "別のユーザー",
     "popup_title": "注意",
@@ -4649,7 +4189,6 @@
     "note_changed_conflict": "ここに未保存の変更がある間に、このノートがこのタブ以外で変更されました。編集箇所が競合しているため、自動的にマージできませんでした。"
   },
   "dashboard": {
-    "title": "ノートボード",
     "empty": "お気に入りのノートはまだありません。ノートをお気に入りにすると、このボードに表示されます。",
     "filter_placeholder": "タイトル、内容、タグで絞り込み...",
     "pin_note": "先頭にピン留め",
@@ -4657,18 +4196,11 @@
     "pin_error": "ピン留めの状態を更新できませんでした。",
     "reorder_error": "カードの順序を保存できませんでした。",
     "others_section": "その他",
-    "unpin": "お気に入りから削除",
-    "no_folder": "その他のノート",
-    "toggle_all": "すべてのノートを表示",
-    "toggle_favorites": "お気に入りだけを表示",
     "view": {
-      "button": "表示",
-      "size": "カードのサイズ",
       "size_small": "小",
       "size_medium": "中",
       "size_large": "大",
       "size_wide": "横長",
-      "layout": "レイアウト",
       "layout_grid": "グリッド",
       "layout_list": "リスト",
       "full_height": "カードを全高で表示"
@@ -4676,7 +4208,6 @@
     "scope": {
       "title": "表示範囲",
       "hint": "表示するワークスペースを選択します。タグを選ぶと、そのタグが付いたすべてのワークスペースが選択されます。",
-      "menu_item": "複数のワークスペース...",
       "all": "すべてのワークスペース",
       "by_tag": "タグで選択",
       "workspaces": "ワークスペース",
@@ -4692,7 +4223,6 @@
       "manage_workspaces": "ワークスペースの管理"
     },
     "modified": {
-      "button": "最終更新日で絞り込み",
       "any": "すべての期間",
       "today": "今日",
       "week": "過去7日間",
@@ -4701,7 +4231,6 @@
       "year": "過去12か月間"
     },
     "tag_filter": {
-      "button": "タグで絞り込み",
       "all": "すべてのタグ",
       "empty": "このボードにはタグがありません。",
       "search": "タグを絞り込み...",
@@ -5216,7 +4745,6 @@
     "progress": "{{total}}件中{{completed}}件のタスクが完了",
     "filter_all": "すべて",
     "filter_open": "未完了",
-    "filter_important": "重要",
     "filter_overdue": "期限切れ",
     "filter_dated": "期限あり",
     "filter_completed": "完了済み",
@@ -5570,12 +5098,6 @@
         "subfolder_singular_html": "<strong>• {{count}}</strong>件のサブフォルダーも削除されます"
       }
     },
-    "empty": {
-      "confirm_button": "ノートをゴミ箱に移動",
-      "confirm_message": "「{{folder}}」のすべてのノートをゴミ箱に移動しますか？",
-      "success_moved_to_trash": "フォルダー「{{folder}}」のすべてのノートをゴミ箱に移動しました",
-      "title": "フォルダーを空にする"
-    },
     "errors": {
       "cannot_rename_system_folders": "システムフォルダーの名前は変更できません",
       "check_content_prefix": "フォルダーの内容の確認中にエラーが発生しました：{{error}}",
@@ -5583,7 +5105,6 @@
       "create_title": "フォルダーの作成エラー",
       "delete_prefix": "フォルダーの削除中にエラーが発生しました：{{error}}",
       "duplicate_prefix": "フォルダーの複製中にエラーが発生しました：{{error}}",
-      "empty_folder_prefix": "フォルダーを空にする際にエラーが発生しました：{{error}}",
       "generic_prefix": "エラー：{{error}}",
       "load_prefix": "フォルダーの読み込み中にエラーが発生しました：{{error}}",
       "move_files_prefix": "ノートの移動中にエラーが発生しました：{{error}}",
@@ -5733,11 +5254,6 @@
     "tab_close": "タブを閉じる",
     "delete_line": "行を削除",
     "tree_open_new_tab": "ノートを新しいタブで開く、またはフォルダーのかんばんを開く"
-  },
-  "account_note": {
-    "banner": "アカウント{{account}}のノート（閲覧のみ）",
-    "open_to_edit": "開いて編集",
-    "not_found": "このノートはもう利用できません。"
   },
   "tree_selection": {
     "count": "{{count}}件選択中",
@@ -5900,7 +5416,6 @@
       "disabled": "オフラインモードは無効になっています。",
       "disabled_hint": "設定の「オフラインのノート」で、何日分のノートを保存するかを選択してください。",
       "no_notes": "オフラインで利用できるノートはありません。",
-      "no_folders": "オフライン用に保存したフォルダーはありません。",
       "own_account_only": "オフライン用に保存されるのは、自分のアカウントのノートだけです。"
     },
     "info": {

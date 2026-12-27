@@ -370,32 +370,11 @@
 
         // Simple actions that just call global functions
         var simpleActions = {
-            'toggle-search-bar': function () {
-                event.preventDefault();
-                event.stopPropagation();
-                if (typeof window.toggleSearchBar === 'function') {
-                    window.toggleSearchBar();
-                }
-            },
-            'toggle-system-menu': function () {
-                event.preventDefault();
-                event.stopPropagation();
-                if (typeof window.toggleSystemMenu === 'function') {
-                    window.toggleSystemMenu();
-                }
-            },
             'clear-search': function () {
                 event.preventDefault();
                 event.stopPropagation();
                 if (typeof window.clearUnifiedSearch === 'function') {
                     window.clearUnifiedSearch();
-                }
-            },
-            'close-kanban-view': function () {
-                event.preventDefault();
-                event.stopPropagation();
-                if (typeof window.closeKanbanView === 'function') {
-                    window.closeKanbanView();
                 }
             },
             'toggle-folder-actions-menu': function () {

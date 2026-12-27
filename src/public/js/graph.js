@@ -1,5 +1,5 @@
 // Graph view — force-directed visualization of note connections
-// Requires: navigation.js (getPageWorkspace, goBackToNotes, goBackToHome),
+// Requires: navigation.js (getPageWorkspace),
 //           globals.js (buildNoteNavigationUrl)
 (function () {
     'use strict';
@@ -2053,10 +2053,6 @@
         viewport.appendChild(nodesGroup);
         svg.appendChild(viewport);
 
-        var backBtn = document.getElementById('backToNotesBtn');
-        if (backBtn) { backBtn.addEventListener('click', goBackToNotes); }
-        var backHomeBtn = document.getElementById('backToHomeBtn');
-        if (backHomeBtn) { backHomeBtn.addEventListener('click', goBackToHome); }
 
         // Search: a button unfolds the field in its place. The cross and
         // Escape empty the field and fold it; so does leaving it empty.

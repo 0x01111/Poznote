@@ -8,8 +8,7 @@
   },
   "markdown_syntax": {
     "menu_item": "Markdown-syntaxis",
-    "page_title": "Markdown-syntaxis",
-    "heading": "Markdown-syntaxis die Poznote ondersteunt"
+    "page_title": "Markdown-syntaxis"
   },
   "common": {
     "ok": "OK",
@@ -21,7 +20,6 @@
     "rename": "Hernoemen",
     "move": "Verplaatsen",
     "close": "Sluiten",
-    "disable": "Uitschakelen",
     "enabled": "Ingeschakeld",
     "disabled": "Uitgeschakeld",
     "not_defined": "Niet ingesteld",
@@ -29,17 +27,12 @@
     "back_to_notes": "Notities",
     "home": "Start",
     "back_to_home": "Dashboard",
-    "back_to_settings": "Terug naar instellingen",
     "back": "Terug",
     "error": "Fout",
     "success": "Gelukt",
     "warning": "Waarschuwing",
     "notification": "Melding",
     "information": "Informatie",
-    "caution": "Let op",
-    "tip": "Tip",
-    "important": "Belangrijk",
-    "note": "Opmerking",
     "untitled": "Naamloos",
     "access_denied": "Toegang geweigerd",
     "apply": "Toepassen",
@@ -65,11 +58,6 @@
     "calendar": "Kalender",
     "confirm_action": "Actie bevestigen",
     "confirmation": "Bevestiging",
-    "date": {
-      "days_ago": "dagen geleden",
-      "today": "Vandaag",
-      "yesterday": "Gisteren"
-    },
     "duplicate": "Dupliceren",
     "login": {
       "button": "Inloggen"
@@ -126,13 +114,10 @@
       "install_app": "Poznote als applicatie op je apparaat installeren (PWA).",
       "check_updates": "Controleren of er een nieuwere versie van Poznote beschikbaar is.",
       "backup_export": "Je notities, bijlagen en database als back-up downloaden.",
-      "restore_import": "Een back-up herstellen of notities in deze instantie importeren.",
-      "storage_stats_user": "Bekijk hoeveel opslag je notities en bijlagen gebruiken.",
       "delete_account": "Je account en al zijn gegevens definitief verwijderen.",
       "login_display": "De titel op de inlogpagina aanpassen.",
       "language": "De taal van de interface wijzigen.",
       "main_font": "Kies het lettertype dat in de hele applicatie wordt gebruikt.",
-      "markdown_font": "Kies het lettertype van de Markdown-editor.",
       "markdown_default_view_mode": "Kies of notities openen in voorbeeld-, bewerk-, livevoorbeeld-, rich-text- of gesplitste modus.",
       "markdown_new_note_view_mode": "Kies of een nieuwe notitie opent in gesplitste weergave, bewerkmodus, livevoorbeeld of rich text. Met livevoorbeeld of rich text schakelen de andere notities ook naar die weergave. Op een telefoon opent een nieuwe notitie nooit in gesplitste weergave.",
       "font_size": "De lettergrootte van notities, zijbalk, codeblokken, de regels voor mappad, tags, bijlagen en backlinks, het overzicht en de instellingenpagina aanpassen.",
@@ -143,10 +128,7 @@
       "note_age_filter": "Alleen notities tonen die in het gekozen aantal dagen zijn bijgewerkt.",
       "tasklist_insert_order": "Kies of nieuwe taken bovenaan of onderaan takenlijsten worden toegevoegd.",
       "diary_date_format": "Kies het datumformaat waarmee nieuwe dagboekitems een titel krijgen.",
-      "show_created": "De aanmaakdatum in de kop van de notitie tonen.",
-      "note_icons": "Aangepaste pictogrammen naast de notitietitels in de lijst tonen.",
       "note_color_palette": "Het kleurenpalet voor notities aanpassen.",
-      "folder_counts": "Het aantal notities naast elke map tonen.",
       "notes_without_folders": "Notities zonder map na de lijst met mappen tonen in plaats van ervoor.",
       "folder_icon_opens_kanban": "Een klik op een mappictogram in de notitielijst opent de Kanban-weergave van de map in plaats van de pictogramkiezer. Het pictogram kan nog steeds worden gewijzigd via het mapmenu of de Kanban-weergave.",
       "folder_count_parentheses": "Het aantal notities van een map tussen haakjes tonen, zoals (12), in plaats van in een klein label.",
@@ -187,7 +169,6 @@
       "orphan_scanner": "Bijlagebestanden vinden en opruimen die niet meer bij een notitie horen.",
       "storage_stats": "Het opslaggebruik van alle gebruikers van deze instantie bekijken.",
       "activity_log": "Gevoelige handelingen bekijken: verwijderde accounts, back-ups, herstelacties, geleegde prullenbakken en verwijderde werkruimtes.",
-      "version": "De releasenotes van deze versie op GitHub openen.",
       "github": "De broncode van Poznote op GitHub openen.",
       "api_rest": "Informatie over de REST API van Poznote tonen.",
       "website": "De officiële website van Poznote openen.",
@@ -256,8 +237,6 @@
       "sidebar": "Zijbalk",
       "note_content": "Notitie-inhoud",
       "diary": "Dagboek",
-      "other": "Overig",
-      "about": "Over",
       "documentation": "Over"
     },
     "groups": {
@@ -288,19 +267,13 @@
       "backup_export": "Back-up / Exporteren",
       "restore_import": "Herstellen / Importeren",
       "git_sync": "Git Sync",
-      "check_updates": "Controleren op updates",
       "version": "Versie",
-      "api_docs": "API-documentatie",
       "documentation": "Documentatie op GitHub",
       "discussions": "GitHub-discussies",
-      "news": "Poznote-blog",
       "website": "Poznote-website",
       "tips": "Tips",
       "discord": "Discord",
-      "github_star": "Ster geven op GitHub",
-      "guestbook": "Poznote-gastenboek",
       "support": "Poznote steunen",
-      "buy_me_a_coffee": "Trakteer me op een koffie",
       "install_extension": "Extensie installeren",
       "install_app": "Applicatie installeren (PWA)",
       "custom_css": "Pad naar aangepaste CSS",
@@ -377,11 +350,7 @@
       "korean": "Koreaans",
       "japanese": "Japans",
       "catalan": "Catalaans",
-      "dutch": "Nederlands",
-      "login_page": "Taal van de inlogpagina:",
-      "saved": "Taal opgeslagen",
-      "save_error": "Kan de taal niet opslaan",
-      "reload_hint": "Opnieuw laden..."
+      "dutch": "Nederlands"
     },
     "value_help": {
       "font_size_notes": "Notitie-inhoud",
@@ -450,7 +419,6 @@
       "name_and_target_required": "Naam van de werkruimte en doel vereist",
       "name_exists": "Er bestaat al een werkruimte met deze naam",
       "name_required": "Naam van de werkruimte vereist",
-      "no_workspace_selected": "Geen werkruimte geselecteerd",
       "not_found": "Werkruimte niet gevonden",
       "source_target_must_differ": "Bron- en doelwerkruimte moeten verschillen"
     },
@@ -556,7 +524,6 @@
     }
   },
   "display": {
-    "title": "Weergave",
     "cards": {
       "main_font": "App-lettertype",
       "markdown_font": "Lettertype Markdown-editor",
@@ -577,8 +544,6 @@
       "notes_without_folders_after": "Notities na mappen tonen",
       "folder_icon_opens_kanban": "Mappictogram opent Kanban",
       "folder_count_parentheses": "Aantallen tussen haakjes",
-      "show_folder_actions": "Mapacties tonen",
-      "kanban_on_folder_click": "Kanban-weergave openen bij klikken op map",
       "index_icon_scale": "Grootte van pictogrammen in de lijst",
       "icon_rail_scale": "Grootte van pictogrammen in de pictogrammenbalk",
       "note_content_width": "Breedte van notitie-inhoud",
@@ -598,7 +563,6 @@
       "note_virtual_space": "Ruimte onder de notitie",
       "default_image_border_no_padding": "Standaardrand van afbeeldingen",
       "icon_sidebar_order": "Indeling van pictogrammenbalk",
-      "notes_dashboard": "Notitiebord",
       "spellcheck_html_notes": "Spellingcontrole",
       "note_autocapitalize": "Automatische hoofdletters",
       "slash_menu_trigger": "Sneltoets opdrachtenmenu (computer)",
@@ -618,7 +582,6 @@
       "display_profiles": "Weergaveprofielen"
     },
     "badges": {
-      "font_size_default": "standaard ({{size}}px)",
       "note_font_size": "{{size}}px",
       "sidebar_font_size": "{{size}}px",
       "menus_font_size": "{{size}}px",
@@ -632,21 +595,11 @@
       "icon_sidebar_order_configure": "Configureren",
       "slash_menu_alt_slash": "Alt + /",
       "slash_menu_slash": "/",
-      "toolbar_mode": {
-        "both": "Werkbalkpictogrammen + slash-menu",
-        "full": "Alleen werkbalk",
-        "slash": "Alleen slash-menu"
-      },
       "format_toolbar_mode_toolbar": "In de werkbalk van de notitie",
       "format_toolbar_mode_floating": "Zwevend boven de selectie"
     },
     "alerts": {
       "error_saving_preference": "Fout bij het opslaan van de voorkeur"
-    },
-    "timezone": {
-      "alerts": {
-        "update_error": "Fout bij het bijwerken van de tijdzone"
-      }
     }
   },
   "tasklist": {
@@ -656,8 +609,6 @@
     "completed_section_one": "1 voltooide taak",
     "completed_section_other": "{{count}} voltooide taken",
     "drag_to_reorder": "Slepen om te ordenen",
-    "add_to_top": "Nieuwe taken bovenaan toevoegen",
-    "add_to_bottom": "Nieuwe taken onderaan toevoegen",
     "insert_order_top": "Bovenaan",
     "insert_order_bottom": "Onderaan",
     "clear_completed": "Voltooide taken wissen",
@@ -670,8 +621,6 @@
     "due_remove": "Vervaldatum verwijderen",
     "due_remove_time": "Tijd verwijderen",
     "move_to_list": "Naar een andere lijst verplaatsen",
-    "mark_important": "Als belangrijk markeren",
-    "unmark_important": "Niet meer belangrijk",
     "task_options": "Taakopties",
     "remind_me": "Herinner me",
     "remind_me_hint": "Er verschijnt een melding op de vervaldatum en -tijd.",
@@ -760,7 +709,6 @@
       "characters": "Tekens:",
       "words": "Woorden:",
       "lines": "Regels:",
-      "note_id": "Notitie-ID:",
       "full_path": "Volledig pad:",
       "last_modified_from": "Laatst gewijzigd via:",
       "locked": "Vergrendeld:",
@@ -804,15 +752,12 @@
       "open_attachments": "Bijlagen openen",
       "download": "{{filename}} downloaden",
       "open": "{{filename}} openen",
-      "copy_link": "Link kopiëren",
       "move": "Naar een andere notitie verplaatsen"
     },
     "errors": {
       "select_file": "Selecteer een bestand om te uploaden.",
       "no_note_selected": "Geen notitie geselecteerd.",
       "file_too_large": "Het bestand is te groot (max: {{maxSize}}).",
-      "http_error": "HTTP-fout: {{status}}",
-      "invalid_server_response": "Ongeldig antwoord van de server.",
       "upload_failed": "Uploaden mislukt: {{error}}",
       "deletion_failed": "Verwijderen mislukt: {{error}}",
       "deletion_failed_generic": "Verwijderen mislukt.",
@@ -836,12 +781,9 @@
       "attached_one": "Bijgevoegd: {{filename}}",
       "attached_many": "{{count}} bestanden bijgevoegd",
       "deleted_success": "Bijlage verwijderd",
-      "link_copied": "Link gekopieerd!",
       "moved_success": "Bijlage verplaatst naar \"{{heading}}\""
     },
     "page": {
-      "title": "Bijlagen beheren",
-      "subtitle": "Bijlagen beheren voor notitie:",
       "upload_section_title": "Kies een nieuwe bijlage",
       "drag_drop_info": "Je kunt je bestanden hieronder slepen en neerzetten:",
       "all_types_accepted": "Alle bestandstypen toegestaan (max. 200 MB)",
@@ -851,8 +793,7 @@
       "preview_alt": "Voorbeeld",
       "uploaded_prefix": "Geüpload: ",
       "open_in_new_tab": "Openen in nieuw tabblad",
-      "pdf_label": "PDF",
-      "inline_images_hidden_notice": "Afbeeldingen die rechtstreeks in de inhoud van de notitie zijn ingevoegd, worden nog steeds als bijlagen opgeslagen, maar ze zijn hier verborgen om verwarring te voorkomen."
+      "pdf_label": "PDF"
     },
     "modals": {
       "delete": {
@@ -869,21 +810,12 @@
       }
     },
     "list": {
-      "title": "Notities met bijlagen",
       "no_attachments": "Nog geen notities met bijlagen.",
-      "back_to_notes": "Notities",
-      "manage_attachments": "Bijlagen beheren",
-      "attachment_count_singular": "1 bijlage",
-      "attachment_count_plural": "{{count}} bijlagen",
-      "hint": "Voeg bijlagen toe aan je notities met de paperclipknop in de werkbalk.",
       "filter_placeholder": "Filteren op notitietitel of bijlagenaam...",
       "no_filter_results": "Geen notities komen overeen met je zoekopdracht.",
       "show_thumbnails": "Miniaturen in deze lijst weergeven",
-      "show_inline_images": "Ook afbeeldingen weergeven die al zichtbaar zijn in de inhoud van de notitie",
       "all_file_types": "Alle typen",
       "file_type_filter": "Filteren op bestandstype",
-      "grid_view": "Rasterweergave",
-      "list_view": "Lijstweergave",
       "pager_status": "Pagina {{page}} van {{pages}}, {{total}} bijlagen"
     },
     "context_menu": {
@@ -950,17 +882,13 @@
       "backup_hint": "<strong>Instellingen > Back-up</strong>",
       "current_version": "Huidige versie:",
       "latest_available": "Nieuwste beschikbare:",
-      "release_notes_button": "Release-opmerkingen bekijken",
-      "self_hosted": "Instructies voor zelf hosten",
-      "cloud": "Instructies voor de cloud"
+      "release_notes_button": "Release-opmerkingen bekijken"
     },
     "update_check": {
       "title": "Controleren op updates...",
       "status": "Even geduld, we controleren op updates..."
     },
     "login_display": {
-      "title": "Weergavenaam bij inloggen",
-      "description": "Stel de naam in die op het inlogscherm wordt getoond.",
       "placeholder": "Weergavenaam"
     },
     "custom_css": {
@@ -975,9 +903,7 @@
       "pending_replace": "Wordt vervangen bij opslaan",
       "delete_confirm": "{{name}} verwijderen? Het bestand wordt uit je datavolume verwijderd.",
       "upload": "CSS-bestand uploaden",
-      "validation": "Selecteer een CSS-bestand.",
-      "placeholder": "custom.css",
-      "hint": "Docker-gebruikers: zet het bestand in de map data/css/ van je volume (bijv. data/css/custom.css). Anders wordt het geladen uit css/custom.css in de image."
+      "validation": "Selecteer een CSS-bestand."
     },
     "theme_list": {
       "title": "Themalijst",
@@ -1030,13 +956,11 @@
       "code_block_delete": "Verwijderknop van een codeblok",
       "share_restrict_users": "Delen: beperken tot specifieke gebruikers",
       "share_protocol_toggle": "Delen: HTTPS-schakelaar",
-      "share_shared_with_me": "Delen: \"Gedeeld met mij\"",
       "filter_placeholder": "Items filteren...",
       "no_results": "Geen overeenkomende items gevonden.",
       "show_unchecked_only": "Alleen niet-aangevinkte items tonen",
       "no_unchecked_results": "Geen niet-aangevinkte items.",
       "sections": {
-        "home_cards": "Dashboardkaarten",
         "create_cards": "Kaarten voor aanmaken",
         "settings_cards": "Instellingenkaarten",
         "toolbar": "Werkbalk",
@@ -1079,7 +1003,6 @@
       "note_actions_hint": "Items van het ⋮-menu op elke notitie in de zijbalk. Als je ze allemaal uitvinkt, wordt de menuknop verborgen.",
       "theme_toggle": "Themaschakelaar",
       "panel_title": "Zichtbaarheid van elementen",
-      "panel_button": "De interface aanpassen",
       "panel_hint": "Alleen de elementen van deze pagina worden getoond. Verberg of toon een element door het hieronder aan of uit te vinken.",
       "panel_all_options": "Alle opties",
       "panel_saving": "Opslaan…",
@@ -1125,15 +1048,10 @@
       "add_divider": "Scheidingslijn toevoegen",
       "remove_divider": "Scheidingslijn verwijderen"
     },
-    "language": {
-      "title": "Taalkeuze",
-      "description": "Kies je voorkeurstaal:"
-    },
     "input": {
       "placeholder": "Tekst invoeren"
     },
     "main_font": {
-      "title": "Lettertype van de app",
       "description": "Kies het hoofdlettertype van de interface. Andere lettertypen dan Inter gebruiken de lettertypen die op je apparaat zijn geïnstalleerd.",
       "options": {
         "inter": "Inter (standaard)",
@@ -1141,7 +1059,6 @@
       }
     },
     "markdown_font": {
-      "title": "Lettertype van de Markdown-editor",
       "description": "Lettertype tijdens het bewerken van een notitie. Het weergegeven voorbeeld houdt het lettertype van de app. De lettertypen zijn die op je apparaat.",
       "options": {
         "inherit": "Lettertype van de app (standaard)",
@@ -1160,8 +1077,6 @@
       "backlinks_label": "Backlinks (px):",
       "outline_label": "Overzicht (px):",
       "settings_label": "Instellingenpagina (px):",
-      "default_value": "{{size}} px is de standaardwaarde",
-      "preview": "Voorbeeld",
       "reset": "Herstellen",
       "help": {
         "note": "De tekst van de notities, in de editor en het voorbeeld.",
@@ -1177,15 +1092,7 @@
       }
     },
     "note_width": {
-      "title": "Breedte van de notitie-inhoud",
-      "description": "Kies de maximale breedte van de inhoud van je notities, als percentage van de notitiekolom (100 = volledige breedte):",
-      "label": "Maximale breedte (%):",
-      "full_width": "Volledige breedte",
-      "default_value": "{{width}} % is de standaardwaarde"
-    },
-    "index_icon_scale": {
-      "title": "Pictogramgrootte op de indexpagina",
-      "description": "Pas de grootte van de pictogrammen op de indexpagina aan (schaalfactor):"
+      "full_width": "Volledige breedte"
     },
     "confirm": {
       "title": "Actie bevestigen",
@@ -1197,7 +1104,6 @@
       "new_title": "Nieuwe map",
       "new_placeholder": "Naam van de nieuwe map",
       "new_subfolder_placeholder": "Naam van de nieuwe submap",
-      "create": "Maken",
       "rename_title": "Map hernoemen",
       "rename_placeholder": "Nieuwe mapnaam",
       "delete_title": "Map verwijderen",
@@ -1205,7 +1111,6 @@
       "change_folder": "Map wijzigen",
       "move_prefix": "Verplaats",
       "move_suffix": "naar:",
-      "move_prompt": "\"{{title}}\" verplaatsen naar:",
       "no_folder": "Geen map"
     },
     "move_note_folder": {
@@ -1243,7 +1148,6 @@
       "prompt_suffix": "naar:",
       "select_target": "Kies de bovenliggende map...",
       "root": "Hoofdmap (bovenste niveau)",
-      "hint": "Hiermee worden de map en al haar notities als submap verplaatst. Kies \"Hoofdmap\" om haar naar het bovenste niveau te verplaatsen.",
       "move": "Map verplaatsen",
       "workspace": "Doelwerkruimte",
       "parent": "Bovenliggende doelmap"
@@ -1266,8 +1170,6 @@
       "edit_profile_button": "Profiel bewerken"
     },
     "create": {
-      "title_in_folder": "Maken in {{folder}}",
-      "folder_fallback": "map",
       "markdown": {
         "title": "Notitie"
       },
@@ -1275,9 +1177,7 @@
         "title": "Takenlijst"
       },
       "linked": {
-        "title": "Snelkoppeling",
         "default_heading": "{{note}}",
-        "success": "Snelkoppeling gemaakt",
         "error": "Fout bij het maken van de snelkoppeling"
       },
       "subfolder": {
@@ -1288,26 +1188,15 @@
       }
     },
     "folder_icon": {
-      "title": "Mappictogram wijzigen",
       "default_icon": "Standaardpictogram instellen",
-      "reset": "Standaardgedrag herstellen",
       "search_placeholder": "Pictogrammen zoeken...",
       "default_color": "Standaard",
       "apply_to_folder_title": "De kleur toepassen op de maptitel",
       "apply_to_note_title": "De kleur toepassen op de notitietitel"
     },
-    "linked_selector": {
-      "title": "Snelkoppeling naar een notitie maken",
-      "description": "Maak een snelkoppeling naar een notitie zodat je er vanuit een andere map naar kunt verwijzen.",
-      "search_placeholder": "Notities zoeken...",
-      "recent_label": "Recente notities"
-    },
     "linked_folder_selector": {
       "title": "Map voor de snelkoppeling kiezen",
-      "description": "Kies de map waarin de snelkoppeling wordt gemaakt:",
-      "search_label": "Mappen filteren",
       "search_placeholder": "Mappen zoeken...",
-      "folder_label": "Doelmap",
       "root": "Hoofdmap (geen map)"
     },
     "delete_linked_note": {
@@ -1420,8 +1309,6 @@
       }
     },
     "timezone": {
-      "title": "Tijdzone",
-      "description": "Kies je tijdzone:",
       "groups": {
         "europe": "Europa",
         "america": "Amerika",
@@ -1443,7 +1330,6 @@
         "custom": "Aangepast"
       },
       "custom_placeholder": "YYYY-MM-DD HH:mm:ss",
-      "custom_hint": "Tokens: YYYY, MMMM, MMM, MM, dddd, ddd, DD, D, HH, h, hh, mm, ss, A",
       "custom_invalid": "Voer een geldige aangepaste notatie in.",
       "tokens_title": "Tokens:",
       "tokens": {
@@ -1464,12 +1350,9 @@
       }
     },
     "markdown_default_view_mode": {
-      "title": "Standaardweergave",
-      "description": "Kies hoe notities worden geopend:",
       "options": {
         "preview": "Voorbeeld",
         "edit": "Bewerken",
-        "split": "Gesplitst (editor en voorbeeld naast elkaar)",
         "split_short": "Gesplitst",
         "last": "Laatst gebruikte modus",
         "live": "Livevoorbeeld",
@@ -1490,7 +1373,6 @@
         "custom": "Aangepast"
       },
       "custom_placeholder": "DD MMMM YYYY",
-      "custom_hint": "Tokens: YYYY, YY, MMMM, MMM, MM, dddd, ddd, DD, D. Een jaar, een maand en een dag zijn verplicht.",
       "custom_invalid": "Voer een geldige aangepaste notatie in, met een jaar, een maand en een dag.",
       "hint": "Bestaande items houden hun titel en blijven aan hun dag gekoppeld.",
       "tokens_title": "Tokens:",
@@ -1538,7 +1420,6 @@
         "unit": "dagen, één automatische revisie per dag",
         "safety_unit": "veiligheidsrevisies"
       },
-      "badge": "{{count}} dagen per notitie",
       "badge_with_safety": "{{count}} dagen, {{safety}} veiligheid per notitie",
       "warning_title": "Revisies slaan alleen de tekst van de notitie op. Bijlagen en afbeeldingen worden nooit gekopieerd.",
       "warning": "Bijlagen en afbeeldingen blijven op schijf staan, ook nadat je ze uit een notitie hebt verwijderd, zolang een van haar revisies ze nog bevat. Ze worden pas vrijgegeven wanneer de laatste revisie die ze bevat wordt verwijderd of verloopt (na hoogstens {{days}} dagen) of wanneer de notitie definitief wordt verwijderd."
@@ -1657,13 +1538,8 @@
       "tags": "Tags",
       "favorites": "Favorieten",
       "recent": "Recente notities",
-      "public": "Gedeeld",
       "attachments": "Bijlagen",
       "no_folder": "Geen map"
-    },
-    "favorites": {
-      "empty": "Nog geen favoriete notities.",
-      "filter_placeholder": "Filteren op titel of mapnaam..."
     },
     "drop_zone": {
       "remove_from_folder": "Hier neerzetten om uit de map te halen"
@@ -1720,7 +1596,6 @@
       "cut_note": "Knippen",
       "paste_note": "Hier plakken",
       "enter_note_name": "Voer een notitietitel in",
-      "attachments": "Bijlagen",
       "keep_offline": "Offline bewaren",
       "stop_offline": "Niet meer offline bewaren",
       "available_offline": "Offline beschikbaar in deze browser",
@@ -1782,7 +1657,6 @@
     "custom": "Aangepaste kleur",
     "remove": "Kleur verwijderen",
     "apply_error": "De notitiekleur kon niet worden bijgewerkt.",
-    "filter": "Filteren op kleur",
     "filter_all": "Alle notities",
     "filter_any": "Elke kleur",
     "filter_none": "Geen kleur",
@@ -1825,7 +1699,6 @@
     "tags_placeholder": "tag1, tag2",
     "move": "Verplaatsen",
     "applying": "Toepassen...",
-    "selected": "geselecteerd",
     "select_all": "Alle zichtbare selecteren",
     "deselect_all": "Alles deselecteren",
     "move_to": "Verplaatsen naar...",
@@ -1846,9 +1719,7 @@
   "update": {
     "new_available": "🎉 Nieuwe update beschikbaar!",
     "new_version_available": "Als je deze installatie zelf beheert, volg dan de instructies op GitHub <a href=\"https://github.com/timothepoznanski/poznote/blob/main/docs/README.nl.md#applicatie-bijwerken\" target=\"_blank\">hier</a> om bij te werken. Anders moet je hostingprovider de update uitvoeren.",
-    "description": "Je gegevens blijven behouden tijdens de update.",
     "up_to_date": "✅ Poznote is up-to-date",
-    "error_loading_version": "Fout bij het laden van de versie",
     "error_getting_version": "Fout bij het ophalen van de versie"
   },
   "slash_menu": {
@@ -1869,14 +1740,12 @@
     "align_center": "Midden",
     "align_right": "Rechts",
     "align_justify": "Uitvullen",
-    "red": "Rood",
     "bold": "Vet",
     "italic": "Cursief",
     "highlight": "Markeren",
     "strikethrough": "Doorhalen",
     "code": "Code",
     "inline_code": "Inline code",
-    "code_block_normal": "Normaal blok",
     "code_block": "Codeblok",
     "list": "Lijst",
     "bullet_list": "Lijst met opsommingstekens",
@@ -1932,9 +1801,6 @@
     "toggle": "Toggle",
     "toggle_placeholder": "Uitklapblok",
     "toggle_content_placeholder": "Schrijf hier in het uitklapblok…",
-    "code_block_placeholder_before": "Schrijf hier tekst…",
-    "code_block_placeholder_after": "Schrijf hier tekst…",
-    "youtube_video": "YouTube-video",
     "youtube_modal_title": "YouTube-video invoegen",
     "youtube_url_label": "YouTube-URL of video-ID:",
     "youtube_url_prompt": "Voer de URL of ID van de YouTube-video in:",
@@ -1943,7 +1809,6 @@
     "youtube_invalid_url": "Ongeldige YouTube-URL",
     "mp4_video": "MP4-video",
     "mp4_uploading": "Video uploaden...",
-    "mp4_upload_success": "Video geüpload!",
     "mp4_no_note": "Geen notitie geselecteerd",
     "mp4_invalid_file": "Selecteer een MP4-video.",
     "mp4_upload_failed": "Uploaden mislukt: {{error}}",
@@ -2002,31 +1867,15 @@
     "git_file": "Bestand uit een Git-repository"
   },
   "api": {
-    "settings": {
-      "key_required": "sleutel vereist",
-      "invalid_action": "ongeldige actie",
-      "internal_error": "interne fout"
-    },
     "errors": {
       "workspace_not_found": "Werkruimte niet gevonden",
       "folder_not_found": "Map niet gevonden",
       "note_quota_reached": "Notitielimiet bereikt: deze instantie staat maximaal {{max}} notities toe voor deze gebruiker (prullenbak inbegrepen).",
       "storage_quota_reached": "Opslaglimiet bereikt: deze instantie staat maximaal {{max}} MB opslag toe voor deze gebruiker.",
-      "linked_note_already_exists": "Er bestaat al een snelkoppeling voor deze notitie",
-      "method_not_allowed": "Methode niet toegestaan",
-      "invalid_action": "Ongeldige actie",
-      "internal_server_error": "Interne serverfout",
-      "duplicate_title_in_folder": "Er bestaat al een andere notitie met dezelfde titel in deze map.",
-      "note_id_required": "note_id vereist",
       "note_not_found": "Notitie niet gevonden",
-      "invalid_custom_token": "Ongeldige aangepaste link.\n\nToegestaan:\n\nletters, cijfers, -, _, . (4-128 tekens)",
-      "token_already_in_use": "Aangepaste link is al in gebruik",
-      "no_token_generated": "Geen link gegenereerd",
-      "server_error": "Serverfout: {{error}}",
       "storage_s3_quota_reached": "S3-opslaglimiet bereikt: deze instantie staat maximaal {{max}} MB S3-opslag toe voor deze gebruiker.",
       "backups_s3_quota_reached": "Limiet voor S3-back-ups bereikt: deze instantie staat maximaal {{max}} MB aan back-uparchieven toe voor deze gebruiker.",
       "cannot_delete_last_workspace": "Kan de laatste werkruimte niet verwijderen",
-      "workspace_required": "Werkruimte is vereist",
       "attachment_not_found": "Bijlage niet gevonden",
       "attachment_move_same_note": "Deze bijlage staat al bij die notitie",
       "attachment_move_target_not_found": "De notitie waarnaar je wilt verplaatsen is niet gevonden",
@@ -2034,11 +1883,7 @@
     }
   },
   "ui": {
-    "login_display": {
-      "prompt": "Weergavenaam bij inloggen (leeg om te wissen):"
-    },
     "alerts": {
-      "saved": "Opgeslagen",
       "save_error": "Fout bij opslaan",
       "network_error": "Netwerkfout",
       "request_failed": "Het verzoek is mislukt"
@@ -2053,8 +1898,7 @@
       "lavender": "Lavendel",
       "sepia": "Sepia",
       "terminal": "Terminal"
-    },
-    "choose": "Kies een thema"
+    }
   },
   "table": {
     "context_menu": {
@@ -2108,19 +1952,14 @@
     },
     "errors": {
       "create_task_list": "Fout bij het maken van de takenlijst",
-      "create_task_list_prefix": "Fout bij het maken van de takenlijst: ",
-      "create_markdown_note": "Fout bij het maken van de notitie",
-      "create_markdown_note_prefix": "Fout bij het maken van de notitie: ",
-      "conversion_failed_prefix": "Conversiefout: {{error}}"
+      "create_markdown_note": "Fout bij het maken van de notitie"
     },
     "toolbar": {
       "favorite_add": "Toevoegen aan favorieten",
       "favorite_remove": "Verwijderen uit favorieten",
-      "public_note": "Notitie delen",
       "attachments_with_count": "Bijlagen ({{count}})",
       "menu_actions": "Menuacties",
       "note_width": "Notitiebreedte",
-      "note_width_current": "Notitiebreedte: {{width}}",
       "note_width_default": "Standaard ({{width}})",
       "split_width": "Breedte van de gesplitste weergave",
       "split_resize": "Sleep om de panelen te vergroten of verkleinen",
@@ -2145,10 +1984,8 @@
     },
     "public_modal": {
       "title": "Gedeelde URL",
-      "renew": "Vernieuwen",
       "renew_token": "Link vernieuwen",
       "manage": "Bewerken",
-      "custom_token": "Aangepaste link (optioneel)",
       "custom_token_placeholder": "mijn-aangepaste-link-1",
       "indexable": "Indexering door zoekmachines toestaan",
       "indexable_mobile": "Indexering toestaan",
@@ -2227,10 +2064,6 @@
       "preview_mode_hint": "Je bent in de voorbeeldmodus. Schakel over naar de bewerkmodus met de knop in de werkbalk om Markdown te schrijven.",
       "split_preview_placeholder": "Het voorbeeld verschijnt hier terwijl je typt..."
     },
-    "panes": {
-      "edit": "Bewerken",
-      "preview": "Voorbeeld"
-    },
     "images": {
       "delete_confirm": {
         "title": "Afbeelding verwijderen",
@@ -2253,15 +2086,6 @@
     "colors": {
       "none": "Geen"
     },
-    "font_size": {
-      "very_small": "Zeer klein",
-      "small": "Klein",
-      "normal": "Normaal",
-      "large": "Groot",
-      "very_large": "Zeer groot",
-      "huge": "Enorm",
-      "giant": "Gigantisch"
-    },
     "table_picker": {
       "title": "Tabel invoegen",
       "rows_placeholder": "Rijen",
@@ -2279,21 +2103,15 @@
       "highlight": "Markeren",
       "bullet_list": "Lijst met opsommingstekens",
       "numbered_list": "Genummerde lijst",
-      "font_size": "Lettergrootte",
       "code_block": "Codeblok",
       "inline_code": "Inline code",
       "clear_formatting": "Opmaak wissen",
-      "insert_excalidraw": "Excalidraw-diagram invoegen",
-      "insert_emoji": "Emoji invoegen",
-      "insert_table": "Tabel invoegen",
       "toggle_checklist": "Checklist aan/uit",
       "remove_checklist": "Selectievakjes verwijderen",
-      "add_separator": "Scheidingslijn toevoegen",
       "insert_note_reference": "Notitieverwijzing invoegen",
       "open_in_new_tab": "Openen in een tabblad",
       "create_linked_note": "Snelkoppeling maken",
       "search_replace": "Zoeken en vervangen",
-      "split_view": "Gesplitste weergave aan/uit",
       "view_cycle_live": "Overschakelen naar livevoorbeeld",
       "view_cycle_rich": "Overschakelen naar rich text",
       "view_cycle_split": "Overschakelen naar gesplitste weergave",
@@ -2366,9 +2184,6 @@
     }
   },
   "backup_export": {
-    "page": {
-      "title": "Back-up / Exporteren"
-    },
     "common": {
       "all_workspaces": "alle werkruimtes",
       "skip_s3_attachments": "S3-bijlagen niet in de zip opnemen (lichter archief)",
@@ -2466,24 +2281,18 @@
     }
   },
   "login": {
-    "page": {
-      "title": "Inloggen"
-    },
     "redirecting": "Doorsturen...",
     "show_password": "Wachtwoord tonen",
     "hide_password": "Wachtwoord verbergen",
     "admin_warning": "Log in met de gebruikersnaam <code>{{username}}</code> en het wachtwoord <code>admin</code>. Wijzig na het inloggen meteen je wachtwoord in de instellingen. Je kunt ook je gebruikersnaam wijzigen.",
     "fields": {
-      "username": "Gebruikersnaam",
       "username_or_email": "Gebruikersnaam of e-mailadres",
-      "password": "Wachtwoord",
-      "profile": "Selecteer je profiel"
+      "password": "Wachtwoord"
     },
     "remember_me": "{{days}} dagen ingelogd blijven",
     "remember_me_one": "1 dag ingelogd blijven",
     "button": "Inloggen",
     "oidc_other_account": "Inloggen met een ander account",
-    "no_profiles": "Geen gebruikersprofielen beschikbaar. Neem contact op met de beheerder.",
     "errors": {
       "invalid_credentials": "Onjuiste gebruikersnaam of wachtwoord.",
       "oidc_disabled": "Je account is uitgeschakeld door een beheerder. Neem contact met hen op voor meer informatie.",
@@ -2529,15 +2338,7 @@
     "idle_signed_out": "Je bent automatisch uitgelogd na een periode van inactiviteit. Log opnieuw in om terug te gaan naar waar je was."
   },
   "restore_import": {
-    "page": {
-      "title": "Herstellen / Importeren"
-    },
-    "advanced": {
-      "show": "Geavanceerde importopties tonen",
-      "hide": "Geavanceerde importopties verbergen"
-    },
     "messages": {
-      "database_restored": "Database hersteld!",
       "complete_backup_restored": "{{message}}",
       "notes_imported": "{{count}} notitie(s) geïmporteerd in werkruimte \"{{workspace}}\", map \"{{folder}}\".",
       "attachments_imported": "{{message}}",
@@ -2565,9 +2366,6 @@
     "errors": {
       "complete_restore_form_not_found": "Formulier voor volledig herstel niet gevonden. Probeer het opnieuw.",
       "form_not_found": "Formulier niet gevonden. Probeer het opnieuw.",
-      "select_backup_first": "Selecteer eerst een back-upbestand.",
-      "restore_error": "Fout bij herstellen: {{error}}",
-      "no_backup_file_or_upload": "Geen back-upbestand opgegeven of fout bij uploaden.",
       "complete_restore_error": "Fout bij volledig herstel: {{error}}{{message}}",
       "no_complete_backup_file_or_upload": "Geen volledig back-upbestand opgegeven of fout bij uploaden.",
       "import_error": "Fout bij importeren: {{error}}",
@@ -2607,16 +2405,12 @@
       "no_backup_found_hint": "Voer eerst het docker cp-commando uit.",
       "completed_successfully_prefix": "Herstel via directe bestandskopie voltooid!",
       "failed_prefix": "Herstel via directe bestandskopie mislukt:",
-      "backup_not_found_for_restoration": "Back-upbestand voor herstel niet gevonden.",
-      "buttons": {
-        "yes_restore_direct_copy": "Ja, herstellen via directe kopie"
-      }
+      "backup_not_found_for_restoration": "Back-upbestand voor herstel niet gevonden."
     },
     "individual_notes": {
       "default_title_with_date": "Geïmporteerde notitie {{date}}",
       "file_count_one": "1 notitie",
       "file_count_many": "{{count}} notities",
-      "summary": "Hiermee importeer je {{fileText}} in de Poznote-werkruimte zonder ze aan een map toe te wijzen.",
       "errors": {
         "too_many_files": "Te veel bestanden geselecteerd. Maximaal toegestaan: {{max}}. Jij selecteerde: {{count}}.",
         "workspace_not_found": "Werkruimte bestaat niet",
@@ -2660,14 +2454,11 @@
         "workspace": "Doelwerkruimte",
         "loading": "Laden...",
         "folder": "Doelmap",
-        "optional": "optioneel",
         "frontmatter_warning": "Een folder-sleutel in de front matter van een Markdown-bestand gaat voor op de doelmap. Die map moet al bestaan, anders wordt de notitie in de hoofdmap van de werkruimte aangemaakt.",
         "zip_folders_description": "Bevat je ZIP mappen, dan worden die automatisch als mappen in Poznote aangemaakt, met behoud van hun hiërarchie (inclusief submappen).",
         "no_folder": "Geen map (hoofdniveau)",
         "select_files": "Bestanden selecteren",
         "supported_formats": "Ondersteund: .html, .md, .markdown, .txt, .json, .zip",
-        "description_html": "Importeer losse HTML-, Markdown-, tekst- of JSON-bestanden, of een ZIP-archief met meerdere bestanden.<br><br>De titel wordt automatisch gemaakt van de bestandsnaam (zonder extensie), tenzij er voor MD-bestanden een title-sleutel in de front matter staat.<br><br><strong>Takenlijsten:</strong> .json-bestanden met tasks-arrays en .md-bestanden met checkbox-syntaxis (- [ ] of - [x]) worden automatisch als takenlijsten geïmporteerd.",
-        "helper": "Je kunt meerdere bestanden tegelijk selecteren (maximaal 50 bestanden). Ondersteunde formaten: .html, .md, .markdown, .txt, .json",
         "dropzone_title": "Zet bestanden hier neer of klik om te bladeren",
         "clear_selection": "Selectie verwijderen",
         "selected_count": "{{count}} bestanden geselecteerd",
@@ -2750,10 +2541,6 @@
       "ok": "OK",
       "no_zip_selected_title": "Geen ZIP-bestand geselecteerd",
       "no_zip_selected_restore": "Selecteer een volledig ZIP-back-upbestand voordat je verdergaat met herstellen.",
-      "no_zip_selected_notes": "Selecteer een ZIP-bestand met notities voordat je importeert.",
-      "no_zip_selected_attachments": "Selecteer een ZIP-bestand met bijlagen voordat je verdergaat met importeren.",
-      "no_sql_selected_title": "Geen SQL-bestand geselecteerd",
-      "no_sql_selected_body": "Selecteer een SQL-bestand voordat je verdergaat met de database-import.",
       "no_files_selected_title": "Geen bestanden geselecteerd",
       "no_files_selected_body": "Selecteer een of meer HTML- of Markdown-bestanden voordat je verdergaat met importeren.",
       "too_many_files_title": "Te veel bestanden geselecteerd",
@@ -2814,122 +2601,13 @@
       "summary": "{{imported}} notitie(s) geïmporteerd, {{updated}} bijgewerkt."
     }
   },
-  "markdown_guide": {
-    "page_title": "Markdown-handleiding",
-    "title": "Markdown-handleiding",
-    "toc": {
-      "label": "Inhoudsopgave",
-      "title": "Inhoudsopgave"
-    },
-    "common": {
-      "syntax": "Syntaxis",
-      "result": "Resultaat"
-    },
-    "sections": {
-      "headers": {
-        "title": "Koppen",
-        "heading1": "Kop 1",
-        "heading2": "Kop 2",
-        "heading3": "Kop 3"
-      },
-      "text_formatting": {
-        "title": "Tekstopmaak",
-        "bold": "vette tekst",
-        "italic": "cursieve tekst",
-        "strikethrough": "doorgehaald",
-        "inline_code": "inline code"
-      },
-      "unordered_lists": {
-        "title": "Ongeordende lijsten",
-        "item_one": "Item één",
-        "item_two": "Item twee",
-        "nested_item": "Genest item"
-      },
-      "ordered_lists": {
-        "title": "Genummerde lijsten",
-        "first": "Eerste",
-        "second": "Tweede",
-        "third": "Derde"
-      },
-      "checkboxes": {
-        "title": "Selectievakjes",
-        "unchecked_note": "Niet-aangevinkt item (slechts één spatie!)",
-        "unchecked": "Niet-aangevinkt item",
-        "checked": "Aangevinkt item"
-      },
-      "images": {
-        "title": "Afbeeldingen",
-        "alt_text": "Alt-tekst",
-        "preview": "(voorbeeld van afbeelding)"
-      },
-      "urls": {
-        "title": "URL's",
-        "link_text": "Linktekst"
-      },
-      "code_blocks": {
-        "title": "Codeblokken"
-      },
-      "quotes": {
-        "title": "Citaten",
-        "quote_text": "Dit is een citaat",
-        "quote_line2": "over twee regels"
-      },
-      "line_breaks": {
-        "title": "Regeleinden",
-        "description": "Eén regeleinde in de bewerkmodus geeft een regeleinde in het voorbeeld.",
-        "first_line": "Eerste regel",
-        "second_line": "Tweede regel"
-      },
-      "horizontal_rule": {
-        "title": "Horizontale lijn"
-      },
-      "tables": {
-        "title": "Tabellen",
-        "col_name": "Naam",
-        "col_value": "Waarde"
-      },
-      "math": {
-        "title": "Wiskundige formules",
-        "inline": {
-          "title": "Inline formules"
-        },
-        "block": {
-          "title": "Blokformules"
-        },
-        "examples": {
-          "title": "Meer voorbeelden"
-        }
-      },
-      "mermaid": {
-        "title": "Mermaid-diagrammen",
-        "node_a": "Markdown schrijven",
-        "node_b": "Diagram nodig?",
-        "node_c": "Mermaid gebruiken",
-        "node_d": "Verder schrijven",
-        "edge_yes": "Ja",
-        "edge_no": "Nee"
-      }
-    }
-  },
   "public": {
-    "button": "Gedeelde notities",
-    "view_public_notes": "Gedeelde notities bekijken",
-    "page": {
-      "title": "Gedeelde notities",
-      "no_public_notes": "Nog geen gedeelde notities.",
-      "public_hint": "Deel een notitie door op de wolkknop in de werkbalk van de notitie te klikken."
-    },
     "filter_placeholder": "Filteren op naam of link...",
     "no_filter_results": "Geen items gevonden voor je zoekopdracht.",
-    "filter_all": "Alle",
-    "filter_notes": "Notities",
-    "filter_folders": "Mappen",
     "sort_label": "Gedeelde items sorteren",
     "sort_name": "Sorteren op naam",
     "sort_updated": "Sorteren op laatste wijziging",
     "sort_shared": "Sorteren op datum van delen",
-    "no_shared_notes": "Nog geen gedeelde notities.",
-    "no_shared_folders": "Nog geen gedeelde mappen.",
     "no_shares": "Nog niets gedeeld.",
     "no_shares_hint": "Als je een notitie of map deelt, krijgt die een link die in elke browser opent, zonder Poznote-account.",
     "no_shares_note": "Om een notitie te delen, open je die en klik je op {{icon}} in de werkbalk, of kies je \"{{share}}\" in het menu van de notitie in de zijbalk.",
@@ -2939,7 +2617,6 @@
     "no_shares_list": "Wat je in deze werkruimte deelt, komt hier te staan, samen met wat andere gebruikers met je delen.",
     "restrict_users": "Beperken tot gebruikers",
     "restrict_users_mobile": "Beperken",
-    "restrict_users_placeholder": "Gebruikers selecteren...",
     "restricted_badge": "Beperkt",
     "restricted_help": "Bij beperking hebben alleen de vermelde gebruikers na het inloggen toegang tot dit gedeelde item.",
     "disabled_badge": "Ontoegankelijk",
@@ -2983,13 +2660,9 @@
     },
     "no_users_found": "Geen andere gebruikers gevonden",
     "users_loading": "Gebruikers laden...",
-    "shared_with_me": "Gedeeld met mij",
     "shared_by": "Gedeeld door",
-    "no_shared_with_me": "Er is nog niets met je gedeeld.",
-    "tree_tools": "Mappenstructuur",
     "expand_all": "Alles uitvouwen",
     "collapse_all": "Alles samenvouwen",
-    "tree_search_hint": "Zoekresultaten worden automatisch uitgevouwen getoond.",
     "expand_folder": "Map uitvouwen",
     "collapse_folder": "Map samenvouwen",
     "login_required_title": "Inloggen vereist",
@@ -2998,10 +2671,6 @@
     "access_denied_message": "Je hebt geen toestemming om deze inhoud te bekijken.",
     "table": {
       "name": "Naam",
-      "note": "Notitie",
-      "path": "Pad / map",
-      "url": "Gedeelde URL",
-      "folder": "Map",
       "token": "Link",
       "actions": "Acties"
     },
@@ -3012,18 +2681,10 @@
       "url_copied": "URL gekopieerd!",
       "revoke": "Intrekken"
     },
-    "direct_share": "Gedeelde notitie",
     "via_folder": "Gedeeld via map",
-    "shared_folder_title": "Gedeelde map",
     "note_shared_through_folder": "Notitie gedeeld via de bovenliggende map",
     "folder_shared_through_parent": "Map gedeeld via de bovenliggende map",
     "token_help": "De aangepaste link is het unieke deel dat je kiest in de openbare URL. Met project-2026 krijg je bijvoorbeeld https://your-domain.example/project-2026 voor een notitie, of https://your-domain.example/folder/project-2026 voor een map.",
-    "indexable": "Indexeerbaar",
-    "password_protected": "Met wachtwoord beveiligd",
-    "add_password_title": "Wachtwoordbeveiliging toevoegen",
-    "change_password_title": "Wachtwoord wijzigen",
-    "password_remove_hint": "Laat leeg om de wachtwoordbeveiliging te verwijderen.",
-    "enter_new_password": "Voer een nieuw wachtwoord in",
     "protection": {
       "title": "Met wachtwoord beveiligd",
       "note_heading": "Met wachtwoord beveiligd",
@@ -3074,22 +2735,11 @@
   "kanban": {
     "uncategorized": "Zonder categorie",
     "actions": {
-      "enable": "Kanban-weergave inschakelen",
-      "disable": "Kanban-weergave uitschakelen",
       "open": "Kanban-weergave openen"
     },
     "add_column": "Kolom toevoegen",
     "new_column_title": "Nieuwe kolom",
     "new_column_placeholder": "Kolomnaam",
-    "notifications": {
-      "activated_title": "Kanban-weergave ingeschakeld",
-      "activated_message": "Deze map staat nu in Kanban-modus. Klik op het pictogram om het bord te openen."
-    },
-    "list": {
-      "filter_placeholder": "Filteren op bordnaam...",
-      "no_boards": "Nog geen Kanban-borden.",
-      "hint": "Schakel de Kanban-weergave in op een map om die hier te zien."
-    },
     "completed": {
       "show": "Voltooide tonen",
       "hide": "Voltooide verbergen",
@@ -3122,8 +2772,6 @@
     }
   },
   "sidebar": {
-    "display": "Weergave",
-    "home": "Dashboard",
     "settings": "Instellingen",
     "create": "Maken",
     "expand_all_folders": "Alle mappen uitvouwen",
@@ -3136,8 +2784,7 @@
       "title": "Andere accounts",
       "error": "Kan de notities van dit account niet laden",
       "empty": "Geen notities",
-      "open": "Dit account openen",
-      "view_here": "In een tabblad tonen, zonder van account te wisselen"
+      "open": "Dit account openen"
     },
     "show_offline_dots": "Offline-stippen tonen",
     "hide_offline_dots": "Offline-stippen verbergen",
@@ -3183,19 +2830,9 @@
     }
   },
   "home": {
-    "title": "Dashboard",
-    "dashboard": "Dashboard",
     "folders": "Mappen",
-    "shared_notes": "Gedeelde notities",
-    "shared_folders": "Gedeelde mappen",
     "shares": "Gedeeld",
-    "kanban": "Kanban",
-    "note": "notitie",
-    "notes": "notities",
-    "support_poznote": "Poznote steunen",
-    "version": "Versie",
     "filter_placeholder": "Filteren...",
-    "no_filter_results": "Geen resultaten gevonden.",
     "graph": "Grafiek"
   },
   "search": {
@@ -3604,25 +3241,16 @@
     "warning": "Vertrouw niet op deze functie als je enige back-up.\nExporteer je gegevens regelmatig met de back-upfunctie in Instellingen.",
     "confirm_push": "Alle notities en bijlagen naar {{provider}} pushen? Bestaande bestanden worden bijgewerkt en bestanden die niet meer in Poznote staan, worden uit de repository verwijderd.",
     "confirm_pull": "Alle notities en bijlagen van {{provider}} pullen? Lokale gegevens worden overschreven met de externe versie. Notities die niet op {{provider}} staan, worden naar de prullenbak verplaatst.",
-    "confirm_auto_pull": "Er is een nieuwe sessie gestart. Wil je wijzigingen van {{provider}} pullen?",
     "confirm_auto_pull_warning": "Er is een nieuwe sessie gestart. Wil je wijzigingen van {{provider}} pullen?\n\nLokale notities die niet op {{provider}} staan, worden naar de prullenbak verplaatst.",
-    "auto_pull_complete": "Git-pull voltooid. Pagina wordt vernieuwd...",
-    "auto_pull_no_changes": "Git-pull voltooid. Geen wijzigingen gevonden.",
-    "pulling": "Wijzigingen pullen...",
     "starting": "Synchroniseren...",
     "completed": "Voltooid!",
     "config": {
-      "title": "Configuratie",
       "status": "Status",
       "repository": "Repository",
       "branch": "Branch",
-      "mode": "Synchronisatiemodus",
       "token": "Toegangstoken",
       "token_set": "Geconfigureerd",
-      "token_missing": "Niet geconfigureerd",
       "not_configured": "Niet geconfigureerd",
-      "not_configured_yet": "Te configureren",
-      "hint": "{{provider}}-synchronisatie is uitgeschakeld. Een beheerder kan deze inschakelen via Instellingen > Beheertools.",
       "hint_enable": "Git-synchronisatie is uitgeschakeld. Een beheerder kan deze inschakelen via Instellingen > Beheertools.",
       "provider": "Provider",
       "api_base": "API-basis-URL",
@@ -3639,31 +3267,14 @@
       "saving": "Configuratie opgeslagen"
     },
     "test": {
-      "title": "Verbinding testen",
       "button": "Verbinding testen"
     },
-    "last_sync": {
-      "title": "Laatste synchronisatie",
-      "action": "Actie",
-      "time": "Tijd",
-      "pushed": "Gepusht",
-      "pulled": "Gepulld",
-      "notes": "notities"
-    },
     "actions": {
-      "title": "Synchronisatieacties",
-      "workspace": "Werkruimte: {{workspace}}",
-      "target_workspace": "Doelwerkruimte",
-      "all_workspaces": "Alle werkruimtes",
       "home_hint": "Pushen en pullen kan vanuit de zijbalk op de startpagina",
       "push": {
-        "title": "Pushen naar {{provider}}",
-        "description": "Exporteert al je notities en bijlagen als platte bestanden naar {{provider}}. Werkt bestaande bestanden bij en verwijdert bestanden die niet meer in Poznote bestaan.",
         "button": "Pushen"
       },
       "pull": {
-        "title": "Pullen van {{provider}}",
-        "description": "Importeert alle notities en bijlagen van {{provider}}. Overschrijft lokale inhoud en verplaatst notities die niet in de repository staan naar de prullenbak.",
         "button": "Pullen"
       }
     },
@@ -3686,15 +3297,6 @@
       "show_changes": "Alleen wijzigingen",
       "show_all": "Alles tonen",
       "no_changes": "Geen wijzigingen gevonden in debug."
-    },
-    "not_configured": {
-      "title": "{{provider}}-synchronisatie niet geconfigureerd",
-      "description": "Om {{provider}}-synchronisatie te gebruiken, moet je je {{provider}}-inloggegevens configureren in het .env-bestand.",
-      "steps_title": "Installatie-instructies",
-      "step1": "Maak een {{provider}} Personal Access Token aan met de scope 'repo'",
-      "step2": "Maak een {{provider}}-repository (openbaar of privé) voor je notities",
-      "step3": "Voeg de configuratie toe aan je .env-bestand",
-      "step4": "Start de applicatie opnieuw zodat de wijzigingen van kracht worden"
     }
   },
   "sort": {
@@ -3772,8 +3374,6 @@
     }
   },
   "workspace_menu": {
-    "acting_as": " (handelend als {{user}})",
-    "workspaces": "Werkruimtes",
     "logout": "Uitloggen"
   },
   "page_title": {
@@ -3788,27 +3388,17 @@
       "scan_button": "Zoeken naar verweesde bestanden",
       "delete_button": "Verweesde bestanden verwijderen",
       "delete_confirm": "Weet je zeker dat je deze bestanden definitief wilt verwijderen?",
-      "table_user_id": "Gebruikers-ID",
       "table_total_files": "Totaal bestanden",
-      "table_orphans_found": "Verweesde bestanden gevonden",
       "table_details": "Bestanden",
-      "orphans_label": "verweesd",
       "deleted_files": "{{count}} bestanden verwijderd",
       "table_user_id_short": "Gebruiker",
       "table_orphans_found_short": "Verweesd",
-      "view_files": "{{count}} bestanden bekijken",
-      "modal_title": "Verweesde bestanden",
-      "modal_title_user": "Verweesde bestanden - gebruiker",
-      "files_label": "bestanden"
+      "view_files": "{{count}} bestanden bekijken"
     },
     "storage_stats": {
       "title": "Opslagstatistieken",
       "description": "Aantal notities en gebruikte schijfruimte per account.",
       "quota_click_tip": "Tip: klik op een quotumwaarde in de tabel om die voor dat account te wijzigen.",
-      "user_description": "Aantal notities en schijfruimte die je account gebruikt.",
-      "user_s3_notice": "Bijlagen worden in S3-opslag bewaard in plaats van lokaal, zoals de beheerder heeft ingesteld.",
-      "db_help": "De database bewaart je instellingen en de ruwe tekst van je notities, gebruikt om snel te zoeken.",
-      "files_help": "De bestanden zijn de inhoud van je notities.",
       "table_id": "ID",
       "table_account": "Account",
       "table_notes": "Notities",
@@ -4005,7 +3595,6 @@
     }
   },
   "backlinks": {
-    "title": "Backlinks",
     "mentions": {
       "show": "De tekst rond elke link tonen",
       "hide": "De tekst rond elke link verbergen",
@@ -4014,14 +3603,11 @@
     }
   },
   "multiuser": {
-    "acting_as": "handelend als {{user}}",
     "admin": {
       "maintenance": {
         "title": "Masterdatabase herbouwen",
-        "subtitle": "Gebruikersprofielen en openbare links herstellen",
         "description": "De hoofddatabase (master.db) bewaart gebruikersgegevens, hun openbare links en de globale instellingen van Poznote. Als dit bestand verloren gaat of beschadigd raakt, of als sommige openbare links niet meer werken nadat gebruikersmappen met de hand zijn gekopieerd of verplaatst, scant deze tool je mappen in 'data/users' om accounts automatisch opnieuw te registreren, hun echte namen uit hun persoonlijke databases te halen en alle openbare links te herstellen.",
         "repair_registry": "Herbouwen",
-        "repair_registry_confirm": "Hiermee worden alle gebruikersmappen gescand en wordt de masterdatabase herbouwd. Doorgaan?",
         "repair_registry_success": "Masterdatabase herbouwd:\n\n- {{scanned}} mappen gescand\n- {{added}} gebruikers hersteld\n- {{links}} gedeelde links herbouwd",
         "repair_registry_skipped": "- {{skipped}} gedeelde links behouden door een ander account",
         "repair_registry_error": "Fout bij herbouwen: {{error}}"
@@ -4048,7 +3634,6 @@
       "export_csv": "CSV exporteren",
       "edit_user": "Gebruiker bewerken",
       "filter_placeholder": "Gebruikers filteren...",
-      "hide_inactive": "Uitgeschakelde accounts verbergen",
       "pager": {
         "previous": "Vorige",
         "next": "Volgende",
@@ -4063,7 +3648,6 @@
       "toggle_admin": "Beheerdersrechten toekennen of intrekken",
       "admin_id_1_locked": "De beheerdersrol kan niet worden verwijderd van gebruiker-ID 1",
       "email_usage_note": "Gebruikers kunnen inloggen met hun e-mailadres in plaats van hun gebruikersnaam. E-mailadressen worden ook gebruikt voor OIDC-authenticatie en herinneringsmails, als die zijn geconfigureerd.",
-      "admin_note": "Gebruik het vakje Beheerder om beheerdersrechten toe te kennen aan of in te trekken van een andere gebruiker.",
       "account_access": {
         "column": "Toegang tot notities",
         "title": "Toegang tot notities",
@@ -4092,18 +3676,7 @@
       "password_management": {
         "manage_password": "Wachtwoord",
         "reset_password": "Wachtwoord resetten",
-        "set_password": "Wachtwoord instellen",
         "reset_to_default": "Terugzetten naar standaardwachtwoord",
-        "modal_help": "Stel een eigen wachtwoord in voor dit account of zet het terug naar het standaardwachtwoord.",
-        "current_mode": "Huidige modus",
-        "set_help": "Minstens 4 tekens.",
-        "reset_help": "Verwijder het eigen wachtwoord en zet deze gebruiker terug naar het standaardwachtwoord.",
-        "reset_confirm": "Wachtwoord van \"{{username}}\" terugzetten naar het standaardwachtwoord?",
-        "set_new_password": "Nieuw wachtwoord voor \"{{username}}\":",
-        "reset_success": "Wachtwoord teruggezet naar standaard.",
-        "set_success": "Wachtwoord bijgewerkt.",
-        "status_custom": "Eigen",
-        "status_default": "Standaard",
         "status_custom_detail": "Deze gebruiker gebruikt een eigen wachtwoord.",
         "status_default_detail": "Deze gebruiker gebruikt het standaardwachtwoord.",
         "changed_at_prefix": "Bijgewerkt:",
@@ -4192,8 +3765,7 @@
       "mismatch": "De nieuwe wachtwoorden komen niet overeen",
       "too_short": "Het wachtwoord moet minstens 4 tekens lang zijn",
       "incorrect_current": "Het huidige wachtwoord is onjuist"
-    },
-    "success": "Wachtwoord gewijzigd."
+    }
   },
   "app_passwords": {
     "status": {
@@ -4331,11 +3903,9 @@
   },
   "oidc_admin": {
     "title": "OIDC-configuratie",
-    "description": "Configureer authenticatie via OpenID Connect (SSO). Client ID en Client Secret worden om veiligheidsredenen in het .env-bestand ingesteld.",
     "saved": "OIDC-configuratie opgeslagen.",
     "error_saving": "Fout bij het opslaan van sommige instellingen. Probeer het opnieuw.",
     "error_csrf": "Ongeldige formulierverzending. Probeer het opnieuw.",
-    "deprecated": "Verouderd",
     "section_general": "Algemeen",
     "section_credentials": "Inloggegevens",
     "section_advanced": "Geavanceerd",
@@ -4345,8 +3915,6 @@
       "enabled": "OIDC-authenticatie inschakelen",
       "provider_name": "Naam van de provider",
       "issuer": "Issuer-URL",
-      "client_id": "Client ID",
-      "client_secret": "Client Secret",
       "scopes": "Scopes",
       "discovery_url": "Discovery-URL",
       "redirect_uri": "Redirect-URI",
@@ -4359,7 +3927,6 @@
       "max_users": "Maximaal aantal accounts",
       "allowed_users": "Toegestane gebruikers",
       "api_audience": "API JWT-audience",
-      "disable_normal_login": "Inloggen met gebruikersnaam/wachtwoord uitschakelen (alleen SSO)",
       "disable_basic_auth": "HTTP Basic Auth voor de API uitschakelen"
     },
     "hints": {
@@ -4379,7 +3946,6 @@
       "max_users_current": "Momenteel: {{count}} profiel(en).",
       "allowed_users": "Typ een e-mailadres of gebruikersnaam en druk op Enter om deze toe te voegen. Laat leeg om alle geauthenticeerde gebruikers toe te staan.",
       "api_audience": "Geaccepteerde aud-claim voor API-verzoeken met een OIDC Bearer JWT. Laat leeg om de Client ID te gebruiken. Gebruik komma's voor meerdere audiences.",
-      "disable_normal_login": "Indien ingeschakeld, is alleen OIDC-login beschikbaar op de inlogpagina",
       "disable_normal_login_env": "Om inloggen met wachtwoord uit te schakelen (alleen SSO), stel je POZNOTE_OIDC_DISABLE_NORMAL_LOGIN=true in je .env-bestand in.",
       "disable_normal_login_active": "(Momenteel actief)",
       "sso_only_admin_password": "Je kunt deze instantie alleen-SSO maken door POZNOTE_OIDC_DISABLE_NORMAL_LOGIN=true in het .env-bestand in te stellen.",
@@ -4399,17 +3965,9 @@
     "disabled": "SMTP-configuratie uitgeschakeld.",
     "error_saving": "Fout bij het opslaan van de SMTP-configuratie.",
     "error_csrf": "Ongeldige formulierverzending. Probeer het opnieuw.",
-    "section_delivery": "Verzending van herinneringsmails",
     "section_provider": "SMTP-provider",
-    "section_links": "Links",
-    "section_test": "Test",
     "security_none": "Geen",
-    "actions": {
-      "enable": "SMTP inschakelen",
-      "disable": "SMTP uitschakelen"
-    },
     "status": {
-      "configured": "Geconfigureerd",
       "not_configured": "Niet geconfigureerd"
     },
     "fields": {
@@ -4419,22 +3977,14 @@
       "security": "Versleuteling",
       "username": "Gebruikersnaam",
       "password": "Wachtwoord",
-      "clear_password": "Opgeslagen wachtwoord wissen",
       "from_email": "E-mailadres afzender",
-      "from_name": "Naam afzender",
-      "app_url": "Applicatie-URL",
-      "test_recipient": "Testontvanger"
+      "from_name": "Naam afzender"
     },
     "hints": {
-      "enabled": "Indien ingeschakeld, kan Poznote deze SMTP-provider gebruiken om e-mails te versturen.",
       "security_summary": "STARTTLS gebruikt meestal poort 587 en schakelt na het verbinden over op TLS. SSL/TLS is versleuteld vanaf het begin van de verbinding, meestal op poort 465. Geen gebruikt geen versleuteling.",
       "security_tls": "STARTTLS: standaardverbinding, daarna overschakelen op TLS, meestal poort 587.",
       "security_ssl": "SSL/TLS: versleuteld vanaf het begin van de verbinding, meestal poort 465.",
-      "security_none": "Geen: geen versleuteling, alleen voor een lokale relay of vertrouwd netwerk.",
-      "password_configured": "Er is een wachtwoord geconfigureerd. Laat leeg om het te behouden.",
-      "password_empty": "Geen wachtwoord geconfigureerd.",
-      "app_url": "Wordt gebruikt om een directe link naar de notitie in herinneringsmails op te nemen. Deze waarde wordt automatisch gedetecteerd; pas hem aan als je openbare URL anders is.",
-      "test_recipient": "Gebruik dit om de provider te controleren voordat je de SMTP-configuratie inschakelt."
+      "security_none": "Geen: geen versleuteling, alleen voor een lokale relay of vertrouwd netwerk."
     },
     "test": {
       "button": "Testmail versturen",
@@ -4545,8 +4095,6 @@
     "removed": "Herinnering verwijderd",
     "repeats": "Herhaalt",
     "just_now": "Zojuist",
-    "new_notifications": "Je hebt",
-    "notification_s": "melding(en)",
     "email": {
       "subject": "Herinnering: {{note}}",
       "intro": "Er staat een herinnering klaar in Poznote.",
@@ -4561,13 +4109,6 @@
     },
     "modal": {
       "title": "Herinnering",
-      "date_label": "Datum en tijd",
-      "in_30min": "30 min",
-      "in_1h": "1 uur",
-      "in_3h": "3 uur",
-      "tomorrow": "Morgen",
-      "in_1week": "1 week",
-      "remove": "Herinnering verwijderen",
       "email_toggle": "Stuur me een e-mail",
       "email_hint": "Naar {{email}}",
       "select_date": "Selecteer een datum en tijd",
@@ -4610,7 +4151,6 @@
   "note_lock": {
     "banner": "Alleen-lezen: {{user}} bewerkt deze notitie op dit moment.",
     "current_user_other_tab": "Alleen-lezen: deze notitie wordt al bewerkt in een ander tabblad of op een ander apparaat door dezelfde gebruiker.",
-    "checking": "Bewerkingstoegang controleren...",
     "unavailable": "Alleen-lezen: kan de bewerkingstoegang voor deze notitie niet controleren.",
     "another_user": "een andere gebruiker",
     "popup_title": "Let op",
@@ -4649,7 +4189,6 @@
     "note_changed_conflict": "Deze notitie is buiten dit tabblad gewijzigd terwijl je hier niet-opgeslagen wijzigingen hebt. De twee sets wijzigingen overlappen, dus ze konden niet automatisch worden samengevoegd."
   },
   "dashboard": {
-    "title": "Notitiebord",
     "empty": "Nog geen favoriete notities. Markeer notities als favoriet om ze op dit bord vast te zetten.",
     "filter_placeholder": "Filteren op titel, inhoud of tag...",
     "pin_note": "Bovenaan vastzetten",
@@ -4657,18 +4196,11 @@
     "pin_error": "Kan de vastgezette status niet bijwerken.",
     "reorder_error": "Kan de volgorde van de kaarten niet opslaan.",
     "others_section": "Overige",
-    "unpin": "Verwijderen uit favorieten",
-    "no_folder": "Overige notities",
-    "toggle_all": "Alle notities tonen",
-    "toggle_favorites": "Alleen favorieten tonen",
     "view": {
-      "button": "Weergave",
-      "size": "Kaartgrootte",
       "size_small": "Klein",
       "size_medium": "Gemiddeld",
       "size_large": "Groot",
       "size_wide": "Breed",
-      "layout": "Indeling",
       "layout_grid": "Raster",
       "layout_list": "Lijst",
       "full_height": "Kaarten op volle hoogte"
@@ -4676,7 +4208,6 @@
     "scope": {
       "title": "Bereik",
       "hint": "Kies de werkruimten die je wilt tonen. Een tag selecteert elke werkruimte die hem draagt.",
-      "menu_item": "Meerdere werkruimten...",
       "all": "Alle werkruimten",
       "by_tag": "Op tag",
       "workspaces": "Werkruimten",
@@ -4692,7 +4223,6 @@
       "manage_workspaces": "Werkruimten beheren"
     },
     "modified": {
-      "button": "Filteren op laatste wijziging",
       "any": "Altijd",
       "today": "Vandaag",
       "week": "Afgelopen 7 dagen",
@@ -4701,7 +4231,6 @@
       "year": "Afgelopen 12 maanden"
     },
     "tag_filter": {
-      "button": "Filteren op tag",
       "all": "Alle tags",
       "empty": "Geen tags op dit bord.",
       "search": "Tags filteren...",
@@ -5216,7 +4745,6 @@
     "progress": "{{completed}} van {{total}} taken voltooid",
     "filter_all": "Alle",
     "filter_open": "Te doen",
-    "filter_important": "Belangrijk",
     "filter_overdue": "Verlopen",
     "filter_dated": "Met vervaldatum",
     "filter_completed": "Voltooid",
@@ -5570,12 +5098,6 @@
         "subfolder_singular_html": "<strong>• {{count}}</strong> submap wordt ook verwijderd"
       }
     },
-    "empty": {
-      "confirm_button": "Notities naar prullenbak",
-      "confirm_message": "Weet je zeker dat je alle notities uit \"{{folder}}\" naar de prullenbak wilt verplaatsen?",
-      "success_moved_to_trash": "Alle notities uit de map {{folder}} zijn naar de prullenbak verplaatst",
-      "title": "Map legen"
-    },
     "errors": {
       "cannot_rename_system_folders": "Systeemmappen kunnen niet worden hernoemd",
       "check_content_prefix": "Fout bij het controleren van de mapinhoud: {{error}}",
@@ -5583,7 +5105,6 @@
       "create_title": "Fout bij aanmaken van map",
       "delete_prefix": "Fout bij het verwijderen van de map: {{error}}",
       "duplicate_prefix": "Fout bij het dupliceren van de map: {{error}}",
-      "empty_folder_prefix": "Fout bij het legen van de map: {{error}}",
       "generic_prefix": "Fout: {{error}}",
       "load_prefix": "Fout bij het laden van de mappen: {{error}}",
       "move_files_prefix": "Fout bij het verplaatsen van bestanden: {{error}}",
@@ -5733,11 +5254,6 @@
     "tab_close": "Tabblad sluiten",
     "delete_line": "Regel verwijderen",
     "tree_open_new_tab": "Notitie openen in een nieuw tabblad, of het Kanban-bord van de map"
-  },
-  "account_note": {
-    "banner": "Notitie van het account {{account}}, alleen-lezen",
-    "open_to_edit": "Openen om te bewerken",
-    "not_found": "Deze notitie is niet meer beschikbaar."
   },
   "tree_selection": {
     "count": "{{count}} geselecteerd",
@@ -5900,7 +5416,6 @@
       "disabled": "Offline notities zijn uitgeschakeld.",
       "disabled_hint": "Kies in Instellingen, Offline notities, hoeveel dagen aan notities je wilt bewaren.",
       "no_notes": "Geen notities offline beschikbaar.",
-      "no_folders": "Geen mappen offline bewaard.",
       "own_account_only": "Offline kopieën worden alleen voor je eigen account bewaard."
     },
     "info": {

@@ -1070,35 +1070,6 @@
     }
 }
 
-.kanban-scroll-btn {
-    display: none;
-}
-
-.kanban-board-wrapper:hover .kanban-scroll-btn {
-    opacity: 0.7;
-    pointer-events: auto;
-}
-
-.kanban-board-wrapper:hover .kanban-scroll-btn:hover {
-    opacity: 1;
-    transform: translateY(-50%) scale(1.1);
-    background: var(--bg-hover, var(--pz-surface-hover));
-}
-
-.kanban-scroll-btn.left {
-    left: 8px;
-}
-
-.kanban-scroll-btn.right {
-    right: 8px;
-}
-
-html[data-theme='dark'] .kanban-scroll-btn {
-    background: var(--pz-surface);
-    color: var(--pz-text-strong);
-    border-color: var(--pz-border);
-}
-
 html[data-theme='dark'] .kanban-card-snippet a.kanban-card-link {
     color: var(--pz-accent-text-hover);
 }
@@ -1115,9 +1086,6 @@ html[data-theme='dark'] .kanban-inline-header {
 
 /* Responsive for inline view */
 @media (max-width: 800px) {
-    .kanban-scroll-btn {
-        display: none !important;
-    }
 
     .kanban-scroll-btn-header {
         display: none !important;

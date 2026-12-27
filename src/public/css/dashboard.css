@@ -15,23 +15,6 @@ body.dashboard-page {
     padding: 0;
 }
 
-@keyframes dashboardHeartBlink {
-    0%, 100% {
-        opacity: 0.82;
-        transform: scale(1);
-    }
-
-    45% {
-        opacity: 1;
-        transform: scale(1.07);
-    }
-
-    70% {
-        opacity: 0.68;
-        transform: scale(0.97);
-    }
-}
-
 /* ---------- Left sidebar (tool buttons: home, search, git, settings) ---------- */
 
 .dashboard-container {
@@ -131,22 +114,6 @@ body.dashboard-page {
 .dashboard-filter-clear .lucide {
     width: 20px;
     height: 20px;
-}
-
-.dashboard-topbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    flex-wrap: nowrap;
-    justify-content: center;
-    overflow-x: auto;
-    scrollbar-width: none;
-    margin-bottom: 0;
-    padding: 0 4px;
-}
-
-.dashboard-topbar-actions::-webkit-scrollbar {
-    display: none;
 }
 
 /* ---------- Breadcrumb ---------- */
@@ -777,10 +744,6 @@ html[data-theme='dark'] .dashboard-color-filter-btn.active {
     font-weight: var(--pz-weight-semibold);
 }
 
-.note-color-swatch-empty {
-    background: repeating-linear-gradient(45deg, var(--pz-surface-sunken) 0 4px, var(--pz-surface) 4px 8px);
-}
-
 html[data-theme='dark'] .dashboard-color-filter-menu {
     background: var(--pz-surface);
     border-color: var(--pz-border);
@@ -794,10 +757,6 @@ html[data-theme='dark'] .dashboard-color-filter-item {
 html[data-theme='dark'] .dashboard-color-filter-item:hover,
 html[data-theme='dark'] .dashboard-color-filter-item.active {
     background: var(--pz-surface-hover);
-}
-
-html[data-theme='dark'] .note-color-swatch-empty {
-    background: repeating-linear-gradient(45deg, var(--pz-surface-hover) 0 4px, var(--pz-bg) 4px 8px);
 }
 
 /* ---------- Filter panel (color, last modified, tags) ----------
@@ -1707,17 +1666,6 @@ html[data-theme='dark'] .board-card-date {
         width: 100%;
     }
 
-    .dashboard-topbar-actions {
-        display: flex;
-        flex-wrap: nowrap;
-        justify-content: flex-start;
-        align-items: center;
-        gap: 10px;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        padding: 0 2px;
-    }
-
     /* Mobile keeps its original 2-column stretched layout: the column-count
        setting is desktop-only (its button is hidden below 800px), so every
        desktop-side declaration it relies on is reset here. */
@@ -2111,14 +2059,6 @@ html[data-theme='dark'] .dash-ws-dot {
 .dashboard-scope-open:hover {
     background: var(--pz-surface-hover);
     color: var(--pz-accent-text);
-}
-
-/* Modified-since menu entries carry an icon instead of a swatch */
-.dashboard-modified-filter-item .lucide {
-    width: 14px;
-    height: 14px;
-    flex-shrink: 0;
-    color: var(--pz-text-subtle);
 }
 
 /* Rows are labels, so they need the border-box a <button> gets for free

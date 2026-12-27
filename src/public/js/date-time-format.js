@@ -306,7 +306,6 @@
         return hours24 + ':' + minutes;
     }
 
-    window.poznoteGetDateTimeFormat = getConfiguredFormat;
     window.poznoteFormatDateTime = formatDateTime;
     window.poznoteFormatDateOnly = formatDateOnly;
     window.poznoteFormatTimeOnly = formatTimeOnly;

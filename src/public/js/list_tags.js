@@ -1,5 +1,5 @@
 // JavaScript for tags page
-// Requires: navigation.js (for getPageWorkspace, goBackToNotes)
+// Requires: navigation.js (for getPageWorkspace)
 
 document.addEventListener('DOMContentLoaded', function() {
     // Tag search/filtering management
@@ -13,17 +13,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     initTagsColorFilter();
 
-    // Attach back button event listener
-    const backBtn = document.getElementById('backToNotesBtn');
-    if (backBtn) {
-        backBtn.addEventListener('click', goBackToNotes);
-    }
-
-    // Back to home button
-    const backHomeBtn = document.getElementById('backToHomeBtn');
-    if (backHomeBtn) {
-        backHomeBtn.addEventListener('click', goBackToHome);
-    }
 
     // Attach click listeners to tag items (using event delegation)
     const tagsList = document.getElementById('tagsList');
@@ -71,7 +60,6 @@ document.addEventListener('DOMContentLoaded', function() {
 // ─── Context Menu ──────────────────────────────────────────────────────────────
 
 let activeContextMenu = null;
-let activeTagItem = null;
 
 function showTagContextMenu(x, y, tagItem) {
     closeTagContextMenu();
@@ -123,14 +111,12 @@ function showTagContextMenu(x, y, tagItem) {
     menu.style.top  = top + 'px';
 
     activeContextMenu = menu;
-    activeTagItem = tagItem;
 }
 
 function closeTagContextMenu() {
     if (activeContextMenu) {
         activeContextMenu.remove();
         activeContextMenu = null;
-        activeTagItem = null;
     }
 }
 

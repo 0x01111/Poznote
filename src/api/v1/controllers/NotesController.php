@@ -1254,8 +1254,14 @@ class NotesController {
 
                     $contentToSave = $this->adoptForeignAttachments((int)$id, (string)$type, (string)$contentToSave);
 
-                    $write_result = file_put_contents($filename, $contentToSave);
-                    
+                    // Without its file the note would open empty: take the
+                    // row back and say so, as update() does
+                    if (file_put_contents($filename, $contentToSave) === false) {
+                        $this->con->prepare("DELETE FROM entries WHERE id = ?")->execute([$id]);
+                        $this->sendError(500, 'Failed to write file');
+                        return;
+                    }
+
                     // Update the entry content in database with sanitized version
                     $updateStmt = $this->con->prepare("UPDATE entries SET entry = ? WHERE id = ?");
                     $updateStmt->execute([$contentToSave, $id]);
@@ -2632,7 +2638,6 @@ class NotesController {
         
         // sendBeacon sends FormData, not JSON
         $content = $_POST['content'] ?? '';
-        $workspace = $_POST['workspace'] ?? null;
         $editorSessionId = $this->getEditorSessionId();
         
         if (empty($content)) {
@@ -2858,14 +2863,12 @@ class NotesController {
      *   'headingPrefix'  => string  Prefix prepended to heading (default: '')
      *   'folderId'       => int     Override target folder_id (omit to keep original)
      *   'folderName'     => string  Override target folder name (omit to keep original)
-     *   'autoShare'      => bool    Auto-share if folder is shared (default: true)
      *   'successMessage' => string  Message in response
      *   'extraResponse'  => array   Extra keys merged into response
      */
     private function cloneNote(string $id, array $options = []): void {
         $headingPrefix  = $options['headingPrefix'] ?? '';
         $overrideFolder = array_key_exists('folderId', $options);
-        $autoShare      = $options['autoShare'] ?? true;
         $successMessage = $options['successMessage'] ?? 'Note cloned successfully';
         $extraResponse  = $options['extraResponse'] ?? [];
 

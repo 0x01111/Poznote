@@ -39,56 +39,6 @@ function sanitizeFilename($name) {
 }
 
 /**
- * Get the folder path in the ZIP archive for a given folder_id (relative to the export root)
- * @param int|null $folder_id
- * @param array $folderMap
- * @param int|null $rootFolderId If set, stop traversal at this folder (used for single-folder exports)
- */
-function getFolderZipPath($folder_id, $folderMap, $rootFolderId = null) {
-    if ($folder_id === null || $folder_id === 0) {
-        return '';
-    }
-    if ($rootFolderId !== null && $folder_id == $rootFolderId) {
-        return '';
-    }
-    
-    $path = [];
-    $currentId = $folder_id;
-    $maxDepth = 50;
-    $depth = 0;
-    
-    while ($currentId !== null && $depth < $maxDepth) {
-        if (!isset($folderMap[$currentId])) {
-            break;
-        }
-        if ($rootFolderId !== null && $currentId == $rootFolderId) {
-            break;
-        }
-        
-        $folder = $folderMap[$currentId];
-        array_unshift($path, sanitizeFilename($folder['name']));
-        $currentId = $folder['parent_id'];
-        $depth++;
-    }
-    
-    return !empty($path) ? implode('/', $path) . '/' : '';
-}
-
-/**
- * Get all folder IDs that are children of a given folder (recursive)
- */
-function getChildFolderIds($folder_id, $folders) {
-    $childIds = [];
-    foreach ($folders as $folder) {
-        if ($folder['parent_id'] == $folder_id) {
-            $childIds[] = $folder['id'];
-            $childIds = array_merge($childIds, getChildFolderIds($folder['id'], $folders));
-        }
-    }
-    return $childIds;
-}
-
-/**
  * Add YAML front matter to Markdown content.
  *
  * Dates are ISO 8601 in the user's time zone with their offset, so the

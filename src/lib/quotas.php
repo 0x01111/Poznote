@@ -8,30 +8,6 @@
  */
 
 /**
- * Total bytes of the attachments recorded in the active user's database.
- * Used for quotas and stats in S3 mode, where nothing is on disk to scan.
- */
-function poznoteSumDbAttachmentBytes(): int {
-    global $con;
-    if (!isset($con)) {
-        return 0;
-    }
-    $total = 0;
-    try {
-        $stmt = $con->query("SELECT attachments FROM entries WHERE attachments IS NOT NULL AND attachments != '' AND attachments != '[]'");
-        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            foreach (poznoteDecodeAttachments($row['attachments'] ?? '') as $attachment) {
-                $total += max(0, (int)($attachment['file_size'] ?? 0));
-            }
-        }
-    } catch (Exception $e) {
-        // Stats/quota input only: never break the caller
-        error_log('functions: poznoteSumDbAttachmentBytes() failed: ' . $e->getMessage());
-    }
-    return $total;
-}
-
-/**
  * Per-user quota limits: the administrator's global settings, overridden by
  * the active user's per-user values when set (admin storage-stats page).
  * 0 means no limit.

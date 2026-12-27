@@ -15,10 +15,12 @@
 // Only while the syntax is hidden (<body data-markdown-live-syntax="0">): in
 // Live preview and in the source view the brackets are in sight, and what is
 // selected is what is copied, as anywhere else. Nothing else changes: a
-// selection that touches no link is left to the editor's own copy.
+// selection that touches no link is left to the editor's own copy, unless it
+// starts at a list item whose marker goes with it (list-selection.js).
 
 import { EditorView } from '@codemirror/view'
 import { syntaxTree, ensureSyntaxTree } from '@codemirror/language'
+import { itemSelectedFrom, outdentCopiedItems } from './list-selection.js'
 
 // The same reading as NOTE_REFERENCE_REGEX of live-preview.js
 const NOTE_REFERENCE_REGEX = /\[\[([^\]]+)\]\]/g
@@ -162,13 +164,23 @@ function copyWithLinks(event, view) {
   const domSelection = view.root.getSelection ? view.root.getSelection() : document.getSelection()
   if (!domSelection || !domSelection.anchorNode || !view.contentDOM.contains(domSelection.anchorNode)) return false
 
-  const copies = ranges.map(range => copyRange(state, range.from, range.to))
-  if (!copies.some(copy => copy.changed)) return false
+  const copies = ranges.map(range => {
+    const item = itemSelectedFrom(state, range.from, range.to)
+    if (!item) return copyRange(state, range.from, range.to)
+    // (in a quote, from the "> " of the line)
+    const from = item.quote ? item.line.from : item.markFrom
+    const copy = copyRange(state, from, range.to)
+    // The marker is copied, not cut: the item stays, emptied
+    const { deleteFrom } = copyRange(state, range.from, range.to)
+    return { ...copy, text: outdentCopiedItems(copy.text, item), item: true, deleteFrom }
+  })
+  const withLinks = copies.some(copy => copy.changed)
+  if (!withLinks && !copies.some(copy => copy.item)) return false
 
   const separator = state.lineBreak
   event.clipboardData.clearData()
   event.clipboardData.setData('text/plain', copies.map(copy => copy.text).join(separator))
-  event.clipboardData.setData('text/html', copies.map(copy => copy.html).join('<br>'))
+  if (withLinks) event.clipboardData.setData('text/html', copies.map(copy => copy.html).join('<br>'))
 
   if (event.type === 'cut' && !state.readOnly) {
     // Two ranges widened to the same link delete it once

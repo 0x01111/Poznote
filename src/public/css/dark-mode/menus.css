@@ -254,15 +254,13 @@ html[data-theme='dark'] .workspace-menu-divider {
    ============================================ */
 
 html[data-theme='dark'] .folder-actions-toggle,
-html[data-theme='dark'] .note-actions-toggle,
-html[data-theme='dark'] .note-actions-item {
+html[data-theme='dark'] .note-actions-toggle {
     color: var(--pz-text);
 }
 
 html[data-theme='dark'] .folder-actions-toggle:hover,
 html[data-theme='dark'] .note-actions-toggle:hover,
-html[data-theme='dark'] .note-actions-toggle.open,
-html[data-theme='dark'] .note-actions-item:hover {
+html[data-theme='dark'] .note-actions-toggle.open {
     background: rgba(var(--pz-highlight-rgb), 0.12);
     color: var(--pz-text);
 }
@@ -270,9 +268,7 @@ html[data-theme='dark'] .note-actions-item:hover {
 html[data-theme='dark'] .folder-actions-toggle:hover i,
 html[data-theme='dark'] .folder-actions-toggle:hover [class*="lucide-"],
 html[data-theme='dark'] .note-actions-toggle:hover i,
-html[data-theme='dark'] .note-actions-toggle:hover [class*="lucide-"],
-html[data-theme='dark'] .note-actions-item:hover i,
-html[data-theme='dark'] .note-actions-item:hover [class*="lucide-"] {
+html[data-theme='dark'] .note-actions-toggle:hover [class*="lucide-"] {
     color: var(--pz-accent-text-hover);
 }
 

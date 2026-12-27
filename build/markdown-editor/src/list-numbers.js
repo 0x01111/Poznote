@@ -68,7 +68,10 @@ function collectLists(state, tree, from, to, lists) {
 // The items of a list, in runs: a list the grammar reads as one is two for
 // the preview when an empty line and "1." (or "a.", "i.") stand in between
 // (_mdParseNestedList() of js/markdown-parser.js has the rule)
-function listRuns(state, list) {
+// Two lists that were apart before the change (`kept`) and still have empty
+// lines in between stay two, also when the "1." the second one started with was
+// taken away: read by its next item, "2.", it carried on the first (#1903).
+function listRuns(state, list, kept) {
   const runs = []
   let previous = null
   for (let node = list.firstChild; node; node = node.nextSibling) {
@@ -79,7 +82,10 @@ function listRuns(state, list) {
     let blanks = 0
     while (item.line.number - blanks > 1 && isBlank(state.doc.line(item.line.number - blanks - 1).text)) blanks++
     const run = runs[runs.length - 1]
-    const restarts = previous && item.type !== 'bullet' && item.type !== 'dotted' && item.value === 1 && blanks > 0 &&
+    const before = kept && kept.get(item.markFrom)
+    const beforeAbove = kept && previous && kept.get(previous.markFrom)
+    item.apart = !!before && !!beforeAbove && before.run !== beforeAbove.run
+    const restarts = previous && item.type !== 'bullet' && item.type !== 'dotted' && (item.value === 1 || item.apart) && blanks > 0 &&
       item.markFrom === item.line.from &&
       (blanks > 1 || (item.type === 'number' ? previous.value > 1 : run.length > 1))
     if (!run || restarts) runs.push([item])
@@ -297,7 +303,7 @@ function renumber(state, tree, places, kept, written) {
   const numberList = list => {
     if (list.name === 'BulletList' || done.has(list.from)) return
     done.add(list.from)
-    listRuns(state, list).forEach((run, runIndex) => {
+    listRuns(state, list, kept).forEach((run, runIndex) => {
       const head = run[0]
       const before = kept.get(head.markFrom)
       let value = head.value
@@ -305,6 +311,8 @@ function renumber(state, tree, places, kept, written) {
       const above = runIndex ? null : countsOnFrom(state, list, written)
       if (above !== null) {
         value = above + 1
+      } else if (runIndex && head.apart) {
+        value = 1
       } else if (!runIndex && before && before.index > 0) {
         const oldHead = before.run[0]
         const oldHeadStands = oldHead.keptAt !== undefined && tree.resolveInner(oldHead.keptAt, 1).name === 'ListMark'

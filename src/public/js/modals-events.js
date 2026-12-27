@@ -183,11 +183,6 @@
                     closeNoteReferenceModal();
                 }
                 break;
-            case 'close-linked-selector-modal':
-                if (typeof closeLinkedNoteSelectorModal === 'function') {
-                    closeLinkedNoteSelectorModal();
-                }
-                break;
             case 'close-linked-folder-selector-modal':
                 if (typeof closeLinkedNoteFolderSelectorModal === 'function') {
                     closeLinkedNoteFolderSelectorModal();

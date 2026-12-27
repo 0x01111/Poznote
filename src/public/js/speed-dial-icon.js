@@ -80,8 +80,6 @@
         return null;
     }
 
-    window.poznoteSpeedDialSetLinkIcon = setLinkIcon;
-
     document.addEventListener('DOMContentLoaded', function () {
         var grid = document.getElementById('speedDialGrid');
         var notes = window.PoznoteSpeedDialNotes;

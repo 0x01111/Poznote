@@ -427,11 +427,28 @@ function saveLastOpenedWorkspace($workspace) {
     poznoteRememberDeviceWorkspace($workspace);
     
     try {
-        $stmt = $con->prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)');
-        return $stmt->execute(['last_opened_workspace', $workspace]);
+        return poznoteWriteSettingIfChanged($con, 'last_opened_workspace', (string)$workspace);
     } catch (Exception $e) {
         return false;
     }
+}
+
+/**
+ * Store a setting only when it differs from what is there. Every index.php
+ * load and every note opened in place lands here with the workspace already
+ * stored, and one write costs the request a wait on the disk (SQLite syncs
+ * the file when the connection closes), where a read costs nothing.
+ */
+function poznoteWriteSettingIfChanged(PDO $con, string $key, string $value): bool {
+    $stmt = $con->prepare('SELECT value FROM settings WHERE key = ?');
+    $stmt->execute([$key]);
+    $stored = $stmt->fetchColumn();
+    $stmt->closeCursor();
+    if ($stored !== false && $stored !== null && (string)$stored === $value) {
+        return true;
+    }
+    $stmt = $con->prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)');
+    return $stmt->execute([$key, $value]);
 }
 
 /**

@@ -735,5 +735,4 @@
         init();
     }
 
-    window.PoznoteDisplayProfiles = { open: openModal, refresh: function () { renderMenu(); renderCardStatus(); } };
 })();

@@ -1069,10 +1069,6 @@
     window.poznoteHydrateNoteEmbeds = function (root) {
         hydrateIn(root || document);
     };
-    // Exposed for the tests of the section rules
-    window.poznoteNoteEmbedTakeSection = takeSection;
-    window.poznoteNoteEmbedTakeBlock = takeBlock;
-    window.poznoteBlockReferenceTarget = blockReferenceTarget;
     window.poznoteCopyBlockReference = copyBlockReference;
 
     if (document.readyState === 'loading') {

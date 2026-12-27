@@ -1,5 +1,5 @@
 // JavaScript for attachments list page
-// Requires: navigation.js (for getPageWorkspace, goBackToNotes),
+// Requires: navigation.js (for getPageWorkspace),
 // drawio-preview.js (thumbnails and viewer of the draw.io diagrams)
 
 let allRows = [];
@@ -23,16 +23,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const filterInput = document.getElementById('filterInput');
     const clearFilterBtn = document.getElementById('clearFilterBtn');
     const fileTypeFilter = document.getElementById('fileTypeFilter');
-    const backToNotesBtn = document.getElementById('backToNotesBtn');
-    const backToHomeBtn = document.getElementById('backToHomeBtn');
-
-    if (backToNotesBtn) {
-        backToNotesBtn.addEventListener('click', goBackToNotes);
-    }
-
-    if (backToHomeBtn) {
-        backToHomeBtn.addEventListener('click', goBackToHome);
-    }
 
     if (filterInput) {
         filterInput.addEventListener('input', function () {

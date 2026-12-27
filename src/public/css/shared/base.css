@@ -98,38 +98,6 @@ body.shared-page {
     padding-bottom: 6px;
 }
 
-.filter-type-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 16px;
-    font-size: 13px;
-    font-weight: var(--pz-weight-medium);
-    border: 1px solid var(--border-color, var(--pz-border-strong));
-    border-radius: var(--pz-radius-2xl);
-    background: var(--input-bg, var(--pz-bg));
-    color: var(--text-muted, var(--pz-text-muted));
-    cursor: pointer;
-    transition: all 0.2s ease;
-    font-family: inherit;
-}
-
-.filter-type-btn:hover {
-    border-color: var(--pz-accent);
-    color: var(--pz-accent);
-    background: rgba(var(--pz-accent-rgb), 0.08);
-}
-
-.filter-type-btn.active {
-    background: var(--pz-accent);
-    color: var(--pz-text-inverse);
-    border-color: var(--pz-accent);
-}
-
-.filter-type-btn i {
-    font-size: 14px;
-}
-
 /* Shared type icon in rows */
 .shared-type-icon {
     font-size: 14px;
