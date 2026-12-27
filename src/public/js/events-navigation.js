@@ -183,38 +183,6 @@ function loadNoteById(noteId) {
 }
 
 /**
- * Check for unsaved changes before leaving current note
- * Shows confirmation dialog and saves if user confirms
- * 
- * @param {string|number} targetNoteId - The ID of the note to navigate to
- * @returns {boolean} True if navigation should proceed, false otherwise
- */
-function checkUnsavedBeforeLeaving(targetNoteId) {
-    var currentNoteId = window.noteid;
-
-    // Skip check for special states
-    if (!currentNoteId || currentNoteId === -1 || currentNoteId === 'search') {
-        return true;
-    }
-
-    // If staying on same note, no need to check
-    if (String(currentNoteId) === String(targetNoteId)) {
-        return true;
-    }
-
-    // Check for unsaved changes
-    if (hasUnsavedChanges(currentNoteId)) {
-        return handleUnsavedChanges(currentNoteId, 'autosave.confirm_switch',
-            "⚠️ Unsaved Changes Detected\n\n" +
-            "You have unsaved changes that will be lost if you switch now.\n\n" +
-            "Click OK to save and continue, or Cancel to stay.\n" +
-            "(Auto-save occurs 2 seconds after you stop typing)");
-    }
-
-    return true;
-}
-
-/**
  * Handle unsaved changes by prompting user and saving if confirmed
  * Extracted to avoid code duplication
  * 
@@ -273,5 +241,3 @@ function handleUnsavedChanges(noteId, translationKey, fallbackMessage) {
     }
 }
 
-// Expose navigation functions globally
-window.checkUnsavedBeforeLeaving = checkUnsavedBeforeLeaving;

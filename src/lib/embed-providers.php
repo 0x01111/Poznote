@@ -207,14 +207,6 @@ function poznoteDisabledEmbedProviders(): array {
 }
 
 /**
- * True when this provider may be framed on this instance.
- */
-function poznoteEmbedProviderIsEnabled(string $providerId): bool {
-    return isset(poznoteEmbedProviderCatalogue()[$providerId])
-        && !in_array($providerId, poznoteDisabledEmbedProviders(), true);
-}
-
-/**
  * Hosts a note may frame on this instance: the catalogue, minus the providers
  * an administrator switched off. The single source of truth for the sanitiser,
  * the Content Security Policy and the browser-side copy.

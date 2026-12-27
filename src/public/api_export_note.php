@@ -1574,7 +1574,6 @@ function exportAsHtmlZip($htmlContent, $note, $con) {
 
     // Add attachments to ZIP first: the header links must only mention files
     // that actually made it into the archive
-    $attachmentsPath = getAttachmentsPath();
     $addedAttachments = [];
 
     foreach ($attachments as $attachment) {
@@ -1802,7 +1801,6 @@ function exportAsMarkdownZip($content, $note, $con) {
     
     // Add attachments to ZIP first: the links appended below must only mention
     // files that actually made it into the archive
-    $attachmentsPath = getAttachmentsPath();
     $addedAttachments = [];
 
     foreach ($attachments as $attachment) {

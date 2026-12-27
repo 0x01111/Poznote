@@ -19,8 +19,6 @@
     // STATE
     // ============================================================================
     
-    // Store the selection/range before opening the modal
-    let savedSelection = null;
     let savedRange = null;
     let savedEditableElement = null;
     let currentNoteId = null;
@@ -155,18 +153,15 @@
         if (window._slashCommandInputCursor && isTextField(window._slashCommandSavedEditableElement)) {
             savedEditableElement = window._slashCommandSavedEditableElement;
             savedRange = null;
-            savedSelection = null;
             // Note: we'll use window._slashCommandInputCursor during insertion
         } else {
             const selection = window.getSelection();
             if (selection.rangeCount > 0) {
                 savedRange = selection.getRangeAt(0).cloneRange();
-                savedSelection = selection;
             } else if (window._slashCommandSavedRange) {
                 // Fallback: use the range saved by the slash command menu's executeCommand,
                 // in case hideSlashMenu() caused the browser to lose the selection.
                 savedRange = window._slashCommandSavedRange.cloneRange();
-                savedSelection = selection;
             }
             
             // Save the editable element so we can focus it before restoring the range

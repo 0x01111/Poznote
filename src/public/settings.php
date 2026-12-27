@@ -152,7 +152,6 @@ $settingsPageUserKeys = [
     'snapshots_safety_keep_count',
     'tasklist_insert_order',
     'diary_date_format',
-    'toolbar_mode',
     'timezone',
     'workspace_activity_emails',
     'default_workspace',

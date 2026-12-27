@@ -1,33 +1,8 @@
 /**
  * System Folders
  *
- * System folder container (hidden), system menu dropdown,
- * and system folder icon-only display.
+ * System folder icon-only display.
  */
-
-/* Container pour les dossiers système - maintenant masqué (remplacé par page Home) */
-.system-folders-container {
-    display: none !important;
-}
-
-/* Conteneur du menu système avec menu déroulant */
-.system-menu-container {
-    position: relative;
-}
-
-/* Menu déroulant du système */
-.system-menu-dropdown {
-    position: fixed;
-    margin-top: 8px;
-    background: var(--pz-bg);
-    border: 1px solid var(--pz-border-strong);
-    border-radius: var(--pz-radius-lg);
-    box-shadow: 0 4px 12px rgba(var(--pz-shadow-rgb), 0.15);
-    min-width: 200px;
-    max-width: 250px;
-    z-index: 10000;
-    overflow: visible;
-}
 
 /* Ellipsis icon */
 .system-folder .lucide-more-vertical.folder-icon {

@@ -90,8 +90,7 @@ body.folder-actions-always-visible .folder-toggle .folder-actions i {
    only the selectors differ, folder rows being keyed on .folder-toggle and
    note rows on .note-list-item. */
 .folder-actions-toggle,
-.note-actions-toggle,
-.note-actions-item {
+.note-actions-toggle {
     width: 22px;
     height: 22px;
     padding: 0;
@@ -108,8 +107,7 @@ body.folder-actions-always-visible .folder-toggle .folder-actions i {
 }
 
 /* Note toggles are <button>s: reset the UA styles, hide until the row is hovered */
-.note-actions-toggle,
-.note-actions-item {
+.note-actions-toggle {
     background: none;
     border: none;
     line-height: 1;
@@ -117,7 +115,6 @@ body.folder-actions-always-visible .folder-toggle .folder-actions i {
 }
 
 .note-list-item:hover .note-actions-toggle,
-.note-list-item:hover .note-actions-item,
 .note-actions-toggle.open {
     display: inline-flex;
 }
@@ -130,15 +127,13 @@ body.folder-actions-always-visible .folder-toggle .folder-actions i {
 }
 
 .folder-actions-toggle:hover,
-.note-actions-toggle:hover,
-.note-actions-item:hover {
+.note-actions-toggle:hover {
     background: color-mix(in srgb, var(--pz-text-muted) 12%, transparent);
     color: var(--pz-text);
 }
 
 .folder-actions-toggle i,
-.note-actions-toggle i,
-.note-actions-item i {
+.note-actions-toggle i {
     font-size: 0.8em;
     transition: color 0.15s ease;
 }
@@ -147,18 +142,14 @@ body.folder-actions-always-visible .folder-toggle .folder-actions i {
 .folder-actions-toggle i[class*="lucide-"],
 .folder-actions-toggle [class*="lucide-"],
 .note-actions-toggle i[class*="lucide-"],
-.note-actions-toggle [class*="lucide-"],
-.note-actions-item i[class*="lucide-"],
-.note-actions-item [class*="lucide-"] {
+.note-actions-toggle [class*="lucide-"] {
     font-size: 0.85em !important;
 }
 
 .folder-actions-toggle:hover i,
 .folder-actions-toggle:hover [class*="lucide-"],
 .note-actions-toggle:hover i,
-.note-actions-toggle:hover [class*="lucide-"],
-.note-actions-item:hover i,
-.note-actions-item:hover [class*="lucide-"] {
+.note-actions-toggle:hover [class*="lucide-"] {
     color: var(--pz-accent);
 }
 
@@ -604,8 +595,7 @@ html.tree-keyboard-mouse-hidden #left_col a.links_arbo_left:hover .note-title.ha
    (media blocks above) */
 @media (hover: hover) and (min-width: 801px) {
     html.tree-keyboard-mouse-hidden #left_col .folder-toggle:hover .folder-actions-toggle:not(.open),
-    html.tree-keyboard-mouse-hidden #left_col .note-list-item:hover .note-actions-toggle:not(.open),
-    html.tree-keyboard-mouse-hidden #left_col .note-list-item:hover .note-actions-item {
+    html.tree-keyboard-mouse-hidden #left_col .note-list-item:hover .note-actions-toggle:not(.open) {
         display: none;
     }
 }

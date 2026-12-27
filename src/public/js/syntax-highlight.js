@@ -134,16 +134,6 @@
         return text.replace(/\u00A0/g, ' ');
     }
 
-    function isExplicitPlainCodeBlock(codeBlock) {
-        if (!codeBlock) return false;
-
-        var preElement = codeBlock.closest ? codeBlock.closest('pre') : null;
-        var dataLanguage = (codeBlock.getAttribute && codeBlock.getAttribute('data-language')) ||
-            (preElement && preElement.getAttribute ? preElement.getAttribute('data-language') : '');
-
-        return String(dataLanguage || '').trim().toLowerCase() === 'code';
-    }
-
     /**
      * The "Plain block" inserted from the slash menu: no language badge, no
      * syntax highlighting, no line numbers. Marked by .plain-block on the PRE
@@ -222,8 +212,6 @@
      * inserted from the slash menu, or a markdown fence (```) opened without a
      * language. Those blocks hold text that is not code, so they get no
      * line-number gutter. The tagged "CODE" block keeps its numbering.
-     * A language added afterwards by hljs auto-detection does not count as a
-     * tag, hence the data-auto-language marker set by applyAutoHighlighting().
      */
     function isUntaggedCodeBlock(codeEl) {
         if (!codeEl) return true;
@@ -235,7 +223,6 @@
             (preElement ? preElement.getAttribute('data-language') : '') || '').trim();
         if (dataLanguage) return false;
 
-        if (codeEl.hasAttribute('data-auto-language')) return true;
 
         return !/(?:^|\s)(?:language|lang)-\S+/.test(codeEl.className || '');
     }
@@ -542,95 +529,17 @@
     }
 
     /**
-     * Apply syntax highlighting with auto-detection for code blocks without language class
-     * @param {HTMLElement} container - The container to search for code blocks (optional, defaults to document)
-     */
-    function applyAutoHighlighting(container) {
-        if (typeof hljs === 'undefined') {
-            console.warn('Highlight.js is not loaded');
-            return;
-        }
-
-        container = container || document;
-
-        // Find all code blocks in pre elements
-        var codeBlocks = container.querySelectorAll('pre code:not([class*="language-"]):not(.hljs)');
-        var highlightedAnyBlock = false;
-        
-        codeBlocks.forEach(function(codeBlock) {
-            if (isExplicitPlainCodeBlock(codeBlock) || isPlainBlockElement(codeBlock)) {
-                return;
-            }
-
-            // Skip if the code block is empty or only has zero-width space
-            var text = getCodeBlockSourceText(codeBlock);
-            if (!text.trim() || text === '\u200B') {
-                return;
-            }
-
-            // Only auto-highlight if there's substantial code (at least 10 chars)
-            if (text.trim().length < 10) {
-                return;
-            }
-
-            try {
-                // Auto-detect language
-                var result = hljs.highlightAuto(text);
-                if (result.language && result.relevance > 5) {
-                    codeBlock.textContent = text;
-                    codeBlock.innerHTML = result.value;
-                    codeBlock.classList.add('hljs');
-                    codeBlock.classList.add('language-' + result.language);
-                    // Auto-detected, not tagged by the user: keep the block out
-                    // of the line-number gutter (see isUntaggedCodeBlock).
-                    codeBlock.setAttribute('data-auto-language', result.language);
-                    highlightedAnyBlock = true;
-                }
-            } catch (e) {
-                console.warn('Highlight.js auto-detect error:', e);
-            }
-        });
-
-        applyCodeLineNumbers(container);
-
-        if (highlightedAnyBlock) {
-            scheduleSearchHighlightRefresh();
-        }
-    }
-
-    /**
      * Initialize syntax highlighting when DOM is ready
      */
     function initSyntaxHighlighting() {
         applySyntaxHighlighting(document);
     }
 
-    /**
-     * Re-highlight code blocks (useful after dynamic content changes)
-     * @param {HTMLElement} container - The container to re-highlight (optional)
-     */
-    function refreshSyntaxHighlighting(container) {
-        container = container || document;
-        
-        // Remove hljs class to allow re-highlighting
-        var highlighted = container.querySelectorAll('pre code.hljs');
-        highlighted.forEach(function(codeBlock) {
-            // Don't remove if it has data-language (explicitly set)
-            if (!codeBlock.hasAttribute('data-highlighted')) {
-                codeBlock.classList.remove('hljs');
-            }
-        });
-
-        applySyntaxHighlighting(container);
-    }
-
     // Export functions globally
     window.getCodeBlockSourceText = window.getCodeBlockSourceText || getCodeBlockSourceText;
     window.applySyntaxHighlighting = applySyntaxHighlighting;
-    window.applyAutoHighlighting = applyAutoHighlighting;
     window.applyCodeLineNumbers = applyCodeLineNumbers;
     window.unwrapCodeLineNumbers = unwrapCodeLineNumbers;
-    window.refreshSyntaxHighlighting = refreshSyntaxHighlighting;
     window.initSyntaxHighlighting = initSyntaxHighlighting;
 
     // Initialize on DOM ready

@@ -280,8 +280,6 @@ window.__poznoteClearUserStorage = function (userId) {
             return value !== 'system' && THEMES[value] ? value : null;
         }
 
-        window.__poznoteResolveThemeId = resolveStoredTheme;
-
         // The theme on screen right now, custom ids included: what the page is
         // painted with before theme-manager.js is even loaded.
         function currentThemeId() {
@@ -428,7 +426,6 @@ window.__poznoteClearUserStorage = function (userId) {
                 '#right_col, #right_pane { background-color: ' + palette.contentBg + ' !important; }',
                 '.note-header { background-color: ' + palette.contentBg + ' !important; }',
                 '.note-edit-toolbar { background-color: ' + palette.contentBg + ' !important; }',
-                '.note-header-spacer { background-color: ' + palette.contentBg + ' !important; }',
                 '.notecard { background-color: ' + palette.contentBg + ' !important; }',
                 '.innernote { background-color: ' + palette.contentBg + ' !important; color: ' + palette.text + ' !important; }',
                 '.css-title { background-color: ' + palette.contentBg + ' !important; color: ' + palette.text + ' !important; }'

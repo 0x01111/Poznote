@@ -183,10 +183,6 @@
         scheduleRefresh();
     }
 
-    window.PoznoteFolderTreeHighlight = {
-        refresh: scheduleRefresh
-    };
-
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
     } else {

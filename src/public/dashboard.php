@@ -160,10 +160,6 @@ function dashboardBuildTree(int $folderId, array &$folders, array $insertOrder, 
     ];
 }
 
-function dashboardBuildPageUrl(string $page, string $pageWorkspace): string {
-    return $page . ($pageWorkspace !== '' ? '?workspace=' . urlencode($pageWorkspace) : '');
-}
-
 function dashboardScopeLabel(array $scope, string $pageWorkspace): string {
     switch ($scope['mode'] ?? 'single') {
         case 'all':

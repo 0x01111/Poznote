@@ -310,14 +310,6 @@ function poznoteCssManifest(): array
             'css/excalidraw.css',
             '@theme',
         ],
-        'favorites' => [
-            'css/lucide.css',
-            '@components',
-            '@modals',
-            'css/favorites.css',
-            '@theme',
-            '@icon-sidebar',
-        ],
         'git_sync' => [
             'css/lucide.css',
             '@components',

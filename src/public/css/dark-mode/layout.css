@@ -41,10 +41,6 @@ html[data-theme='dark'] .searchbar-input::placeholder {
     color: var(--pz-text-subtle);
 }
 
-html[data-theme='dark'] .searchbar-icon {
-    color: var(--pz-text);
-}
-
 html[data-theme='dark'] .searchbar-date-toggle:hover,
 html[data-theme='dark'] .searchbar-date-toggle.active {
     background: transparent;
@@ -111,13 +107,6 @@ html[data-theme='dark'] .searchbar-type-btn.active:hover,
 html[data-theme='dark'] .searchbar-type-btn.active i[class*="lucide-"],
 html[data-theme='dark'] .searchbar-type-btn.active i[class*="lucide-"]:hover {
     color: var(--pz-accent-text-hover);
-}
-
-/* System menu dropdown */
-html[data-theme='dark'] .system-menu-dropdown {
-    background: var(--pz-surface);
-    border-color: var(--pz-border);
-    box-shadow: 0 4px 12px rgba(var(--pz-shadow-rgb), 0.4);
 }
 
 /* Favorites */

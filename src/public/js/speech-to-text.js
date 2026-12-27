@@ -947,9 +947,6 @@
         openModal('record');
     };
 
-    // Former name of the same dialog, from when Dictate was its own entry
-    window.openDictationModal = window.openAudioRecorder;
-
     /**
      * Transcribe an audio file already attached to a note. The audio is read
      * server-side from storage, so nothing is uploaded again. anchor, when

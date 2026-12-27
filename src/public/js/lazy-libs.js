@@ -40,8 +40,6 @@
         return pendingScripts[src];
     }
 
-    window.poznoteEnsureScript = ensureScript;
-
     window.poznoteEnsureMermaid = function () {
         return typeof mermaid !== 'undefined'
             ? Promise.resolve()

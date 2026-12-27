@@ -899,28 +899,20 @@ function saveFolderIcon() {
 
                 // Close modal
                 closeFolderIconModal();
-
-                // Show success notification
-                if (typeof window.showNotification === 'function') {
-                    const fallbackMessage = isNoteIcon ? 'Note icon updated successfully' : 'Folder icon updated successfully';
-                    const message = window.t
-                        ? window.t(isNoteIcon ? 'notifications.note_icon_updated' : 'notifications.folder_icon_updated', null, fallbackMessage)
-                        : fallbackMessage;
-                    window.showNotification(message, 'success');
-                }
             } else {
                 console.error('Failed to update icon:', data.message);
-                if (typeof window.showNotification === 'function') {
-                    window.showNotification(data.message || (window.i18n?.t('notifications.error') || 'An error occurred'), 'error');
-                }
+                showIconError(data);
             }
         })
         .catch(error => {
             console.error('Error updating icon:', error);
-            if (typeof window.showNotification === 'function') {
-                window.showNotification(window.i18n?.t('notifications.error') || 'An error occurred', 'error');
-            }
+            showIconError(error);
         });
+}
+
+// source: the API's answer or what a catch received
+function showIconError(source) {
+    showNotificationPopup(window.apiErrorMessage(source, window.t ? window.t('ui.alerts.save_error', null, 'Save error') : 'Save error'), 'error');
 }
 
 /**
@@ -962,16 +954,12 @@ function resetFolderIcon() {
                 closeFolderIconModal();
             } else {
                 console.error('Failed to reset icon:', data.message);
-                if (typeof window.showNotification === 'function') {
-                    window.showNotification(data.message || (window.i18n?.t('notifications.error') || 'An error occurred'), 'error');
-                }
+                showIconError(data);
             }
         })
         .catch(error => {
             console.error('Error resetting icon:', error);
-            if (typeof window.showNotification === 'function') {
-                window.showNotification(window.i18n?.t('notifications.error') || 'An error occurred', 'error');
-            }
+            showIconError(error);
         });
 }
 

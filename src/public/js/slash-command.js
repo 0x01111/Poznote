@@ -3543,7 +3543,6 @@
         slashOffset = pos - 1;
 
         const isTaskInput = isTaskInputElement(input);
-        const ctx = { noteType: isTaskInput ? 'tasklist' : 'title', noteEntry: savedNoteEntry, editableElement: input };
 
         activeCommands = isTaskInput ? getTaskSlashCommands() : getTitleSlashCommands();
         filterText = '';

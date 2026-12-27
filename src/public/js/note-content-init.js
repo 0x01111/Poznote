@@ -247,7 +247,6 @@ function reinitializeNoteContent(options) {
     if (isMobileDevice()) {
         const urlParams = new URLSearchParams(window.location.search);
         const noteParam = urlParams.get('note');
-        const searchParam = urlParams.get('search');
 
         // If a specific note is selected, make sure the note pane is visible.
         // .note-open is NOT added here: this runs right before the slide to

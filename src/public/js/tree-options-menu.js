@@ -112,5 +112,4 @@
         event.stopPropagation();
     }, true);
 
-    window.closeTreeOptionsMenu = close;
 })();

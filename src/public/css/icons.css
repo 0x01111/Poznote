@@ -42,7 +42,6 @@
 }
 
 /* Keep sidebar icons crisp (avoid thick-looking filter) */
-.sidebar-howto [class*="lucide-"],
 .sidebar-folder-toggle [class*="lucide-"],
 .sidebar-plus [class*="lucide-"],
 .icon-sidebar-btn [class*="lucide-"] {

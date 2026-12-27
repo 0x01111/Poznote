@@ -5,9 +5,6 @@
 
 // Update management
 function checkForUpdates() {
-    // Close settings menus
-    closeSettingsMenus();
-
     // Remove update badge since user is checking manually
     hideUpdateBadge();
 

@@ -1404,30 +1404,6 @@ include __DIR__ . '/share_settings_config.php';
 include __DIR__ . '/modals/tag_folder_notes_modal.php';
 include __DIR__ . '/modals/speed_dial_submenu.php';
 ?>
-<!-- Linked Note Selector Modal -->
-<div id="linkedNoteSelectorModal" class="modal">
-    <div class="modal-content">
-        <div class="note-reference-modal-header">
-            <h3 class="modal-title"><?php echo t_h('modals.linked_selector.title', [], 'Create a Shortcut from a Note'); ?></h3>
-        </div>
-        <p class="note-reference-description shortcut-selector-description"><?php echo t_h('modals.linked_selector.description', [], 'Create a shortcut from a note so you can reference it from another folder.'); ?></p>
-        <div class="note-reference-search-container">
-            <input type="text" id="linkedNoteSearch" placeholder="<?php echo t_h('modals.linked_selector.search_placeholder', [], 'Search notes...'); ?>" class="note-reference-search-input">
-        </div>
-        <div class="note-reference-list-wrapper">
-            <div class="note-reference-recent-label"><?php echo t_h('modals.linked_selector.recent_label', [], 'Recent notes'); ?></div>
-            <div id="linkedNoteList" class="note-reference-list">
-                <div class="note-reference-loading">
-                    <i class="lucide lucide-loader-2 lucide-spin"></i> <?php echo t_h('common.loading', [], 'Loading...'); ?>
-                </div>
-            </div>
-        </div>
-        <div class="modal-buttons">
-            <button type="button" class="btn-cancel" data-action="close-linked-selector-modal"><?php echo t_h('common.cancel'); ?></button>
-        </div>
-    </div>
-</div>
-
 <!-- Linked Note Folder Selector Modal -->
 <div id="linkedNoteFolderSelectorModal" class="modal">
     <div class="modal-content">

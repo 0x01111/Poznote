@@ -283,6 +283,12 @@ function closeReminderModal() {
     reminderInitialRecurrence = '';
 }
 
+// The window stays open behind it, with what was entered. source: the API's
+// answer or what a catch received.
+function showReminderError(source) {
+    showNotificationPopup(window.apiErrorMessage(source, window.t?.('ui.alerts.save_error') || 'Save error'), 'error');
+}
+
 /**
  * Save a reminder via API
  */
@@ -301,9 +307,7 @@ function saveReminder() {
     }
 
     if (!dateInput || !dateInput.value) {
-        if (typeof showNotification === 'function') {
-            showNotification(window.t?.('reminder.modal.select_date') || 'Please select a date and time', 'warning');
-        }
+        window.poznoteShowToast(window.t?.('reminder.modal.select_date') || 'Please select a date and time', { variant: 'warning' });
         return;
     }
 
@@ -311,9 +315,7 @@ function saveReminder() {
     const now = new Date();
 
     if (localDate <= now) {
-        if (typeof showNotification === 'function') {
-            showNotification(window.t?.('reminder.modal.past_time') || 'Please select a future time', 'warning');
-        }
+        window.poznoteShowToast(window.t?.('reminder.modal.past_time') || 'Please select a future time', { variant: 'warning' });
         return;
     }
 
@@ -342,23 +344,14 @@ function saveReminder() {
         if (data.success) {
             updateReminderButton(noteId, data.reminder_at || utcIso);
             closeReminderModal();
-            if (typeof showNotification === 'function') {
-                showNotification(
-                    (window.t?.('reminder.set_success') || 'Reminder set for') + ' ' + formatReminderDateTime(localDate),
-                    'success'
-                );
-            }
+            window.poznoteShowToast((window.t?.('reminder.set_success') || 'Reminder set for') + ' ' + formatReminderDateTime(localDate));
         } else {
-            if (typeof showNotification === 'function') {
-                showNotification(data.error || 'Failed to set reminder', 'error');
-            }
+            showReminderError(data);
         }
     })
     .catch(e => {
         console.error('Reminder API error:', e);
-        if (typeof showNotification === 'function') {
-            showNotification('Failed to set reminder', 'error');
-        }
+        showReminderError(e);
     });
 }
 
@@ -380,15 +373,15 @@ function removeReminder() {
         if (data.success) {
             updateReminderButton(noteId, null);
             closeReminderModal();
-            if (typeof showNotification === 'function') {
-                showNotification(
-                    window.t?.('reminder.removed') || 'Reminder removed',
-                    'success'
-                );
-            }
+            window.poznoteShowToast(window.t?.('reminder.removed') || 'Reminder removed');
+        } else {
+            showReminderError(data);
         }
     })
-    .catch(e => console.error('Remove reminder error:', e));
+    .catch(e => {
+        console.error('Remove reminder error:', e);
+        showReminderError(e);
+    });
 }
 
 /**

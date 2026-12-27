@@ -44,10 +44,6 @@
     padding-right: calc(12px + var(--search-date-room, 36px));
 }
 
-.searchbar-has-date-toggle.searchbar-has-clear .searchbar-input {
-    padding-right: 88px;
-}
-
 .searchbar-input:disabled {
     background-color: var(--pz-surface-hover);
     color: var(--pz-text-subtle);
@@ -127,50 +123,6 @@
 
 .searchbar-type-btn i::before {
     color: inherit;
-}
-
-.searchbar-icon {
-    position: absolute;
-    left: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--pz-text-muted);
-    font-size: 1.2em;
-    pointer-events: none;
-}
-
-/* Icon box for search inside left column */
-
-.searchbar-icon {
-    position: absolute;
-    left: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 2;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--pz-text-muted);
-    font-size: 16px;
-    width: 20px;
-    height: 20px;
-}
-
-.searchbar-icon {
-    position: absolute;
-    left: 14px;
-    right: auto;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--pz-text-subtle);
-    /* allow clicks on the icon so JS listeners can attach */
-    pointer-events: auto;
-    z-index: 2;
-    font-size: 1.05em;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
 }
 
 /* Highlight a tag when it matches an active tag search */

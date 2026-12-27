@@ -219,10 +219,6 @@ html.focus-mode .pz-edge-focus-btn [class*="lucide-"] {
     color: var(--pz-text);
 }
 
-.page-more-menu-state {
-    color: var(--pz-text-muted);
-}
-
 /* The view menu (#markdownViewMenu): the view the note is in, and a rule
    before the way to the setting that picks the views listed */
 .page-more-menu-item[aria-checked="true"],
@@ -301,36 +297,15 @@ html.focus-mode .pz-edge-focus-btn [class*="lucide-"] {
     background: var(--pz-border);
 }
 
-/* Last line of the view menu: a right-click on the button switches it to
-   stepping through the views (js/ui-customization-panel.js). As wide as the
-   entries, never wider: the sentence wraps instead of stretching the menu. */
-.page-more-menu-hint {
-    width: 0;
-    min-width: 100%;
-    box-sizing: border-box;
-    padding: 6px 14px 4px;
-    color: var(--pz-text-muted);
-    font-size: 12px;
-    line-height: 1.35;
-    text-align: center;
-    white-space: normal;
-}
-
 /* No right click under a finger. The separator goes with the hint when it
    has nothing left to separate (no settings entry on another account).
    "Toggle on click" of the view menu goes too: the only way back to the
    menu is the button's right-click menu, so a phone would be stuck. */
 @media (pointer: coarse) {
-    .page-more-menu-hint,
-    .page-more-menu-separator:has(+ .page-more-menu-hint),
     #markdownViewMenuCycle,
     .page-more-menu-separator:has(+ #markdownViewMenuCycle) {
         display: none;
     }
-}
-
-.page-more-menu-state:not(:empty)::before {
-    content: ': ';
 }
 
 /* A width slider (#edgeMenuNoteWidth, js/note-width-toggle.js;

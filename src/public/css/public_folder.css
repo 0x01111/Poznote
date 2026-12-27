@@ -349,7 +349,6 @@ html[data-theme='dark'] .public-folder-body {
     --text-color: var(--pz-text);
     --link-color: #6db3f2;
     --border-color: var(--pz-border);
-    --sidebar-bg: var(--pz-sidebar-bg, var(--pz-bg));
     --panel-bg: var(--pz-surface);
     --muted-color: var(--pz-text-muted);
     --hover-bg: rgba(var(--pz-highlight-rgb), 0.06);
@@ -360,7 +359,6 @@ html[data-theme='light'] .public-folder-body {
     --text-color: #333;
     --link-color: rgb(49, 130, 206);
     --border-color: #ddd;
-    --sidebar-bg: #f7f8fa;
     --panel-bg: #ffffff;
     --muted-color: #6b7280;
     --hover-bg: rgba(var(--pz-shadow-rgb), 0.04);
@@ -767,24 +765,6 @@ html[data-theme='dark'] .kanban-public-card {
     color: var(--muted-color);
 }
 
-.note-item {
-    background: var(--note-bg);
-    border: 1px solid var(--border-color);
-    border-radius: var(--pz-radius-lg);
-    padding: 20px;
-    transition: box-shadow 0.2s;
-}
-
-.note-item:hover {
-    box-shadow: 0 4px 12px rgba(var(--pz-shadow-rgb), 0.1);
-}
-
-.note-item h2 {
-    margin: 0 0 10px 0;
-    color: var(--text-color);
-    font-size: 1.5rem;
-}
-
 .empty-folder {
     text-align: center;
     padding: 60px 20px;
@@ -824,7 +804,6 @@ html[data-theme='dark'] {
     --text-color: var(--pz-text);
     --text-muted: var(--pz-text-muted);
     --border-color: var(--pz-border);
-    --primary-color: var(--pz-accent-text);
     --button-bg: var(--pz-surface);
     --button-hover-bg: var(--pz-surface-hover);
     --tag-bg: var(--pz-surface);
@@ -835,37 +814,9 @@ html[data-theme='light'] {
     --text-color: #333;
     --text-muted: #666;
     --border-color: #ddd;
-    --primary-color: #007bff;
     --button-bg: #f5f5f5;
     --button-hover-bg: #e0e0e0;
     --tag-bg: #f0f0f0;
-}
-
-/* Task list styling for public folder */
-.note-item .task-list-container {
-    margin: 10px 0;
-}
-
-.note-item .task-item {
-    padding: 8px 0;
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-}
-
-.note-item .task-item.completed .task-text {
-    text-decoration: line-through;
-    opacity: 0.6;
-}
-
-/* Priority (#1730, css/components/task-priority.css) */
-.note-item .task-item:is(.priority-high, .priority-medium, .priority-low) .task-text {
-    color: var(--pz-task-priority);
-}
-
-.note-item .task-text {
-    flex: 1;
-    color: var(--text-color);
 }
 
 /* Responsive design */
@@ -879,14 +830,6 @@ html[data-theme='light'] {
 
     .public-folder-body h1 i {
         font-size: 1.05rem;
-    }
-
-    .note-item {
-        padding: 15px;
-    }
-
-    .note-item h2 {
-        font-size: 1.25rem;
     }
 
     .public-folder-group-title,

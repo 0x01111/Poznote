@@ -350,13 +350,8 @@
 
     // Make functions globally available
     window.toggleTheme = toggleTheme;
-    window.getCurrentTheme = function () {
-        var mode = getCurrentThemeMode();
-        return getEffectiveTheme(getForcedTheme() || resolveTheme(mode));
-    };
     window.getCurrentThemeMode = getCurrentThemeMode;
     window.applyTheme = applyTheme;
-    window.getPoznoteThemes = getThemes;
 
     // ---------------------------------------------------------------------
     // The menu of the rail button.

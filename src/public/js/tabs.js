@@ -2638,7 +2638,6 @@
                 // General hiding logic - if open, hide. Else reset to default.
                 // This covers:
                 // - Sidebar menu items (.note-actions-menu-item)
-                // - Sidebar icon buttons (.note-actions-item)
                 // - Toolbar icon buttons (.toolbar-btn)
                 // - Toolbar menu items (.dropdown-item)
                 el.style.display = isOpen ? 'none' : '';

@@ -28,9 +28,7 @@ function applyIndexIconScale(scale) {
     // Boxes that hold a glyph grow with it but never shrink below their base size
     const grow = Math.max(1, s);
     styleTag.innerHTML = `
-        /* Sidebar: howto / home / settings / create */
-        .sidebar-howto i,
-        .sidebar-howto [class*="lucide-"],
+        /* Sidebar: notifications / folders / create */
         .sidebar-folder-toggle i,
         .sidebar-folder-toggle [class*="lucide-"],
         .sidebar-plus i,
@@ -78,13 +76,11 @@ function applyIndexIconScale(scale) {
            view options menu. The boxes only widen: a taller one would make
            the row jump when the toggle appears on hover. */
         #left_col .folder-actions-toggle [class*="lucide-"],
-        #left_col .note-actions-toggle [class*="lucide-"],
-        #left_col .note-actions-item [class*="lucide-"] {
+        #left_col .note-actions-toggle [class*="lucide-"] {
             font-size: ${0.85 * s}em !important;
         }
         #left_col .folder-actions-toggle,
-        #left_col .note-actions-toggle,
-        #left_col .note-actions-item {
+        #left_col .note-actions-toggle {
             width: ${22 * grow}px !important;
         }
         #left_col .notes-list-actions .folder-actions-toggle {
@@ -128,9 +124,6 @@ function applyIndexIconScale(scale) {
         }
         .searchbar-has-date-toggle .searchbar-clear {
             right: ${32 + 16 * s}px !important;
-        }
-        .searchbar-has-date-toggle.searchbar-has-clear .searchbar-input {
-            padding-right: ${56 + 32 * s}px !important;
         }
 
         /* Sidebar header: notifications bell. css/sidebar.css sizes it through

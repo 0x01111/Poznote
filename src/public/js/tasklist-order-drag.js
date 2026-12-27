@@ -196,98 +196,10 @@ window.toggleTask = toggleTask;
 window.editTask = editTask;
 window.deleteTask = deleteTask;
 window.getTaskListData = getTaskListData;
-window.toggleImportant = toggleImportant;
 window.setTaskPriority = setTaskPriority;
 window.openTaskPriorityMenu = openTaskPriorityMenu;
-window.toggleTaskInsertOrder = toggleTaskInsertOrder;
 window.clearCompletedTasks = clearCompletedTasks;
 window.openMoveTaskModal = openMoveTaskModal;
-
-// Toggle the task insert order preference (top vs bottom)
-function toggleTaskInsertOrder() {
-    // Get current order from database
-    fetch('/api/v1/settings/tasklist_insert_order', {
-        method: 'GET',
-        credentials: 'same-origin'
-    })
-        .then(r => r.json())
-        .then(data => {
-            const currentOrder = (data && data.success && data.value) ? data.value : 'bottom';
-            const newOrder = currentOrder === 'top' ? 'bottom' : 'top';
-            
-            // Save new order to database
-            return fetch('/api/v1/settings/tasklist_insert_order', {
-                method: 'PUT',
-                credentials: 'same-origin',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ value: newOrder })
-            })
-                .then(r => r.json())
-                .then(() => {
-                    // Keep the cached preference used by addTask() in sync
-                    cachedTasklistInsertOrder = newOrder;
-                    placeAllTaskAddRows();
-
-                    // Update button appearance
-                    updateTaskInsertOrderButton(newOrder);
-                    
-                    // Show a brief notification
-                    const message = newOrder === 'top' 
-                        ? (window.t ? window.t('tasklist.add_to_top', null, 'Add new tasks at the top') : 'Add new tasks at the top')
-                        : (window.t ? window.t('tasklist.add_to_bottom', null, 'Add new tasks at the bottom') : 'Add new tasks at the bottom');
-                    
-                    // Use existing notification system if available
-                    if (typeof window.showTemporaryNotification === 'function') {
-                        window.showTemporaryNotification(message, 2000);
-                    }
-                });
-        })
-        .catch(err => {
-            console.error('Error toggling task order:', err);
-        });
-}
-
-// Update the task insert order button appearance
-function updateTaskInsertOrderButton(orderValue) {
-    const btn = document.querySelector('.btn-task-order');
-    if (!btn) return;
-    
-    // If orderValue is provided, use it; otherwise fetch from database
-    if (orderValue) {
-        applyOrderToButton(orderValue);
-    } else {
-        fetch('/api/v1/settings/tasklist_insert_order', {
-            method: 'GET',
-            credentials: 'same-origin'
-        })
-            .then(r => r.json())
-            .then(data => {
-                const currentOrder = (data && data.success && data.value) ? data.value : 'bottom';
-                applyOrderToButton(currentOrder);
-            })
-            .catch(() => {
-                applyOrderToButton('bottom'); // fallback to default
-            });
-    }
-    
-    function applyOrderToButton(currentOrder) {
-        const icon = btn.querySelector('i');
-        
-        if (currentOrder === 'top') {
-            btn.classList.add('active');
-            if (icon) {
-                icon.className = 'lucide-arrow-up';
-            }
-            btn.title = window.t ? window.t('tasklist.add_to_top', null, 'Add new tasks at the top') : 'Add new tasks at the top';
-        } else {
-            btn.classList.remove('active');
-            if (icon) {
-                icon.className = 'lucide-arrow-down';
-            }
-            btn.title = window.t ? window.t('tasklist.add_to_bottom', null, 'Add new tasks at the bottom') : 'Add new tasks at the bottom';
-        }
-    }
-}
 
 // HTML5 desktop drag event handlers (extracted from enableDragAndDrop)
 function attachDesktopDragHandlers(tasksList, noteId) {
@@ -621,17 +533,11 @@ document.addEventListener('poznote:i18n:loaded', function() {
         input.setAttribute('aria-label', input.placeholder);
     });
     
-    // Update task insert order button
-    updateTaskInsertOrderButton();
-
     // Prime the cached insert-order preference used by addTask()
     refreshCachedTasklistInsertOrder();
 });
 
-// Initialize task insert order button on page load
 document.addEventListener('DOMContentLoaded', function() {
-    updateTaskInsertOrderButton();
-
     // Prime the cached insert-order preference used by addTask()
     refreshCachedTasklistInsertOrder();
 });

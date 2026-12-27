@@ -20,9 +20,6 @@
  * the others, oldest first.
  */
 
-/** The four reasons, most important first. */
-const POZNOTE_OFFLINE_REASONS = ['note', 'folder', 'favorite', 'recent'];
-
 /**
  * Types the offline page can show and edit. The other types stay online only.
  */

@@ -496,68 +496,6 @@ function downloadFolder(folderId, folderName) {
     }, 100);
 }
 
-// Workspace management (creation/deletion)
-function showNewWorkspacePrompt() {
-    var name = prompt('Nom du nouveau workspace:');
-    if (!name) return;
-
-    // Validate allowed characters
-    if (!/^[\p{L}0-9 _-]+$/u.test(name)) {
-        showNotificationPopup('Invalid workspace name: use letters, numbers, spaces, hyphens or underscores', 'error');
-        return;
-    }
-
-    fetch('/api/v1/workspaces', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ name: name }),
-        credentials: 'same-origin'
-    })
-        .then(window.readApiJson)
-        .then(function (res) {
-            if (res.success) {
-                var sel = document.getElementById('workspaceSelector');
-                if (sel) {
-                    var exists = false;
-                    for (var i = 0; i < sel.options.length; i++) {
-                        if (sel.options[i].value === name) {
-                            exists = true;
-                            break;
-                        }
-                    }
-                    if (!exists) {
-                        var option = document.createElement('option');
-                        option.value = name;
-                        option.textContent = name;
-                        sel.appendChild(option);
-                    }
-                    sel.value = name;
-                    selectedWorkspace = name;
-                    // Save to database
-                    if (typeof saveLastOpenedWorkspace === 'function') {
-                        saveLastOpenedWorkspace(name);
-                    }
-
-                    refreshLeftColumnForWorkspace(name);
-                    // Workspace created and selected - no notification needed
-                } else {
-                    // Fallback: reload the page
-                    var url = new URL(window.location.href);
-                    url.searchParams.set('workspace', name);
-                    window.location.href = url.toString();
-                }
-            } else {
-                showNotificationPopup(
-                    (window.t ? window.t('workspaces.alerts.error_prefix', { error: window.apiErrorMessage(res, window.t('workspaces.alerts.unknown_error', {}, 'Unknown error')) }, 'Error: {{error}}') : ('Error: ' + window.apiErrorMessage(res, 'Unknown error'))),
-                    'error'
-                );
-            }
-        })
-        .catch(function (err) {
-            showNotificationPopup(window.apiErrorMessage(err, 'The workspace could not be created'), 'error');
-        });
-}
-
 function createFolder() {
     newFolder();
 }

@@ -815,14 +815,6 @@ function listActiveWorkspaceShares(): array {
 }
 
 /**
- * True when the owner shares the named workspace with the grantee and both
- * accounts are active.
- */
-function isWorkspaceSharedWithUser(int $ownerUserId, string $workspaceName, int $granteeUserId): bool {
-    return getWorkspaceSharePermission($ownerUserId, $workspaceName, $granteeUserId) !== null;
-}
-
-/**
  * What the grantee may do in the named workspace of the owner: 'write', 'read',
  * or null when it is not shared with them or either account is inactive.
  */
@@ -2252,23 +2244,9 @@ function getPushVapidPrivateKey(): ?string {
 }
 
 /**
- * True when the webhook subscribes to at least one event about the primary
- * account's own content (reminder.* / note.*). User webhooks are managed from
- * that account's settings page, instance webhooks from the admin page; a
- * legacy webhook mixing both kinds of events shows up on both pages.
- */
-function isUserWebhook(array $webhook): bool {
-    foreach (array_map('trim', explode(',', (string)($webhook['events'] ?? ''))) as $event) {
-        if (strpos($event, 'reminder.') === 0 || strpos($event, 'note.') === 0) {
-            return true;
-        }
-    }
-    return false;
-}
-
-/**
- * isUserWebhook counterpart: true when the webhook subscribes to at least one
- * instance-level event (anything that is not reminder.* / note.*).
+ * True when the webhook subscribes to at least one instance-level event
+ * (anything that is not reminder.* / note.*, the events about one account's
+ * own content). Instance webhooks are managed from the admin page.
  */
 function isInstanceWebhook(array $webhook): bool {
     foreach (array_map('trim', explode(',', (string)($webhook['events'] ?? ''))) as $event) {

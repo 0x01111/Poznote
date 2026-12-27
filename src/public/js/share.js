@@ -2,93 +2,11 @@
 // Share / Export menu functionality
 // ===========================
 
-// Constants
-const MENU_Z_INDEX = 20000;
-const MENU_SPACING = 8;
-const MIN_VIEWPORT_MARGIN = 8;
 
-// State management
-let currentShareMenuNoteId = null;
-let isShareMenuOpen = false;
-
-function getSelectedShareAccessMode(fallbackMode) {
-    const selectedOption = document.querySelector('input[name="shareTaskAccessMode"]:checked');
-    if (!selectedOption) {
-        return ['read_only', 'check_only', 'full'].includes(fallbackMode) ? fallbackMode : 'full';
-    }
-
-    const accessMode = selectedOption.value;
-    return ['read_only', 'check_only', 'full'].includes(accessMode) ? accessMode : 'full';
-}
 
 // ===========================
 // Helper Functions
 // ===========================
-
-/**
- * Clear all inline positioning styles from a menu element
- * @param {HTMLElement} element - The menu element to clean
- */
-function clearMenuPositioning(element) {
-    const propertiesToClear = [
-        'position', 'left', 'right', 'top', 'bottom',
-        'transform', 'margin-top', 'z-index', 'box-shadow'
-    ];
-    
-    propertiesToClear.forEach(prop => {
-        try {
-            element.style.removeProperty(prop);
-        } catch (e) {
-            // Ignore removal errors
-            console.debug('share: clearMenuPositioning() failed:', e);
-        }
-    });
-    element.style.visibility = '';
-}
-
-/**
- * Position a menu relative to a button using fixed positioning
- * @param {HTMLElement} menu - The menu to position
- * @param {HTMLElement} button - The button that triggered the menu
- */
-function positionMenuNearButton(menu, button) {
-    const rect = button.getBoundingClientRect();
-    
-    // Make menu invisible but displayed to measure height
-    menu.style.visibility = 'hidden';
-    menu.style.display = 'block';
-    
-    // Clear any previous positioning
-    clearMenuPositioning(menu);
-    
-    // Apply fixed positioning with important priority to override CSS
-    menu.style.setProperty('position', 'fixed', 'important');
-    
-    // Center horizontally on the button
-    const centerX = rect.left + rect.width / 2;
-    menu.style.setProperty('left', centerX + 'px', 'important');
-    menu.style.setProperty('transform', 'translateX(-50%)', 'important');
-    menu.style.setProperty('margin-top', '0', 'important');
-    menu.style.setProperty('z-index', MENU_Z_INDEX.toString(), 'important');
-    menu.style.setProperty('box-shadow', '0 8px 24px rgba(0,0,0,0.18)', 'important');
-    
-    // Compute available space and place above by default
-    const menuHeight = menu.getBoundingClientRect().height || menu.offsetHeight || 0;
-    const spaceAbove = rect.top;
-    const spaceBelow = window.innerHeight - rect.bottom;
-    let topPos = rect.top - menuHeight - MENU_SPACING;
-    
-    // If not enough space above, place below instead
-    if (topPos < MIN_VIEWPORT_MARGIN && spaceBelow > spaceAbove) {
-        topPos = rect.bottom + MENU_SPACING;
-    }
-    
-    menu.style.setProperty('top', Math.max(MIN_VIEWPORT_MARGIN, topPos) + 'px', 'important');
-    menu.style.setProperty('bottom', 'auto', 'important');
-    
-    // Restore visibility
-    menu.style.visibility = '';
-}
 
 /**
  * Rewire what lives in #left_col after its innerHTML was swapped for a fresh
@@ -224,100 +142,9 @@ function refreshNotesListAfterFolderAction(folderIdToOpen, options) {
         });
 }
 
-/**
- * Update the shared notes count in the sidebar
- * @param {number} delta - The change in count (positive or negative)
- */
-function updateSharedCount(delta) {
-    const countEl = document.getElementById('count-shared');
-    if (countEl) {
-        const currentCount = parseInt(countEl.textContent.trim(), 10) || 0;
-        const newCount = Math.max(0, currentCount + delta);
-        countEl.textContent = newCount.toString();
-    }
-}
-
 // ===========================
 // Share Menu Functions
 // ===========================
-
-/**
- * Toggle the share menu for a note
- * @param {Event} event - The click event
- * @param {string} noteId - The note ID
- * @param {string} filename - The note filename (unused but kept for compatibility)
- * @param {string} titleJson - The note title JSON (unused but kept for compatibility)
- */
-function toggleShareMenu(event, noteId, filename, titleJson) {
-    if (event) event.stopPropagation();
-    currentShareMenuNoteId = noteId;
-
-    // Close other menus
-    if (typeof closeSettingsMenus === 'function') closeSettingsMenus();
-
-    // Find the menu elements specific to this note
-    const desktop = document.getElementById('shareMenu-' + noteId);
-    const mobile = document.getElementById('shareMenuMobile-' + noteId);
-    const activeMenu = desktop || mobile;
-
-    if (!activeMenu) return;
-
-    // Toggle off if already open for this note
-    if (isShareMenuOpen && currentShareMenuNoteId === noteId) {
-        closeShareMenu();
-        return;
-    }
-
-    // Close any other share menus first
-    const allMenus = document.querySelectorAll('.share-menu');
-    allMenus.forEach(menu => {
-        menu.style.display = 'none';
-        clearMenuPositioning(menu);
-    });
-
-    // Show the active menu
-    activeMenu.style.display = 'block';
-
-    // Position the menu if it's in a mobile container
-    try {
-        let triggerBtn = null;
-        if (event && event.target) {
-            triggerBtn = event.target.closest('[data-note-id]');
-        }
-        if (!triggerBtn) {
-            triggerBtn = document.querySelector('[data-note-id="' + noteId + '"]');
-        }
-
-        const isMobileDropdown = triggerBtn && 
-            triggerBtn.closest('.share-dropdown') && 
-            triggerBtn.closest('.share-dropdown').classList.contains('mobile');
-
-        if (isMobileDropdown && triggerBtn) {
-            positionMenuNearButton(activeMenu, triggerBtn);
-        } else {
-            // Desktop: ensure menu is positioned by CSS
-            clearMenuPositioning(activeMenu);
-        }
-    } catch (error) {
-        console.error('Error positioning share menu:', error);
-    }
-
-    isShareMenuOpen = true;
-    currentShareMenuNoteId = noteId;
-}
-
-/**
- * Close all share menus
- */
-function closeShareMenu() {
-    const allMenus = document.querySelectorAll('.share-menu');
-    allMenus.forEach(menu => {
-        menu.style.display = 'none';
-        clearMenuPositioning(menu);
-    });
-    isShareMenuOpen = false;
-    currentShareMenuNoteId = null;
-}
 
 /**
  * Create a public share link for a note
@@ -327,43 +154,8 @@ async function createPublicShare(noteId) {
     if (!noteId) return;
 
     try {
-        // Gather optional parameters from modal inputs
-        let customToken = '';
-        try {
-            const tokenInput = document.getElementById('shareCustomToken');
-            if (tokenInput && tokenInput.value) {
-                customToken = tokenInput.value.trim();
-            }
-        } catch (error) {
-            console.error('Error reading custom token:', error);
-        }
-
-        let indexable = 0;
-        try {
-            const indexableCheckbox = document.getElementById('shareIndexable');
-            if (indexableCheckbox && indexableCheckbox.checked) {
-                indexable = 1;
-            }
-        } catch (error) {
-            console.error('Error reading indexable setting:', error);
-        }
-
-        let password = '';
-        try {
-            const passwordInput = document.getElementById('sharePassword');
-            if (passwordInput && passwordInput.value) {
-                password = passwordInput.value.trim();
-            }
-        } catch (error) {
-            console.error('Error reading password:', error);
-        }
-
-        // Build request body
         const theme = (window.__poznoteUserStorage || localStorage).getItem('poznote-theme') || 'light';
-        const requestBody = { theme: theme, indexable: indexable };
-        requestBody.access_mode = getSelectedShareAccessMode('full');
-        if (customToken) requestBody.custom_token = customToken;
-        if (password) requestBody.password = password;
+        const requestBody = { theme: theme, indexable: 0, access_mode: 'full' };
 
         // Make API request
         const response = await fetch('/api/v1/notes/' + noteId + '/share', {
@@ -399,7 +191,6 @@ async function createPublicShare(noteId) {
         // Handle successful response
         if (data && data.url) {
             markShareIconShared(noteId, true);
-            updateSharedCount(1);
 
             closeModal('shareModal');
             openPublicShareModal(noteId);
@@ -600,9 +391,6 @@ async function openPublicShareModal(noteId, sourceEl) {
                     // A shared folder holding the note can still expose it
                     getPublicShare(noteId).then(function (info) {
                         markShareIconShared(noteId, !!info.sharedViaFolder);
-                        if (!info.sharedViaFolder) {
-                            updateSharedCount(-1);
-                        }
                     });
                 },
                 onToggled: function () {}
@@ -788,86 +576,6 @@ function markShareIconShared(noteId, shared) {
 // Actions Menu Functions
 // ===========================
 
-let currentActionsMenuNoteId = null;
-let isActionsMenuOpen = false;
-
-/**
- * Toggle the actions menu for a note
- * @param {Event} event - The click event
- * @param {string} noteId - The note ID
- * @param {string} filename - The note filename (unused but kept for compatibility)
- * @param {string} titleJson - The note title JSON (unused but kept for compatibility)
- */
-function toggleActionsMenu(event, noteId, filename, titleJson) {
-    if (event) event.stopPropagation();
-    currentActionsMenuNoteId = noteId;
-
-    // Close other menus
-    if (typeof closeSettingsMenus === 'function') closeSettingsMenus();
-    if (typeof closeShareMenu === 'function') closeShareMenu();
-
-    // Find the menu elements specific to this note
-    const desktop = document.getElementById('actionsMenu-' + noteId);
-    const mobile = document.getElementById('actionsMenuMobile-' + noteId);
-    const activeMenu = desktop || mobile;
-
-    if (!activeMenu) return;
-
-    // Toggle off if already open for this note
-    if (isActionsMenuOpen && currentActionsMenuNoteId === noteId) {
-        closeActionsMenu();
-        return;
-    }
-
-    // Close any other actions menus first
-    const allMenus = document.querySelectorAll('.actions-menu');
-    allMenus.forEach(menu => {
-        menu.style.display = 'none';
-        clearMenuPositioning(menu);
-    });
-
-    // Show the active menu
-    activeMenu.style.display = 'block';
-
-    // Position the menu if it's in a mobile container
-    try {
-        let triggerBtn = null;
-        if (event && event.target) {
-            triggerBtn = event.target.closest('.btn-actions');
-        }
-        if (!triggerBtn) {
-            triggerBtn = document.querySelector('.btn-actions');
-        }
-
-        const isMobileDropdown = triggerBtn && 
-            triggerBtn.closest('.actions-dropdown') && 
-            triggerBtn.closest('.actions-dropdown').classList.contains('mobile');
-
-        if (isMobileDropdown && triggerBtn) {
-            positionMenuNearButton(activeMenu, triggerBtn);
-        } else {
-            // Desktop: ensure menu is positioned by CSS
-            clearMenuPositioning(activeMenu);
-        }
-    } catch (error) {
-        console.error('Error positioning actions menu:', error);
-    }
-
-    isActionsMenuOpen = true;
-}
-
-/**
- * Close all actions menus
- */
-function closeActionsMenu() {
-    const allMenus = document.querySelectorAll('.actions-menu');
-    allMenus.forEach(menu => {
-        menu.style.display = 'none';
-        clearMenuPositioning(menu);
-    });
-    isActionsMenuOpen = false;
-    currentActionsMenuNoteId = null;
-}
 
 // ===========================
 // Folder Sharing Functions
@@ -881,42 +589,8 @@ async function createPublicFolderShare(folderId) {
     if (!folderId) return;
 
     try {
-        // Gather optional parameters from modal inputs
-        let customToken = '';
-        try {
-            const tokenInput = document.getElementById('shareFolderCustomToken');
-            if (tokenInput && tokenInput.value) {
-                customToken = tokenInput.value.trim();
-            }
-        } catch (error) {
-            console.error('Error reading folder custom token:', error);
-        }
-
-        let indexable = 0;
-        try {
-            const indexableCheckbox = document.getElementById('shareFolderIndexable');
-            if (indexableCheckbox && indexableCheckbox.checked) {
-                indexable = 1;
-            }
-        } catch (error) {
-            console.error('Error reading folder indexable setting:', error);
-        }
-
-        let password = '';
-        try {
-            const passwordInput = document.getElementById('shareFolderPassword');
-            if (passwordInput && passwordInput.value) {
-                password = passwordInput.value.trim();
-            }
-        } catch (error) {
-            console.error('Error reading folder password:', error);
-        }
-
-        // Build request body
         const theme = (window.__poznoteUserStorage || localStorage).getItem('poznote-theme') || 'light';
-        const requestBody = { theme: theme, indexable: indexable };
-        if (customToken) requestBody.custom_token = customToken;
-        if (password) requestBody.password = password;
+        const requestBody = { theme: theme, indexable: 0 };
 
         // Make API request
         const response = await fetch('/api/v1/folders/' + folderId + '/share', {
@@ -949,10 +623,6 @@ async function createPublicFolderShare(folderId) {
         }
 
         if (data && data.url) {
-            if (data.shared_notes_count && data.shared_notes_count > 0) {
-                updateSharedCount(data.shared_notes_count);
-            }
-
             if (typeof closeFolderActionsMenu === 'function') {
                 closeFolderActionsMenu(folderId);
             }
@@ -1119,38 +789,13 @@ function showFolderShareModal(options) {
 // Global API Exports
 // ===========================
 
-// Share menu functions
-window.toggleShareMenu = toggleShareMenu;
-window.closeShareMenu = closeShareMenu;
 window.createPublicShare = createPublicShare;
 window.getPublicShare = getPublicShare;
 window.openPublicShareModal = openPublicShareModal;
 window.markShareIconShared = markShareIconShared;
-
-// Actions menu functions
-window.toggleActionsMenu = toggleActionsMenu;
-window.closeActionsMenu = closeActionsMenu;
 
 // Folder sharing functions
 window.createPublicFolderShare = createPublicFolderShare;
 window.getPublicFolderShare = getPublicFolderShare;
 window.openPublicFolderShareModal = openPublicFolderShareModal;
 window.showFolderShareModal = showFolderShareModal;
-
-// ===========================
-// Event Listeners
-// ===========================
-
-// Close share menu when clicking outside
-document.addEventListener('click', function (event) {
-    if (!event.target.closest('.share-dropdown')) {
-        closeShareMenu();
-    }
-});
-
-// Close actions menu when clicking outside
-document.addEventListener('click', function (event) {
-    if (!event.target.closest('.actions-dropdown')) {
-        closeActionsMenu();
-    }
-});

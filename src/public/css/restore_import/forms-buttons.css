@@ -33,22 +33,6 @@
     color: var(--pz-text);
 }
 
-/* Form file input */
-.form-file-input {
-    width: 100%;
-    padding: 0.5rem;
-    border: 2px dashed var(--pz-border-strong);
-    border-radius: var(--pz-radius-lg);
-    background: var(--pz-surface);
-    transition: all 0.3s ease;
-    cursor: pointer;
-}
-
-.form-file-input:hover {
-    border-color: var(--pz-accent-text);
-    background: color-mix(in srgb, var(--pz-accent) 5%, var(--pz-bg));
-}
-
 /* Form select styled */
 .form-select-styled {
     width: 100%;
@@ -71,41 +55,9 @@
     display: block;
     margin-top: 6px;
     font-size: 13px;
-}
-
-.form-text-block {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-size: 0.875rem;
-}
-
-.form-text-danger {
-    color: var(--pz-danger-text);
-    font-weight: var(--pz-weight-medium);
-}
-
-.form-text-info {
-    color: #17a2b8;
-}
-
-.form-text-muted-block {
-    display: block;
-    color: var(--pz-text-muted);
-    margin-bottom: 0.5rem;
-    line-height: 1.5;
-}
-
-/* Form group with spacing */
-.form-group-spaced {
-    margin-bottom: 1.25rem;
 }.btn {
     margin-right: 0;
     margin-bottom: 0;
-}
-
-/* Button with top margin */
-.btn-with-margin-top {
-    margin-top: 1rem;
 }
 
 /* Import notes form (?part=import): destination side by side, then a drop

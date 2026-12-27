@@ -493,7 +493,6 @@ function showNoteCreationLoading(triggerElement) {
     }
 
     var trigger = triggerElement || window.noteCreationTriggerElement || window.noteCreationLoadingTrigger || null;
-    window.isNoteCreationLoading = true;
 
     if (document.body) {
         document.body.classList.add('note-creation-is-loading');
@@ -509,7 +508,6 @@ function showNoteCreationLoading(triggerElement) {
 }
 
 function hideNoteCreationLoading() {
-    window.isNoteCreationLoading = false;
     clearPendingNoteCreationLoading();
 
     if (document.body) {
@@ -519,11 +517,6 @@ function hideNoteCreationLoading() {
     var modal = document.getElementById('note-creation-loading-modal');
     if (modal && modal.parentNode) {
         modal.parentNode.removeChild(modal);
-    }
-
-    var overlay = document.getElementById('note-creation-loading-overlay');
-    if (overlay && overlay.parentNode) {
-        overlay.parentNode.removeChild(overlay);
     }
 
     var rightCol = document.getElementById('right_col');
@@ -548,7 +541,6 @@ window.hideNoteCreationLoading = hideNoteCreationLoading;
             return;
         }
 
-        window.isNoteCreationLoading = true;
         if (document.body) {
             document.body.classList.add('note-creation-is-loading');
         }
@@ -595,10 +587,6 @@ if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', consumePendingCreatedNoteOpenOnLoad);
 } else {
     consumePendingCreatedNoteOpenOnLoad();
-}
-
-function startDownload() {
-    window.location = 'api_export_entries.php';
 }
 
 // The star of the note toolbar, for one note or for all of them (no id)
@@ -797,10 +785,6 @@ function duplicateNote(noteId) {
                     window.setNeedsAutoPush(true);
                 }
                 
-                // Update shared count if note was auto-shared
-                if (data.share_delta && typeof updateSharedCount === 'function') {
-                    updateSharedCount(data.share_delta);
-                }
                 // Stay on the current note and where the tree was scrolled:
                 // the copy lands next to the original (#1536)
                 var sourceLink = findTreeRow({ type: 'note', id: noteId });

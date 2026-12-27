@@ -403,9 +403,6 @@ class ModalAlert {
 // Create global instance
 window.modalAlert = new ModalAlert();
 
-// Override native alert and confirm
-window.nativeAlert = window.alert;
-window.nativeConfirm = window.confirm;
 
 window.alert = function(message) {
     return window.modalAlert.alert(message, 'info');
@@ -415,25 +412,9 @@ window.alert = function(message) {
 // a Promise (always truthy), which would break all synchronous if(confirm(...)) callers.
 // Use window.modalAlert.confirm(message).then(...) for async confirmations.
 
-// Convenience functions
-window.showWarning = function(message, title = null) {
-    if (title === null) title = tr('common.warning', {}, 'Warning');
-    return window.modalAlert.alert(message, 'warning', title);
-};
-
 window.showError = function(message, title = null) {
     if (title === null) title = tr('common.error', {}, 'Error');
     return window.modalAlert.alert(message, 'error', title);
-};
-
-window.showSuccess = function(message, title = null) {
-    if (title === null) title = tr('common.success', {}, 'Success');
-    return window.modalAlert.alert(message, 'success', title);
-};
-
-window.showInfo = function(message, title = null) {
-    if (title === null) title = tr('common.information', {}, 'Information');
-    return window.modalAlert.alert(message, 'info', title);
 };
 
 // Special function for cursor warnings

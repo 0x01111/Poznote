@@ -729,8 +729,6 @@
         }
     }
 
-    window.poznoteSetupAudioPlayers = setup;
-
     /**
      * Players that arrive after the page does: the journal fetches its entry
      * bodies, a share reloads a note it is allowed to edit. Watching costs

@@ -12,7 +12,6 @@ class SmtpMailer {
 
     public function send(string $toEmail, string $toName, string $subject, string $textBody, ?string $htmlBody = null): void {
         $fromEmail = trim((string)($this->config['from_email'] ?? ''));
-        $fromName = trim((string)($this->config['from_name'] ?? 'Poznote'));
         $toEmail = trim($toEmail);
         $toName = trim($toName);
 

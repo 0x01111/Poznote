@@ -78,3 +78,16 @@ test('README links in the dictionaries point to their language and to a real hea
     }
     assertTrue($checked >= 1, 'README links found');
 });
+
+test('the legend of the custom date formats has its tokens in every language', function () {
+    // renderDateFormatTokenLegend() reads these keys as a whole block, so no
+    // key of them is named anywhere in the code
+    foreach (poznoteSupportedLanguages() as $lang) {
+        $modals = poznoteMergedI18nStrings($lang)['modals'] ?? [];
+        foreach (['date_time_format', 'diary_date_format'] as $group) {
+            foreach (['YYYY', 'MMMM', 'MM', 'DD', 'D'] as $token) {
+                assertTrue(($modals[$group]['tokens'][$token] ?? '') !== '', "$lang: modals.$group.tokens.$token");
+            }
+        }
+    }
+});

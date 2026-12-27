@@ -751,7 +751,7 @@ function syncDefaultWorkspaceSelectOrder(names) {
 
     document.body.setAttribute('data-workspaces', JSON.stringify(names));
 
-    var select = document.getElementById('defaultWorkspaceSelect');
+    var select = document.getElementById('default-workspace-select');
     if (!select) return;
 
     // A null prototype: a workspace may legitimately be called "constructor"

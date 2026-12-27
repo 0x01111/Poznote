@@ -185,7 +185,6 @@ function poznoteGetIndexJsGroups(): array {
         'js/table-columns.js',
         'js/table-context-menu.js',
         'js/table-toolbar.js',
-        'js/system-menu.js',
         'js/notes-list-events.js',
         'js/favorites-menu.js',
         'js/favorites-scroll.js',

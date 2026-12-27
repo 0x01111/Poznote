@@ -703,7 +703,7 @@ function initializeMarkdownNote(noteId) {
             updateViewModeButton(noteId, currentMode);
 
             // The split view is toggled from the "..." menu of the floating
-            // stack (ui_customization_panel.php), see toggleMarkdownSplitView().
+            // stack (ui_customization_panel.php).
         } else {
             // Update existing button based on current state
             var currentMode;
@@ -1337,21 +1337,6 @@ function switchToSplitMode(noteId) {
     }
 }
 
-/**
- * Split view on or off. The view button of the floating stack goes through
- * setMarkdownView() below instead.
- */
-function toggleMarkdownSplitView(noteId) {
-    var noteEntry = document.getElementById('entry' + noteId);
-    if (!noteEntry) return;
-
-    if (noteEntry.classList.contains('markdown-split-mode')) {
-        exitSplitMode(noteId);
-    } else {
-        switchToSplitMode(noteId);
-    }
-}
-
 // Live rendering on or off: the account's markdown_live_editing setting,
 // saved, and applied at once to the Markdown notes of the page.
 function _mdSetLiveEditing(enabled) {
@@ -1597,7 +1582,6 @@ window.switchToEditMode = switchToEditMode;
 window.switchToPreviewMode = switchToPreviewMode;
 window.switchToSplitMode = switchToSplitMode;
 window.exitSplitMode = exitSplitMode;
-window.toggleMarkdownSplitView = toggleMarkdownSplitView;
 window.setMarkdownView = setMarkdownView;
 window.cycleMarkdownView = cycleMarkdownView;
 window.getNextMarkdownViewState = getNextMarkdownViewState;

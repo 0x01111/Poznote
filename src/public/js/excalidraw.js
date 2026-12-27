@@ -378,15 +378,6 @@ function getCurrentNoteId() {
         return noteId;
     }
 
-    // Try to get from focused note element
-    const focusedNote = document.querySelector('.note-item.focused');
-    if (focusedNote) {
-        const noteElement = focusedNote.closest('[id^="note"]');
-        if (noteElement) {
-            return noteElement.id.replace('note', '');
-        }
-    }
-
     return null;
 }
 

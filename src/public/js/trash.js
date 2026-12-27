@@ -1,5 +1,5 @@
 // JavaScript for trash page
-// Requires: navigation.js (for getPageWorkspace, getEffectiveWorkspace, goBackToNotes)
+// Requires: navigation.js (for getPageWorkspace)
 
 // Clear search and return to trash page
 function clearSearchAndReturn() {
@@ -9,18 +9,6 @@ function clearSearchAndReturn() {
 document.addEventListener('DOMContentLoaded', function () {
     // Set global pageWorkspace for compatibility with other functions
     window.pageWorkspace = getPageWorkspace();
-
-    // Back to notes button
-    var backBtn = document.getElementById('backToNotesBtn');
-    if (backBtn) {
-        backBtn.addEventListener('click', goBackToNotes);
-    }
-
-    // Back to home button
-    var backHomeBtn = document.getElementById('backToHomeBtn');
-    if (backHomeBtn) {
-        backHomeBtn.addEventListener('click', goBackToHome);
-    }
 
     // Clear search button
     var clearSearchBtn = document.getElementById('clearTrashSearchBtn') || document.querySelector('.trash-clear-search');

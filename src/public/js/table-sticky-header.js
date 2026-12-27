@@ -290,5 +290,4 @@
         if (current) schedule();
     }, true);
 
-    window.poznoteRefreshTableStickyHeader = schedule;
 })();

@@ -803,29 +803,6 @@
         closeDeleteAttachmentConfirmModal();
     }
 
-    // Update back link with current workspace from PHP
-    function updateBackLink() {
-        try {
-            // Use workspace from PHP (set as global variable)
-            var workspace = (typeof getSelectedWorkspace === 'function') ? getSelectedWorkspace() :
-                (typeof selectedWorkspace !== 'undefined' && selectedWorkspace) ? selectedWorkspace :
-                    (typeof window.selectedWorkspace !== 'undefined' && window.selectedWorkspace) ? window.selectedWorkspace : null;
-            if (workspace) {
-                var a = document.getElementById('backToNotesLink');
-                if (a) {
-                    var params = [];
-                    params.push('workspace=' + encodeURIComponent(workspace));
-                    if (noteId) {
-                        params.push('note=' + noteId);
-                    }
-                    a.setAttribute('href', 'index.php?' + params.join('&'));
-                }
-            }
-        } catch (e) {
-            console.debug('attachments-page: workspace() failed:', e);
-        }
-    }
-
     // Initialize page
     function initializeAttachmentsPage() {
         // Load translations from body data attributes
@@ -868,9 +845,6 @@
         if (listContainer) {
             listContainer.addEventListener('click', handleAttachmentListClick);
         }
-
-        // Update back link
-        updateBackLink();
 
         // Load attachments
         loadAttachments();

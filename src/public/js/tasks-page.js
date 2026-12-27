@@ -619,14 +619,10 @@
 
         var shouldExpand = shouldExpandAllGroups();
         var label = shouldExpand ? config.txtExpandAll : config.txtCollapseAll;
-        var labelEl = document.getElementById('toggleAllNotesLabel');
         var icon = btn.querySelector('.lucide');
 
         btn.title = label;
         btn.setAttribute('aria-expanded', shouldExpand ? 'false' : 'true');
-        if (labelEl) {
-            labelEl.textContent = label;
-        }
         if (icon) {
             icon.classList.toggle('lucide-chevron-down', shouldExpand);
             icon.classList.toggle('lucide-chevron-up', !shouldExpand);
@@ -1569,21 +1565,6 @@
     }
 
     document.addEventListener('DOMContentLoaded', function () {
-        var backHomeBtn = document.getElementById('backToHomeBtn');
-        if (backHomeBtn) {
-            backHomeBtn.addEventListener('click', function () {
-                window.location.href = 'dashboard.php';
-            });
-        }
-
-        var backNotesBtn = document.getElementById('backToNotesBtn');
-        if (backNotesBtn) {
-            backNotesBtn.addEventListener('click', function () {
-                var url = 'index.php' + (config.workspace ? '?workspace=' + encodeURIComponent(config.workspace) : '');
-                window.location.href = url;
-            });
-        }
-
         initFilterPanel();
 
         var filterInput = document.getElementById('filterInput');

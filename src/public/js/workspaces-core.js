@@ -16,39 +16,9 @@ var wsTr = window.t || function (key, vars, fallback) {
 };
 
 function initializeWorkspaces() {
-    var wsSelector = document.getElementById('workspaceSelector');
-
     // Use window.selectedWorkspace (set by PHP from URL or database settings)
-    // This ensures the workspace selector matches the actual page workspace
     if (typeof window.selectedWorkspace !== 'undefined' && window.selectedWorkspace) {
         selectedWorkspace = window.selectedWorkspace;
-    }
-
-    // Validate that workspace exists in selector
-    if (wsSelector) {
-        var existsInSelect = false;
-        for (var i = 0; i < wsSelector.options.length; i++) {
-            if (wsSelector.options[i].value === selectedWorkspace) {
-                existsInSelect = true;
-                break;
-            }
-        }
-
-        if (!existsInSelect) {
-            // Workspace not found, select the first available one
-            if (wsSelector.options.length > 0) {
-                selectedWorkspace = wsSelector.options[0].value;
-            } else {
-                selectedWorkspace = '';
-            }
-            // Save to database
-            if (typeof saveLastOpenedWorkspace === 'function') {
-                saveLastOpenedWorkspace(selectedWorkspace);
-            }
-        }
-
-        wsSelector.value = selectedWorkspace;
-        wsSelector.addEventListener('change', onWorkspaceChange);
     }
 }
 
@@ -76,52 +46,12 @@ function applySearchTypesToUrl(url) {
     if (types.indexOf('tags') !== -1) url.searchParams.set('preserve_tags', '1');
 }
 
-function onWorkspaceChange() {
-    var wsSelector = document.getElementById('workspaceSelector');
-    if (!wsSelector) return;
-
-    var val = wsSelector.value;
-    selectedWorkspace = val;
-
-    // Save last opened workspace to database
-    if (typeof saveLastOpenedWorkspace === 'function') {
-        saveLastOpenedWorkspace(val);
-    }
-
-    // Reload workspace background if function exists
-    if (typeof window.reloadWorkspaceBackground === 'function') {
-        window.reloadWorkspaceBackground();
-    }
-
-    // Reload the page with the new workspace
-    var url = new URL(window.location.href);
-    applySearchTypesToUrl(url);
-
-    url.searchParams.set('workspace', val);
-    window.location.href = url.toString();
-}
-
 function toggleWorkspaceMenu(event) {
     event.stopPropagation();
 
-    // Try both mobile and desktop menus to ensure it works
-    var mobileMenu = document.getElementById('workspaceMenuMobile');
-    var desktopMenu = document.getElementById('workspaceMenu');
-
-    // Use a more flexible mobile detection
-    // Determine mobile/compact layout purely from the CSS breakpoint.
-    var isMobile = isMobileDevice();
-    var preferredMenu = isMobile ? mobileMenu : desktopMenu;
-    var menu = preferredMenu || mobileMenu || desktopMenu;
-
+    var menu = document.getElementById('workspaceMenu');
     if (!menu) {
         return;
-    }
-
-    // Close the other menu if it exists
-    var otherMenu = (menu === mobileMenu) ? desktopMenu : mobileMenu;
-    if (otherMenu) {
-        otherMenu.style.display = 'none';
     }
 
     if (menu.style.display === 'none' || menu.style.display === '') {

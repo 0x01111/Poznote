@@ -6,13 +6,11 @@
 // Store current export note info
 var currentExportNoteId = null;
 var currentExportNoteType = null;
-var currentExportFilename = null;
 
 // Show export modal
 function showExportModal(noteId, filename, title, noteType) {
     currentExportNoteId = noteId;
     currentExportNoteType = noteType;
-    currentExportFilename = filename;
 
     var modal = document.getElementById('exportModal');
     if (modal) {
@@ -372,11 +370,6 @@ function selectCreateType(createType) {
     executeCreateAction();
 }
 
-// Legacy function for backwards compatibility
-function selectNoteType(noteType) {
-    selectCreateType(noteType);
-}
-
 function executeCreateAction() {
     if (!selectedCreateType) {
         return;
@@ -628,7 +621,3 @@ function createMarkdownNoteInUtils() {
     createNoteOfType('markdown', ['createMarkdownNote']);
 }
 
-// Legacy function for backwards compatibility
-function createNoteInFolder() {
-    executeCreateAction();
-}

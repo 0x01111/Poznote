@@ -465,10 +465,6 @@
         }
     };
 
-    // Recount now rather than after the delay (tests, callers that just
-    // replaced the note)
-    window.refreshNoteStats = recount;
-
     /**
      * The counts of a note on screen, as numbers and as text in the page
      * language, for the note information dialog (js/note-info-modal.js). Null

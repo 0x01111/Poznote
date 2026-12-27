@@ -342,11 +342,9 @@
         }
 
         var expand = shouldExpandAllFolders();
-        var labelEl = document.getElementById('toggleAllFoldersLabel');
         var icon = toggleBtn.querySelector('.lucide');
         toggleBtn.disabled = presentation.searchExpanded;
         toggleBtn.setAttribute('aria-expanded', expand ? 'false' : 'true');
-        if (labelEl) labelEl.textContent = expand ? config.txtExpandAll : config.txtCollapseAll;
         // The button shows its chevron alone: the label goes to its tooltip
         toggleBtn.title = expand ? config.txtExpandAll : config.txtCollapseAll;
         toggleBtn.setAttribute('aria-label', toggleBtn.title);

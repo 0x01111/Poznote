@@ -1001,25 +1001,6 @@ html[data-theme='dark'] .task-actions-menu-item.is-danger i[class*="lucide-"] {
     display: none !important;
 }
 
-/* Task order button styles */
-.btn-task-order {
-    position: relative;
-    transition: all 0.2s ease;
-}
-
-.btn-task-order.active {
-    background-color: rgba(var(--pz-accent-rgb), 0.1);
-    color: var(--pz-accent-text);
-}
-
-.btn-task-order:hover {
-    background-color: rgba(var(--pz-accent-rgb), 0.05);
-}
-
-.btn-task-order.active:hover {
-    background-color: rgba(var(--pz-accent-rgb), 0.15);
-}
-
 /* Callout / alert styles (Note, Tip, Important, Warning, Caution).
    Unknown/custom types keep these defaults (note-blue accent, like Obsidian);
    the known types override them below. */

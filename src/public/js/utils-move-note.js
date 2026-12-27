@@ -126,8 +126,6 @@ function loadFoldersForMoveModal(currentFolderId, currentFolderName) {
 }
 
 // The destination workspace changed inside the move modal: the folder list follows it.
-// (The app's own workspace switch is onWorkspaceChange() of js/workspaces-core.js, whose
-// body this one shadows; nothing calls that one, see js-duplicate-declarations.)
 function onWorkspaceChange() {
     // Another workspace is another set of folders: whatever was picked is gone
     clearMoveNoteFolderChoice();
@@ -225,10 +223,6 @@ function moveNoteToFolder() {
                     window.setNeedsAutoPush(true);
                 }
                 
-                // Update shared count if notes were shared/unshared
-                if (data.share_delta && typeof updateSharedCount === 'function') {
-                    updateSharedCount(data.share_delta);
-                }
                 try { closeModal('moveNoteFolderModal'); } catch (e) {
                     console.debug('utils-move-note: moveNoteToFolder() failed:', e);
                 }

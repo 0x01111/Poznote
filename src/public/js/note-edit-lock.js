@@ -1348,7 +1348,6 @@
         setNoteManualLock(noteId, !isNoteManuallyLocked(noteId));
     };
     window.noteEditLockActivity = noteEditActivity;
-    window.acquireNoteEditLockForCurrentNote = handleCurrentNoteLoaded;
 
     function initializeCurrentNoteLock() {
         ensureStyles();

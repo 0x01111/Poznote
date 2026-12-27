@@ -28,10 +28,6 @@ html[data-theme='dark'] body:not(.has-background-image) .note-edit-toolbar {
     background-color: var(--pz-bg);
 }
 
-html[data-theme='dark'] body:not(.has-background-image) .note-header-spacer {
-    background-color: var(--pz-bg);
-}
-
 /* Note title */
 html[data-theme='dark'] .css-title {
     background-color: var(--pz-bg);

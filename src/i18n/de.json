@@ -8,8 +8,7 @@
   },
   "markdown_syntax": {
     "menu_item": "Markdown-Syntax",
-    "page_title": "Markdown-Syntax",
-    "heading": "Von Poznote unterstützte Markdown-Syntax"
+    "page_title": "Markdown-Syntax"
   },
   "common": {
     "notes": "Notizen",
@@ -17,30 +16,14 @@
     "back": "Zurück",
     "back_to_notes": "Notizen",
     "home": "Startseite",
-    "back_to_settings": "Zurück zu den Einstellungen",
     "close": "Schließen",
-    "disable": "Deaktivieren",
     "cancel": "Abbrechen",
     "confirm": "Bestätigen",
     "confirmation": "Bestätigung",
     "save": "Speichern",
     "untitled": "Unbenannt",
     "login": {
-      "fields": {
-        "username": "Benutzername",
-        "username_or_email": "Benutzername oder E-Mail",
-        "password": "Passwort",
-        "profile": "Profil"
-      },
-      "button": "Anmelden",
-      "no_profiles": "Keine Profile verfügbar. Bitte kontaktieren Sie den Administrator.",
-      "oidc_button": "Mit {{provider}} fortfahren",
-      "documentation": "Poznote Dokumentation",
-      "redirecting": "Weiterleitung...",
-      "admin_warning": "Bitte melden Sie sich mit dem Benutzernamen <code>{{username}}</code> und dem Passwort <code>admin</code> an. Ändern Sie danach sofort Ihr Passwort in den Einstellungen. Sie können auch Ihren Benutzernamen ändern.",
-      "errors": {
-        "invalid_credentials": "Benutzername oder Passwort ist falsch."
-      }
+      "button": "Anmelden"
     },
     "download": "Herunterladen",
     "print": "Drucken",
@@ -65,10 +48,8 @@
     "yes": "Ja",
     "no": "Nein",
     "not_available": "Nicht verfügbar",
-    "not_specified": "Nicht angegeben",
     "apply": "Anwenden",
     "at": "um",
-    "kanban": "Kanban",
     "scroll_top": "Zum Anfang der Notiz scrollen",
     "scroll_bottom": "Zum Ende der Notiz scrollen",
     "outline": {
@@ -80,20 +61,11 @@
     },
     "link_copied": "Link kopiert",
     "ok": "OK",
-    "caution": "Vorsicht",
-    "tip": "Tipp",
-    "important": "Wichtig",
-    "note": "Notiz",
     "access_denied": "Zugriff verweigert",
     "scroll_left": "Nach links scrollen",
     "scroll_right": "Nach rechts scrollen",
     "calendar": "Kalender",
     "confirm_action": "Aktion bestätigen",
-    "date": {
-      "days_ago": "Tage her",
-      "today": "Heute",
-      "yesterday": "Gestern"
-    },
     "network_error": "Netzwerkfehler",
     "none": "Keine",
     "show_more_notes": "Mehr anzeigen (noch {{count}})",
@@ -125,21 +97,13 @@
     }
   },
   "kanban": {
-    "title": "Kanban - {{folder}}",
-    "view_label": "Kanban-Ansicht",
     "uncategorized": "Im übergeordneten Ordner",
     "empty": {
       "title": "Keine Unterordner",
       "message": "Erstellen Sie Unterordner, um sie hier als Spalten zu sehen."
     },
     "actions": {
-      "enable": "Kanban-Ansicht aktivieren",
-      "disable": "Kanban-Ansicht deaktivieren",
       "open": "Kanban-Ansicht öffnen"
-    },
-    "notifications": {
-      "activated_title": "Kanban-Ansicht aktiviert",
-      "activated_message": "Dieser Ordner ist jetzt im Kanban-Modus. Klicken Sie auf sein Symbol, um das Board zu öffnen."
     },
     "completed": {
       "show": "Erledigte anzeigen",
@@ -165,11 +129,6 @@
     "add_column": "Spalte hinzufügen",
     "new_column_title": "Neue Spalte",
     "new_column_placeholder": "Spaltenname",
-    "list": {
-      "filter_placeholder": "Nach Boardname filtern...",
-      "no_boards": "Noch keine Kanban-Boards.",
-      "hint": "Aktivieren Sie die Kanban-Ansicht für einen Ordner, damit er hier erscheint."
-    },
     "add_note": "Notiz hinzufügen",
     "background": {
       "button": "Hintergrundbild",
@@ -185,10 +144,6 @@
         "note_singular_html": "<strong>• {{count}}</strong> Notiz wird in den Papierkorb verschoben",
         "note_plural_html": "<strong>• {{count}}</strong> Notizen werden in den Papierkorb verschoben"
       }
-    },
-    "download": {
-      "starting": "Download für Ordner \"{{folder}}\" wird vorbereitet...",
-      "started": "Download für Ordner \"{{folder}}\" gestartet"
     },
     "move_all": {
       "same_source_target": "Quell- und Zielordner können nicht identisch sein",
@@ -209,26 +164,17 @@
       "duplicate_prefix": "Fehler beim Duplizieren des Ordners: {{error}}",
       "rename_prefix": "Fehler beim Umbenennen des Ordners: {{error}}",
       "load_prefix": "Fehler beim Laden der Ordner: {{error}}",
-      "empty_folder_prefix": "Fehler beim Leeren des Ordners: {{error}}",
       "move_folder_prefix": "Fehler beim Verschieben des Ordners: {{error}}"
     },
     "validation": {
       "enter_folder_name": "Bitte geben Sie einen Ordnernamen ein"
-    },
-    "empty": {
-      "title": "Ordner leeren",
-      "confirm_message": "Sind Sie sicher, dass Sie alle Notizen aus \"{{folder}}\" in den Papierkorb verschieben möchten?",
-      "confirm_button": "Notizen in den Papierkorb senden",
-      "success_moved_to_trash": "Alle Notizen aus Ordner in den Papierkorb verschoben: {{folder}}"
     },
     "move_note": {
       "select_note_first": "Bitte wählen Sie zuerst eine Notiz aus, bevor Sie sie in einen Ordner verschieben.",
       "select_target_folder": "Bitte wählen Sie einen Zielordner aus",
       "create_and_move": "Erstellen & Verschieben",
       "errors": {
-        "move_prefix": "Fehler beim Verschieben der Notiz: {{error}}",
-        "duplicate_title": "Eine Notiz mit demselben Titel existiert bereits im Zielordner.",
-        "duplicate_title_root": "Eine Notiz mit demselben Titel existiert bereits auf der Stammebene."
+        "move_prefix": "Fehler beim Verschieben der Notiz: {{error}}"
       }
     },
     "subfolder": {
@@ -250,9 +196,7 @@
   },
   "excalidraw": {
     "titles": {
-      "unsaved_note": "Ungespeicherte Notiz",
-      "insertion_error": "Einfügefehler",
-      "image_not_found": "Bild nicht gefunden"
+      "unsaved_note": "Ungespeicherte Notiz"
     },
     "editor": {
       "titles": {
@@ -276,11 +220,6 @@
         "save_timeout": "Der Server hat nicht rechtzeitig geantwortet. Ihr Diagramm ist hier weiterhin geöffnet, versuchen Sie erneut zu speichern."
       }
     },
-    "messages": {
-      "disabled_small_screens": "Excalidraw-Bearbeitung ist auf kleinen Bildschirmen für eine bessere Benutzererfahrung deaktiviert.",
-      "disabled_mobile": "Excalidraw-Bearbeitung ist auf mobilen Geräten deaktiviert.",
-      "disabled_under_800": "Excalidraw-Bearbeitung ist auf Bildschirmen kleiner als 800px deaktiviert."
-    },
     "spinner": {
       "saving_note": "Notiz wird gespeichert...",
       "saving_title": "Speichere"
@@ -290,9 +229,7 @@
       "save_before_editing": "Bitte speichern Sie die Notiz, bevor Sie Diagramme bearbeiten",
       "note_editor_not_found": "Notiz-Editor nicht gefunden",
       "failed_to_save_try_again": "Notiz konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
-      "error_saving_note_prefix": "Fehler beim Speichern der Notiz: {{error}}",
-      "insert_area_not_found": "Notizinhaltsbereich zum Einfügen des Diagramms konnte nicht gefunden werden",
-      "image_not_found": "Excalidraw-Bild nicht gefunden. Bitte öffnen Sie das Diagramm im Editor und speichern Sie es zuerst."
+      "error_saving_note_prefix": "Fehler beim Speichern der Notiz: {{error}}"
     }
   },
   "note_reference": {
@@ -342,15 +279,12 @@
       "open_attachments": "Anhänge öffnen",
       "download": "Herunterladen {{filename}}",
       "open": "{{filename}} öffnen",
-      "copy_link": "Link kopieren",
       "move": "In eine andere Notiz verschieben"
     },
     "errors": {
       "select_file": "Bitte wählen Sie eine Datei zum Hochladen aus.",
       "no_note_selected": "Keine Notiz ausgewählt.",
       "file_too_large": "Die Datei ist zu groß (max: {{maxSize}}).",
-      "http_error": "HTTP-Fehler: {{status}}",
-      "invalid_server_response": "Ungültige Serverantwort.",
       "upload_failed": "Hochladen fehlgeschlagen: {{error}}",
       "deletion_failed": "Löschen fehlgeschlagen: {{error}}",
       "deletion_failed_generic": "Löschen fehlgeschlagen.",
@@ -374,12 +308,9 @@
       "attached_one": "Angehängt: {{filename}}",
       "attached_many": "{{count}} Dateien angehängt",
       "deleted_success": "Anhang erfolgreich gelöscht",
-      "link_copied": "Link kopiert!",
       "moved_success": "Anhang nach „{{heading}}“ verschoben"
     },
     "page": {
-      "title": "Anhänge verwalten",
-      "subtitle": "Anhänge für Notiz verwalten:",
       "upload_section_title": "Neuen Anhang hochladen",
       "drag_drop_info": "Sie können Ihre Dateien unten ablegen:",
       "all_types_accepted": "Alle Dateitypen akzeptiert (max 200MB)",
@@ -389,7 +320,6 @@
       "preview_alt": "Vorschau",
       "uploaded_prefix": "Hochgeladen: ",
       "open_in_new_tab": "In neuem Tab öffnen",
-      "inline_images_hidden_notice": "Bilder, die direkt im Notizinhalt eingefügt wurden, bleiben als Anhänge gespeichert, werden hier aber ausgeblendet, um Mehrdeutigkeiten zu vermeiden.",
       "pdf_label": "PDF"
     },
     "modals": {
@@ -407,22 +337,12 @@
       }
     },
     "list": {
-      "title": "Notizen mit Anhängen",
       "no_attachments": "Noch keine Notizen mit Anhängen.",
-      "back_to_notes": "Notizen",
-      "manage_attachments": "Anhänge verwalten",
-      "attachment_count_singular": "1 Anhang",
-      "attachment_count_plural": "{{count}} Anhänge",
-      "hint": "Fügen Sie Ihren Notizen Anhänge hinzu, indem Sie auf das Büroklammer-Symbol in der Symbolleiste klicken.",
       "filter_placeholder": "Nach Notizentitel oder Anhangsname filtern...",
       "no_filter_results": "Keine Notizen entsprechen Ihrer Suche.",
       "show_thumbnails": "Vorschaubilder in dieser Liste anzeigen",
-      "show_inline_images": "Auch Bilder anzeigen, die bereits im Notizinhalt sichtbar sind",
       "all_file_types": "Alle Typen",
       "file_type_filter": "Nach Dateityp filtern",
-      "download": "Herunterladen",
-      "grid_view": "Rasteransicht",
-      "list_view": "Listenansicht",
       "pager_status": "Seite {{page}} von {{pages}}, {{total}} Anhänge"
     },
     "context_menu": {
@@ -482,13 +402,10 @@
       "install_app": "Installieren Sie Poznote als Anwendung auf Ihrem Gerät (PWA).",
       "check_updates": "Prüfen Sie, ob eine neuere Version von Poznote verfügbar ist.",
       "backup_export": "Laden Sie Ihre Notizen, Anhänge und Datenbank als Sicherung herunter.",
-      "restore_import": "Stellen Sie eine Sicherung wieder her oder importieren Sie Notizen.",
-      "storage_stats_user": "Sehen Sie, wie viel Speicher Ihre Notizen und Anhänge belegen.",
       "delete_account": "Löschen Sie Ihr Konto und alle zugehörigen Daten dauerhaft.",
       "login_display": "Passen Sie den Titel auf der Anmeldeseite an.",
       "language": "Ändern Sie die Sprache der Oberfläche.",
       "main_font": "Wählen Sie die Schriftart für die gesamte Anwendung.",
-      "markdown_font": "Wählen Sie die Schriftart für den Markdown-Editor.",
       "markdown_default_view_mode": "Festlegen, ob Notizen in der Vorschau, im Bearbeitungsmodus, in der Live-Vorschau, als Rich Text oder geteilt geöffnet werden.",
       "markdown_new_note_view_mode": "Festlegen, ob eine neue Notiz geteilt, im Bearbeitungsmodus, in der Live-Vorschau oder als Rich Text geöffnet wird. Bei Live-Vorschau oder Rich Text wechseln auch die anderen Notizen in diese Ansicht. Auf dem Smartphone öffnet sich eine neue Notiz nie geteilt.",
       "font_size": "Passen Sie die Schriftgröße von Notizen, Seitenleiste, Codeblöcken, den Zeilen für Ordnerpfad, Tags, Anhänge und Backlinks, der Gliederung sowie der Einstellungsseite an.",
@@ -499,10 +416,7 @@
       "note_age_filter": "Nur Notizen anzeigen, die innerhalb der gewählten Anzahl von Tagen geändert wurden.",
       "tasklist_insert_order": "Wählen Sie, ob neue Aufgaben oben oder unten in Aufgabenlisten eingefügt werden.",
       "diary_date_format": "Wählen Sie das Datumsformat für die Titel neuer Tagebucheinträge.",
-      "show_created": "Zeigen Sie das Erstellungsdatum im Notizkopf an.",
-      "note_icons": "Zeigen Sie eigene Symbole neben den Notiztiteln in der Liste an.",
       "note_color_palette": "Passen Sie die Farbpalette für Notizen an.",
-      "folder_counts": "Zeigen Sie die Anzahl der Notizen neben jedem Ordner an.",
       "notes_without_folders": "Zeigen Sie Notizen ohne Ordner nach der Ordnerliste statt davor an.",
       "folder_icon_opens_kanban": "Ein Klick auf ein Ordnersymbol in der Notizliste öffnet die Kanban-Ansicht des Ordners statt der Symbolauswahl. Das Symbol lässt sich weiterhin über das Ordnermenü oder in der Kanban-Ansicht ändern.",
       "folder_count_parentheses": "Die Anzahl der Notizen eines Ordners in Klammern anzeigen, etwa (12), statt in einer kleinen Plakette.",
@@ -543,7 +457,6 @@
       "orphan_scanner": "Finden und bereinigen Sie Anhangsdateien, die zu keiner Notiz mehr gehören.",
       "storage_stats": "Sehen Sie die Speichernutzung aller Benutzer dieser Instanz.",
       "activity_log": "Sensible Vorgänge einsehen: Kontolöschungen, Backups, Wiederherstellungen, Papierkorb leeren und Arbeitsbereich-Löschungen.",
-      "version": "Öffnen Sie die Versionshinweise auf GitHub.",
       "github": "Öffnen Sie den Quellcode von Poznote auf GitHub.",
       "api_rest": "Zeigen Sie Informationen zur REST-API von Poznote an.",
       "website": "Öffnen Sie die offizielle Poznote-Website.",
@@ -612,8 +525,6 @@
       "sidebar": "Seitenleiste",
       "note_content": "Notizinhalt",
       "diary": "Tagebuch",
-      "other": "Sonstiges",
-      "about": "Über",
       "documentation": "Über"
     },
     "groups": {
@@ -637,11 +548,6 @@
       "restore": "Wiederherstellung",
       "import": "Import"
     },
-    "sections": {
-      "account_display": "Konto & Anzeige",
-      "notes_folders": "Notizen & Ordner",
-      "backup_restore": "Sicherung, Wiederherstellung & Updates"
-    },
     "language": {
       "label": "Sprache",
       "english": "Englisch",
@@ -655,11 +561,7 @@
       "korean": "Koreanisch",
       "japanese": "Japanisch",
       "catalan": "Katalanisch",
-      "dutch": "Niederländisch",
-      "login_page": "Sprache der Anmeldeseite:",
-      "saved": "Sprache gespeichert",
-      "save_error": "Sprache konnte nicht gespeichert werden",
-      "reload_hint": "Lädt neu…"
+      "dutch": "Niederländisch"
     },
     "cards": {
       "tenant_isolation": "Mandantentrennung",
@@ -667,19 +569,13 @@
       "backup_export": "Sicherung / Export",
       "restore_import": "Wiederherstellen / Importieren",
       "git_sync": "Git-Synchronisierung",
-      "check_updates": "Nach Updates suchen",
       "version": "Version",
-      "api_docs": "API-Dokumentation",
       "documentation": "Documentation GitHub",
       "discussions": "GitHub-Diskussionen",
-      "news": "Poznote-Blog",
       "website": "Poznote-Website",
       "tips": "Tipps",
       "discord": "Discord",
-      "github_star": "Auf GitHub einen Stern vergeben",
-      "guestbook": "Poznote Gästebuch",
       "support": "Poznote unterstützen",
-      "buy_me_a_coffee": "Spendiere mir einen Kaffee",
       "custom_css": "Benutzerdefinierte CSS-Datei",
       "theme_list": "Theme-Liste",
       "install_extension": "Erweiterung installieren",
@@ -797,10 +693,6 @@
     }
   },
   "workspaces": {
-    "page": {
-      "title": "Arbeitsbereiche verwalten - Poznote"
-    },
-    "description": "Arbeitsbereiche ermöglichen es Ihnen, Ihre Notizen in separate Umgebungen innerhalb einer einzigen Poznote-Instanz zu organisieren - wie verschiedene Notizbücher für Arbeit, Privatleben oder Projekte.",
     "sections": {
       "create": {
         "title": "Einen neuen Arbeitsbereich erstellen",
@@ -816,15 +708,9 @@
       "menu": "Workspace-Aktionen",
       "background": "Hintergrund"
     },
-    "count": {
-      "notes_0": "0 Notizen",
-      "notes_1": "1 Notiz",
-      "notes_n": "{{count}} Notizen"
-    },
     "default": {
       "title": "Startup-Arbeitsbereich",
       "description_1": "Wählen Sie aus, welcher Arbeitsbereich beim Starten von Poznote geöffnet wird.",
-      "description_2": "Wählen Sie \"{{last}}\" aus, um immer den Arbeitsbereich zu öffnen, in dem Sie zuletzt gearbeitet haben.",
       "last_opened": "Zuletzt geöffneter Arbeitsbereich (alle Geräte)",
       "last_opened_device": "Zuletzt geöffneter Arbeitsbereich auf diesem Gerät"
     },
@@ -850,7 +736,6 @@
     "menu": {
       "loading": "Arbeitsbereiche werden geladen...",
       "error_loading": "Fehler beim Laden der Arbeitsbereiche",
-      "logout": "Abmelden",
       "edit_workspaces": "Arbeitsbereiche bearbeiten",
       "new_workspace": "Neuer Arbeitsbereich",
       "accounts": "Konten",
@@ -860,15 +745,12 @@
     "errors": {
       "already_exists": "Ein Arbeitsbereich mit diesem Namen existiert bereits",
       "name_required": "Arbeitsbereichsname erforderlich",
-      "cannot_delete_default": "Startup-Arbeitsbereich kann nicht gelöscht werden",
       "not_found": "Arbeitsbereich nicht gefunden",
-      "cannot_rename_default": "Startup-Arbeitsbereich kann nicht umbenannt werden",
       "invalid_new_name": "Ungültiger neuer Arbeitsbereichsname. Verwenden Sie nur Buchstaben, Zahlen, Bindestrich und Unterstrich (keine Leerzeichen).",
       "name_and_target_required": "Arbeitsbereichsname und Ziel erforderlich",
       "source_target_must_differ": "Quell- und Ziel-Arbeitsbereiche müssen sich unterscheiden",
       "cannot_delete_last": "Der letzte Arbeitsbereich kann nicht gelöscht werden",
-      "name_exists": "Ein Arbeitsbereich mit diesem Namen existiert bereits",
-      "no_workspace_selected": "Kein Arbeitsbereich ausgewählt"
+      "name_exists": "Ein Arbeitsbereich mit diesem Namen existiert bereits"
     },
     "messages": {
       "deleted_all": "Arbeitsbereich gelöscht und alle zugehörigen Notizen, Ordner und Anhänge entfernt",
@@ -947,7 +829,6 @@
     }
   },
   "display": {
-    "title": "Anzeige",
     "cards": {
       "main_font": "App-Schriftart",
       "markdown_font": "Markdown-Editor-Schriftart",
@@ -966,8 +847,6 @@
       "notes_without_folders_after": "Notizen nach Ordnern anzeigen",
       "folder_icon_opens_kanban": "Ordnersymbol öffnet Kanban",
       "folder_count_parentheses": "Notizanzahl in Klammern",
-      "show_folder_actions": "Ordner-Aktionen anzeigen",
-      "kanban_on_folder_click": "Kanban-Ansicht beim Klicken auf Ordner öffnen",
       "index_icon_scale": "Skalierung der Index-Symbole",
       "icon_rail_scale": "Skalierung der Symbole der Icon-Seitenleiste",
       "note_content_width": "Breite des Notizinhalts",
@@ -987,7 +866,6 @@
       "note_virtual_space": "Freiraum unter der Notiz",
       "default_image_border_no_padding": "Standard-Bildrahmen",
       "icon_sidebar_order": "Layout der Icon-Seitenleiste",
-      "notes_dashboard": "Notiz-Board",
       "spellcheck_html_notes": "Rechtschreibprüfung",
       "note_autocapitalize": "Automatische Großschreibung",
       "note_color_palette": "Notizfarben",
@@ -1009,13 +887,7 @@
       "display_profiles": "Anzeigeprofile"
     },
     "badges": {
-      "font_size_default": "Standard ({{size}}px)",
       "icon_sidebar_order_configure": "Konfigurieren",
-      "toolbar_mode": {
-        "full": "Nur Symbolleiste",
-        "slash": "Nur Schrägstrich-Befehl",
-        "both": "Symbolleistensymbole + Schrägstrich-Befehlsmenü"
-      },
       "slash_menu_alt_slash": "Alt + /",
       "slash_menu_slash": "/",
       "note_font_size": "{{size}}px",
@@ -1033,17 +905,9 @@
     },
     "alerts": {
       "error_saving_preference": "Fehler beim Speichern der Einstellung"
-    },
-    "timezone": {
-      "alerts": {
-        "updated_success": "Zeitzone erfolgreich aktualisiert. Die Änderungen werden sofort wirksam.",
-        "update_error": "Fehler beim Aktualisieren der Zeitzone"
-      }
     }
   },
   "sidebar": {
-    "display": "Anzeige",
-    "home": "Dashboard",
     "settings": "Einstellungen",
     "create": "Erstellen",
     "expand_all_folders": "Alle Ordner aufklappen",
@@ -1056,8 +920,7 @@
       "title": "Andere Konten",
       "error": "Die Notizen dieses Kontos konnten nicht geladen werden",
       "empty": "Keine Notizen",
-      "open": "Dieses Konto öffnen",
-      "view_here": "In einem Tab anzeigen, ohne das Konto zu wechseln"
+      "open": "Dieses Konto öffnen"
     },
     "show_offline_dots": "Offline-Punkte anzeigen",
     "hide_offline_dots": "Offline-Punkte ausblenden",
@@ -1103,20 +966,10 @@
     }
   },
   "home": {
-    "title": "Dashboard",
-    "dashboard": "Dashboard",
     "folders": "Ordner",
-    "shared_notes": "Geteilte Notizen",
-    "shared_folders": "Geteilte Ordner",
     "shares": "Freigaben",
-    "kanban": "Kanban",
-    "note": "Notiz",
-    "notes": "Notizen",
-    "support_poznote": "Poznote unterstützen",
-    "version": "Version",
     "filter_placeholder": "Filtern...",
-    "graph": "Graph",
-    "no_filter_results": "Keine Ergebnisse gefunden."
+    "graph": "Graph"
   },
   "search": {
     "placeholder": "Suchen...",
@@ -1155,7 +1008,6 @@
     }
   },
   "autosave": {
-    "confirm_switch": "⚠️ Ungespeicherte Änderungen erkannt\n\nSie haben ungespeicherte Änderungen, die verloren gehen, wenn Sie jetzt wechseln.\n\nKlicken Sie auf OK, um zu speichern und fortzufahren, oder Abbrechen, um zu bleiben.\n(Auto-Speicherung erfolgt 2 Sekunden nachdem Sie aufgehört haben zu tippen)",
     "beforeunload_warning": "⚠️ Sie haben ungespeicherte Änderungen. Sind Sie sicher, dass Sie gehen möchten?",
     "confirm_navigation": "⚠️ Ungespeicherte Änderungen\n\nSie haben ungespeicherte Änderungen, die verloren gehen.\nVor dem Navigieren speichern?",
     "notification": {
@@ -1179,15 +1031,12 @@
     "completed_section_one": "1 erledigte Aufgabe",
     "completed_section_other": "{{count}} erledigte Aufgaben",
     "drag_to_reorder": "Zum Neuanordnen ziehen",
-    "add_to_top": "Neue Aufgaben oben hinzufügen",
-    "add_to_bottom": "Neue Aufgaben unten hinzufügen",
     "insert_order_top": "Oben",
     "insert_order_bottom": "Unten",
     "clear_completed": "Erledigte Aufgaben löschen",
     "no_completed_tasks": "Keine erledigten Aufgaben zum Löschen.",
     "confirm_clear_completed": "{{count}} erledigte Aufgabe(n) löschen?",
     "move_to_list": "In andere Liste verschieben",
-    "move_success": "Aufgabe verschoben",
     "move_error": "Aufgabe konnte nicht verschoben werden",
     "actions": "Aufgabenlisten-Aktionen",
     "uncheck_all": "Alle Aufgaben abwählen",
@@ -1200,8 +1049,6 @@
     "due_date": "Fälligkeitsdatum",
     "due_remove": "Datum entfernen",
     "due_remove_time": "Uhrzeit entfernen",
-    "mark_important": "Als wichtig markieren",
-    "unmark_important": "Wichtig-Markierung entfernen",
     "task_options": "Aufgabenoptionen",
     "remind_me": "Erinnere mich",
     "remind_me_hint": "Eine Benachrichtigung wird zum Fälligkeitstermin ausgelöst.",
@@ -1340,10 +1187,6 @@
       "preview_mode_hint": "Sie befinden sich im Vorschaumodus. Wechseln Sie mit der Schaltfläche in der Symbolleiste in den Bearbeitungsmodus, um mit dem Schreiben von Markdown zu beginnen.",
       "split_preview_placeholder": "Die Vorschau wird hier beim Tippen angezeigt..."
     },
-    "panes": {
-      "edit": "Bearbeiten",
-      "preview": "Vorschau"
-    },
     "images": {
       "delete_confirm": {
         "title": "Bild löschen",
@@ -1366,15 +1209,6 @@
     "colors": {
       "none": "Keine"
     },
-    "font_size": {
-      "very_small": "Sehr klein",
-      "small": "Klein",
-      "normal": "Normal",
-      "large": "Groß",
-      "very_large": "Sehr groß",
-      "huge": "Riesig",
-      "giant": "Gigantisch"
-    },
     "table_picker": {
       "title": "Tabelle einfügen",
       "rows_placeholder": "Zeilen",
@@ -1392,20 +1226,14 @@
       "highlight": "Hervorheben",
       "bullet_list": "Aufzählung",
       "numbered_list": "Nummerierte Liste",
-      "font_size": "Schriftgröße",
       "code_block": "Code-Block",
       "inline_code": "Inline-Code",
       "clear_formatting": "Formatierung löschen",
-      "insert_excalidraw": "Excalidraw-Diagramm einfügen",
-      "insert_emoji": "Emoji einfügen",
-      "insert_table": "Tabelle einfügen",
       "toggle_checklist": "Checkliste umschalten",
       "remove_checklist": "Kontrollkästchen entfernen",
-      "add_separator": "Trennlinie hinzufügen",
       "insert_note_reference": "Notiz-Referenz einfügen",
       "create_linked_note": "Verknüpfung erstellen",
       "open_in_new_tab": "In einem Tab öffnen",
-      "split_view": "Geteilte Ansicht umschalten",
       "view_cycle_live": "Zur Live-Vorschau wechseln",
       "view_cycle_rich": "Zu Rich Text wechseln",
       "view_cycle_split": "Zur geteilten Ansicht wechseln",
@@ -1470,7 +1298,6 @@
       "characters": "Zeichen:",
       "words": "Wörter:",
       "lines": "Zeilen:",
-      "note_id": "Notiz-ID:",
       "full_path": "Vollständiger Pfad:",
       "created_by": "Erstellt von:",
       "last_modified_by": "Zuletzt geändert von:",
@@ -1535,17 +1362,13 @@
       "backup_hint": "<strong>Einstellungen > Backup</strong>",
       "current_version": "Aktuelle Version:",
       "latest_available": "Neueste verfügbare:",
-      "release_notes_button": "Versionshinweise ansehen",
-      "self_hosted": "Selbst-gehostete Anweisungen",
-      "cloud": "Cloud-Anweisungen"
+      "release_notes_button": "Versionshinweise ansehen"
     },
     "update_check": {
       "title": "Nach Updates suchen...",
       "status": "Bitte warten Sie, während wir nach Updates suchen..."
     },
     "login_display": {
-      "title": "Login-Anzeigename",
-      "description": "Legen Sie den Namen fest, der auf dem Login-Bildschirm angezeigt wird.",
       "placeholder": "Anzeigename"
     },
     "custom_css": {
@@ -1560,9 +1383,7 @@
       "pending_replace": "Wird beim Speichern ersetzt",
       "delete_confirm": "{{name}} löschen? Die Datei wird aus Ihrem Daten-Volume entfernt.",
       "upload": "CSS-Datei hochladen",
-      "validation": "Bitte wählen Sie eine CSS-Datei aus.",
-      "placeholder": "custom.css",
-      "hint": "Docker-Nutzer: Legen Sie die Datei im Volume-Ordner data/css/ ab (z. B. data/css/custom.css). Andernfalls wird sie aus css/custom.css im Image geladen."
+      "validation": "Bitte wählen Sie eine CSS-Datei aus."
     },
     "theme_list": {
       "title": "Theme-Liste",
@@ -1615,13 +1436,11 @@
       "code_block_delete": "Lösch-Schaltfläche der Codeblöcke",
       "share_restrict_users": "Teilen: auf bestimmte Benutzer beschränken",
       "share_protocol_toggle": "Teilen: HTTPS-Schalter",
-      "share_shared_with_me": "Teilen: „Mit mir geteilt“",
       "filter_placeholder": "Elemente filtern...",
       "no_results": "Keine passenden Elemente gefunden.",
       "show_unchecked_only": "Nur abgewählte Elemente anzeigen",
       "no_unchecked_results": "Keine abgewählten Elemente.",
       "sections": {
-        "home_cards": "Dashboard-Karten",
         "create_cards": "Erstellungskarten",
         "settings_cards": "Einstellungskarten",
         "toolbar": "Symbolleiste",
@@ -1664,7 +1483,6 @@
       "note_actions_hint": "Einträge des ⋮-Menüs jeder Notiz in der Seitenleiste. Werden alle abgewählt, verschwindet die Menüschaltfläche.",
       "theme_toggle": "Design-Umschalter",
       "panel_title": "Sichtbarkeit von Elementen",
-      "panel_button": "Oberfläche anpassen",
       "panel_hint": "Nur die Elemente dieser Seite werden aufgeführt. Blenden Sie beliebige Elemente ein oder aus, indem Sie sie unten an- oder abwählen.",
       "panel_all_options": "Alle Optionen",
       "panel_saving": "Wird gespeichert…",
@@ -1710,15 +1528,10 @@
       "add_divider": "Trennlinie hinzufügen",
       "remove_divider": "Trennlinie entfernen"
     },
-    "language": {
-      "description": "Wählen Sie Ihre bevorzugte Sprache:",
-      "title": "Sprachauswahl"
-    },
     "input": {
       "placeholder": "Text eingeben"
     },
     "main_font": {
-      "title": "App-Schriftart",
       "description": "Wählen Sie die Hauptschriftart der Oberfläche. Andere Schriftarten als Inter verwenden die auf Ihrem Gerät installierten Schriften.",
       "options": {
         "inter": "Inter (Standard)",
@@ -1726,7 +1539,6 @@
       }
     },
     "markdown_font": {
-      "title": "Markdown-Editor-Schriftart",
       "description": "Schriftart beim Bearbeiten einer Notiz. Die gerenderte Vorschau behält die App-Schriftart. Die Schriftarten verwenden die auf Ihrem Gerät installierten Schriften.",
       "options": {
         "inherit": "App-Schriftart (Standard)",
@@ -1738,8 +1550,6 @@
       "note_label": "Notizinhalt (px):",
       "sidebar_label": "Seitenleiste (px):",
       "menus_label": "Menüs (px):",
-      "default_value": "{{size}} px ist der Standardwert",
-      "preview": "Vorschau",
       "code_block_label": "Codeblöcke (px):",
       "folder_path_label": "Ordnerpfad (px):",
       "tags_label": "Tags (px):",
@@ -1762,15 +1572,7 @@
       }
     },
     "note_width": {
-      "title": "Breite des Notizinhalts",
-      "description": "Wählen Sie die maximale Breite für Ihren Notizinhalt, als Prozentsatz der Notizspalte (100 = volle Breite):",
-      "label": "Maximale Breite (%):",
-      "full_width": "Volle Breite",
-      "default_value": "{{width}} % ist der Standardwert"
-    },
-    "index_icon_scale": {
-      "title": "Skalierung der Index-Symbole",
-      "description": "Passen Sie die Größe der Symbole auf der Indexseite an (Skalierungsfaktor):"
+      "full_width": "Volle Breite"
     },
     "confirm": {
       "title": "Aktion bestätigen",
@@ -1782,7 +1584,6 @@
       "new_title": "Neuer Ordner",
       "new_placeholder": "Neuer Ordnername",
       "new_subfolder_placeholder": "Neuer Unterordnername",
-      "create": "Erstellen",
       "rename_title": "Ordner umbenennen",
       "rename_placeholder": "Neuer Ordnername",
       "delete_title": "Ordner löschen",
@@ -1790,7 +1591,6 @@
       "change_folder": "Ordner ändern",
       "move_prefix": "Verschieben",
       "move_suffix": "zu:",
-      "move_prompt": "Verschieben \"{{title}}\" zu:",
       "no_folder": "Kein Ordner"
     },
     "move_note_folder": {
@@ -1840,8 +1640,6 @@
       "edit_profile_button": "Profil bearbeiten"
     },
     "create": {
-      "title_in_folder": "Erstellen in {{folder}}",
-      "folder_fallback": "Ordner",
       "markdown": {
         "title": "Notiz"
       },
@@ -1849,9 +1647,7 @@
         "title": "Aufgabenliste"
       },
       "linked": {
-        "title": "Verknüpfung",
         "default_heading": "{{note}}",
-        "success": "Verknüpfung erfolgreich erstellt",
         "error": "Fehler beim Erstellen der Verknüpfung"
       },
       "subfolder": {
@@ -1862,26 +1658,15 @@
       }
     },
     "folder_icon": {
-      "title": "Ordnersymbol ändern",
       "default_icon": "Standardsymbol festlegen",
-      "reset": "Standardverhalten wiederherstellen",
       "search_placeholder": "Symbole suchen...",
       "default_color": "Standard",
       "apply_to_folder_title": "Farbe auf den Ordnertitel anwenden",
       "apply_to_note_title": "Farbe auf den Notiztitel anwenden"
     },
-    "linked_selector": {
-      "title": "Verknüpfung aus einer Notiz erstellen",
-      "description": "Erstellen Sie eine Verknüpfung aus einer Notiz, damit Sie sie in einem anderen Ordner referenzieren können.",
-      "search_placeholder": "Notizen suchen...",
-      "recent_label": "Aktuelle Notizen"
-    },
     "linked_folder_selector": {
       "title": "Ordner für die Verknüpfung auswählen",
-      "description": "Wählen Sie den Ordner aus, in dem die Verknüpfung erstellt wird:",
-      "search_label": "Ordner filtern",
       "search_placeholder": "Ordner suchen...",
-      "folder_label": "Zielordner",
       "root": "Stamm (Kein Ordner)"
     },
     "delete_linked_note": {
@@ -1994,8 +1779,6 @@
       }
     },
     "timezone": {
-      "title": "Zeitzone",
-      "description": "Wählen Sie Ihre Zeitzone:",
       "groups": {
         "europe": "Europa",
         "america": "Amerika",
@@ -2017,7 +1800,6 @@
         "custom": "Benutzerdefiniert"
       },
       "custom_placeholder": "YYYY-MM-DD HH:mm:ss",
-      "custom_hint": "Tokens: YYYY, MMMM, MMM, MM, dddd, ddd, DD, D, HH, h, hh, mm, ss, A",
       "custom_invalid": "Geben Sie ein gültiges benutzerdefiniertes Format ein.",
       "tokens_title": "Token:",
       "tokens": {
@@ -2038,12 +1820,9 @@
       }
     },
     "markdown_default_view_mode": {
-      "title": "Standardansicht",
-      "description": "Festlegen, wie Notizen geöffnet werden:",
       "options": {
         "preview": "Vorschau",
         "edit": "Bearbeiten",
-        "split": "Geteilt (Editor und Vorschau nebeneinander)",
         "split_short": "Geteilt",
         "last": "Zuletzt verwendeter Modus",
         "live": "Live-Vorschau",
@@ -2064,7 +1843,6 @@
         "custom": "Benutzerdefiniert"
       },
       "custom_placeholder": "DD MMMM YYYY",
-      "custom_hint": "Token: YYYY, YY, MMMM, MMM, MM, dddd, ddd, DD, D. Jahr, Monat und Tag sind erforderlich.",
       "custom_invalid": "Geben Sie ein gültiges benutzerdefiniertes Format mit Jahr, Monat und Tag ein.",
       "hint": "Bestehende Einträge behalten ihren Titel und bleiben ihrem Tag zugeordnet.",
       "tokens_title": "Token:",
@@ -2087,7 +1865,6 @@
       "prompt_suffix": "nach:",
       "select_target": "Übergeordneten Ordner auswählen...",
       "root": "Wurzel (Oberste Ebene)",
-      "hint": "Dies verschiebt den Ordner und alle seine Notizen als Unterordner. Wählen Sie \"Wurzel\", um ihn auf die oberste Ebene zu verschieben.",
       "move": "Ordner verschieben",
       "workspace": "Ziel-Workspace",
       "parent": "Ziel-Überordner"
@@ -2123,7 +1900,6 @@
         "unit": "Tage, eine automatische Version pro Tag",
         "safety_unit": "Sicherheitsversionen"
       },
-      "badge": "{{count}} Tage pro Notiz",
       "badge_with_safety": "{{count}} Tage, {{safety}} Sicherheits- pro Notiz",
       "warning_title": "Versionen speichern nur den Text der Notiz. Anhänge und Bilder werden nie kopiert.",
       "warning": "Anhänge und Bilder bleiben auch nach dem Entfernen aus einer Notiz auf der Festplatte, solange eine ihrer Versionen sie noch enthält. Sie werden erst freigegeben, wenn die letzte Version, die sie enthält, gelöscht wird oder abläuft (spätestens nach {{days}} Tagen) oder die Notiz endgültig gelöscht wird."
@@ -2242,13 +2018,8 @@
       "tags": "Tags",
       "favorites": "Favoriten",
       "recent": "Letzte Notizen",
-      "public": "Geteilte",
       "attachments": "Anhänge",
       "no_folder": "Kein Ordner"
-    },
-    "favorites": {
-      "empty": "Noch keine Favoriten vorhanden.",
-      "filter_placeholder": "Nach Titel oder Ordnername filtern..."
     },
     "drop_zone": {
       "remove_from_folder": "Hier ablegen, um aus Ordner zu entfernen"
@@ -2302,7 +2073,6 @@
       "rename_note": "Notiz umbenennen",
       "delete_note": "Notiz löschen",
       "enter_note_name": "Bitte geben Sie einen Notiztitel ein",
-      "attachments": "Anhänge",
       "copy_note": "Kopieren",
       "cut_note": "Ausschneiden",
       "paste_note": "Hier einfügen",
@@ -2367,7 +2137,6 @@
     "custom": "Eigene Farbe",
     "remove": "Farbe entfernen",
     "apply_error": "Die Notizfarbe konnte nicht aktualisiert werden.",
-    "filter": "Nach Farbe filtern",
     "filter_all": "Alle Notizen",
     "filter_any": "Beliebige Farbe",
     "filter_none": "Ohne Farbe",
@@ -2409,7 +2178,6 @@
     "tags_placeholder": "tag1, tag2",
     "move": "Verschieben",
     "applying": "Wird angewendet...",
-    "selected": "ausgewählt",
     "select_all": "Alle sichtbaren auswählen",
     "deselect_all": "Alle deselektieren",
     "move_to": "Verschieben nach...",
@@ -2430,9 +2198,7 @@
   "update": {
     "new_available": "🎉 Neues Update verfügbar!",
     "new_version_available": "Wenn Sie diese Installation selbst verwalten, folgen Sie der Anleitung auf GitHub <a href=\"https://github.com/timothepoznanski/poznote/blob/main/docs/README.de.md#anwendung-aktualisieren\" target=\"_blank\">hier</a>, um zu aktualisieren. Andernfalls muss Ihr Hosting-Anbieter die Aktualisierung durchführen.",
-    "description": "Ihre Daten werden während des Updates erhalten bleiben.",
     "up_to_date": "✅ Poznote ist auf dem neuesten Stand",
-    "error_loading_version": "Fehler beim Laden der Version",
     "error_getting_version": "Fehler beim Abrufen der Version"
   },
   "slash_menu": {
@@ -2453,14 +2219,12 @@
     "align_center": "Zentriert",
     "align_right": "Rechtsbündig",
     "align_justify": "Blocksatz",
-    "red": "Rot",
     "bold": "Fett",
     "italic": "Kursiv",
     "highlight": "Hervorheben",
     "strikethrough": "Durchgestrichen",
     "code": "Code",
     "inline_code": "Inline-Code",
-    "code_block_normal": "Normaler Block",
     "code_block": "Code-Block",
     "list": "Liste",
     "bullet_list": "Aufzählung",
@@ -2516,9 +2280,6 @@
     "toggle": "Toggle",
     "toggle_placeholder": "Toggle",
     "toggle_content_placeholder": "Hier im Toggle schreiben…",
-    "code_block_placeholder_before": "Hier Text schreiben…",
-    "code_block_placeholder_after": "Hier Text schreiben…",
-    "youtube_video": "YouTube-Video",
     "youtube_modal_title": "YouTube-Video einfügen",
     "youtube_url_label": "YouTube-URL oder Video-ID:",
     "youtube_url_prompt": "Geben Sie die YouTube-Video-URL oder -ID ein:",
@@ -2527,7 +2288,6 @@
     "youtube_invalid_url": "Ungültige YouTube-URL",
     "mp4_video": "MP4-Video",
     "mp4_uploading": "Video wird hochgeladen...",
-    "mp4_upload_success": "Video erfolgreich hochgeladen!",
     "mp4_no_note": "Keine Notiz ausgewählt",
     "mp4_invalid_file": "Bitte wählen Sie ein MP4-Video aus.",
     "mp4_upload_failed": "Upload fehlgeschlagen: {{error}}",
@@ -2586,31 +2346,15 @@
     "git_file": "Datei aus einem Git-Repository"
   },
   "api": {
-    "settings": {
-      "key_required": "Schlüssel erforderlich",
-      "invalid_action": "ungültige Aktion",
-      "internal_error": "interner Fehler"
-    },
     "errors": {
       "workspace_not_found": "Arbeitsbereich nicht gefunden",
       "folder_not_found": "Ordner nicht gefunden",
       "note_quota_reached": "Notizlimit erreicht: Diese Instanz erlaubt höchstens {{max}} Notizen für diesen Benutzer (inklusive Papierkorb).",
       "storage_quota_reached": "Speicherlimit erreicht: Diese Instanz erlaubt höchstens {{max}} MB Speicher für diesen Benutzer.",
-      "linked_note_already_exists": "Für diese Notiz existiert bereits eine Verknüpfung",
-      "method_not_allowed": "Methode nicht erlaubt",
-      "invalid_action": "Ungültige Aktion",
-      "internal_server_error": "Interner Serverfehler",
-      "duplicate_title_in_folder": "Eine andere Notiz mit demselben Titel existiert bereits in diesem Ordner.",
-      "invalid_custom_token": "Ungültiger benutzerdefinierter Link.\n\nErlaubt:\n\nBuchstaben, Zahlen, -, _, . (4-128 Zeichen)",
       "storage_s3_quota_reached": "S3-Speicherlimit erreicht: Diese Instanz erlaubt höchstens {{max}} MB S3-Speicher für diesen Benutzer.",
       "backups_s3_quota_reached": "S3-Backup-Limit erreicht: Diese Instanz erlaubt höchstens {{max}} MB an Backup-Archiven für diesen Benutzer.",
-      "note_id_required": "note_id erforderlich",
       "note_not_found": "Notiz nicht gefunden",
-      "token_already_in_use": "Benutzerdefinierter Link wird bereits verwendet",
-      "no_token_generated": "Kein Link erstellt",
-      "server_error": "Serverfehler: {{error}}",
       "cannot_delete_last_workspace": "Der letzte Arbeitsbereich kann nicht gelöscht werden",
-      "workspace_required": "Arbeitsbereich ist erforderlich",
       "attachment_not_found": "Anhang nicht gefunden",
       "attachment_move_same_note": "Dieser Anhang liegt bereits an dieser Notiz",
       "attachment_move_target_not_found": "Die Zielnotiz wurde nicht gefunden",
@@ -2618,11 +2362,7 @@
     }
   },
   "ui": {
-    "login_display": {
-      "prompt": "Login-Anzeigename (leer zum Löschen):"
-    },
     "alerts": {
-      "saved": "Gespeichert",
       "save_error": "Speicherfehler",
       "network_error": "Netzwerkfehler",
       "request_failed": "Die Anfrage ist fehlgeschlagen"
@@ -2637,8 +2377,7 @@
       "lavender": "Lavendel",
       "sepia": "Sepia",
       "terminal": "Terminal"
-    },
-    "choose": "Theme wählen"
+    }
   },
   "table": {
     "context_menu": {
@@ -2692,19 +2431,14 @@
     },
     "errors": {
       "create_task_list": "Fehler beim Erstellen der Aufgabenliste",
-      "create_task_list_prefix": "Fehler beim Erstellen der Aufgabenliste: ",
-      "create_markdown_note": "Fehler beim Erstellen der Notiz",
-      "create_markdown_note_prefix": "Fehler beim Erstellen der Notiz: ",
-      "conversion_failed_prefix": "Konvertierung fehlgeschlagen: {{error}}"
+      "create_markdown_note": "Fehler beim Erstellen der Notiz"
     },
     "toolbar": {
       "favorite_add": "Zu Favoriten hinzufügen",
       "favorite_remove": "Aus Favoriten entfernen",
-      "public_note": "Notiz teilen",
       "attachments_with_count": "Anhänge ({{count}})",
       "menu_actions": "Menüaktionen",
       "note_width": "Notizbreite",
-      "note_width_current": "Notizbreite: {{width}}",
       "note_width_default": "Standard ({{width}})",
       "split_width": "Breite der geteilten Ansicht",
       "split_resize": "Ziehen, um die Bereiche anzupassen",
@@ -2729,17 +2463,11 @@
     },
     "public_modal": {
       "title": "Geteilte URL",
-      "renew": "Erneuern",
       "renew_token": "Link erneuern",
       "manage": "Bearbeiten",
-      "custom_token": "Benutzerdefinierter Link (optional)",
       "custom_token_placeholder": "mein-benutzerdefinierter-link-1",
       "indexable": "Suchmaschinenindizierung zulassen",
       "indexable_mobile": "Indizierung zulassen",
-      "tasklist_access": "Zugriff auf öffentliche Aufgabenliste",
-      "access_read_only": "Nur lesen",
-      "access_check_only": "Nur abhaken oder Häkchen entfernen",
-      "access_full": "Vollständige Bearbeitung",
       "password": "Passwort (optional)",
       "password_placeholder": "Geben Sie ein Passwort ein",
       "token_from_name": "Token aus dem Namen bilden"
@@ -2823,9 +2551,6 @@
     }
   },
   "backup_export": {
-    "page": {
-      "title": "Sicherung / Export"
-    },
     "common": {
       "all_workspaces": "alle Arbeitsbereiche",
       "skip_s3_attachments": "S3-Anhänge nicht in das ZIP aufnehmen (leichteres Archiv)",
@@ -2923,24 +2648,18 @@
     }
   },
   "login": {
-    "page": {
-      "title": "Anmeldung"
-    },
     "redirecting": "Weiterleitung...",
     "show_password": "Passwort anzeigen",
     "hide_password": "Passwort ausblenden",
     "admin_warning": "Bitte melden Sie sich mit dem Benutzernamen <code>{{username}}</code> und dem Passwort <code>admin</code> an. Ändern Sie danach sofort Ihr Passwort in den Einstellungen. Sie können auch Ihren Benutzernamen ändern.",
     "fields": {
-      "username": "Benutzername",
       "username_or_email": "Benutzername oder E-Mail",
-      "password": "Passwort",
-      "profile": "Wählen Sie Ihr Profil"
+      "password": "Passwort"
     },
     "remember_me": "{{days}} Tage merken",
     "remember_me_one": "1 Tag merken",
     "button": "Anmelden",
     "oidc_other_account": "Mit einem anderen Konto anmelden",
-    "no_profiles": "Keine Benutzerprofile verfügbar. Bitte kontaktieren Sie den Administrator.",
     "errors": {
       "invalid_credentials": "Falscher Benutzername oder Passwort.",
       "oidc_disabled": "Ihr Konto wurde von einem Administrator deaktiviert. Bitte kontaktieren Sie ihn für weitere Informationen.",
@@ -2986,15 +2705,7 @@
     "idle_signed_out": "Sie wurden nach einer Zeit der Inaktivität automatisch abgemeldet. Melden Sie sich erneut an, um dorthin zurückzukehren, wo Sie waren."
   },
   "restore_import": {
-    "page": {
-      "title": "Wiederherstellen / Importieren"
-    },
-    "advanced": {
-      "show": "Erweiterte Importoptionen anzeigen",
-      "hide": "Erweiterte Importoptionen ausblenden"
-    },
     "messages": {
-      "database_restored": "Datenbank erfolgreich wiederhergestellt!",
       "complete_backup_restored": "{{message}}",
       "notes_imported": "{{count}} Notiz(en) in Arbeitsbereich \"{{workspace}}\", Ordner \"{{folder}}\" importiert.",
       "attachments_imported": "{{message}}",
@@ -3022,9 +2733,6 @@
     "errors": {
       "complete_restore_form_not_found": "Vollständiges Wiederherstellungsformular nicht gefunden. Bitte versuchen Sie es erneut.",
       "form_not_found": "Formular nicht gefunden. Bitte versuchen Sie es erneut.",
-      "select_backup_first": "Bitte wählen Sie zuerst eine Sicherungsdatei aus.",
-      "restore_error": "Wiederherstellungsfehler: {{error}}",
-      "no_backup_file_or_upload": "Keine Sicherungsdatei bereitgestellt oder Upload-Fehler.",
       "complete_restore_error": "Vollständiger Wiederherstellungsfehler: {{error}}{{message}}",
       "no_complete_backup_file_or_upload": "Keine vollständige Sicherungsdatei bereitgestellt oder Upload-Fehler.",
       "import_error": "Importfehler: {{error}}",
@@ -3064,16 +2772,12 @@
       "no_backup_found_hint": "Bitte führen Sie zuerst den docker cp-Befehl aus.",
       "completed_successfully_prefix": "Direkte Dateikopie-Wiederherstellung erfolgreich abgeschlossen!",
       "failed_prefix": "Direkte Dateikopie-Wiederherstellung fehlgeschlagen:",
-      "backup_not_found_for_restoration": "Sicherungsdatei für Wiederherstellung nicht gefunden.",
-      "buttons": {
-        "yes_restore_direct_copy": "Ja, von direkter Kopie wiederherstellen"
-      }
+      "backup_not_found_for_restoration": "Sicherungsdatei für Wiederherstellung nicht gefunden."
     },
     "individual_notes": {
       "default_title_with_date": "Importierte Notiz {{date}}",
       "file_count_one": "1 Notiz",
       "file_count_many": "{{count}} Notizen",
-      "summary": "Dies importiert {{fileText}} in den Poznote-Arbeitsbereich, ohne sie einem Ordner zuzuweisen.",
       "errors": {
         "too_many_files": "Zu viele Dateien ausgewählt. Maximum erlaubt: {{max}}. Sie haben ausgewählt: {{count}}.",
         "workspace_not_found": "Arbeitsbereich existiert nicht",
@@ -3117,14 +2821,11 @@
         "workspace": "Ziel-Arbeitsbereich",
         "loading": "Laden...",
         "folder": "Zielordner",
-        "optional": "optional",
         "frontmatter_warning": "Ein folder-Schlüssel im Front-Matter einer Markdown-Datei hat Vorrang vor dem Zielordner. Dieser Ordner muss bereits existieren, sonst wird die Notiz im Stammverzeichnis des Arbeitsbereichs erstellt.",
         "zip_folders_description": "Wenn Ihre ZIP-Datei Ordner enthält, werden diese automatisch als Ordner in Poznote erstellt und ihre Hierarchie (einschließlich Unterordner) beibehalten.",
         "no_folder": "Kein Ordner (Root-Ebene)",
         "select_files": "Dateien auswählen",
         "supported_formats": "Unterstützt: .html, .md, .markdown, .txt, .json, .zip",
-        "description_html": "Importieren Sie einzelne HTML-, Markdown-, Text- oder JSON-Dateien oder ein ZIP-Archiv mit mehreren Dateien.<br><br>Der Titel wird automatisch aus dem Dateinamen erstellt (ohne Erweiterung), es sei denn, ein Titelschlüssel ist in einem Front-Matter für MD-Dateien definiert.<br><br><strong>Aufgabenlisten:</strong> .json-Dateien mit Aufgaben-Arrays und .md-Dateien mit Checkbox-Syntax (- [ ] oder - [x]) werden automatisch als Aufgabenlisten importiert.",
-        "helper": "Sie können mehrere Dateien auf einmal auswählen (Maximum 50 Dateien). Unterstützte Formate: .html, .md, .markdown, .txt, .json",
         "dropzone_title": "Dateien hier ablegen oder zum Durchsuchen klicken",
         "clear_selection": "Auswahl entfernen",
         "selected_count": "{{count}} Dateien ausgewählt",
@@ -3207,10 +2908,6 @@
       "ok": "OK",
       "no_zip_selected_title": "Keine ZIP-Datei ausgewählt",
       "no_zip_selected_restore": "Bitte wählen Sie eine vollständige ZIP-Sicherungsdatei aus, bevor Sie fortfahren.",
-      "no_zip_selected_notes": "Bitte wähle vor dem Import eine ZIP-Datei mit Notizen aus.",
-      "no_zip_selected_attachments": "Bitte wählen Sie eine ZIP-Datei mit Anhängen aus, bevor Sie mit dem Import fortfahren.",
-      "no_sql_selected_title": "Keine SQL-Datei ausgewählt",
-      "no_sql_selected_body": "Bitte wählen Sie eine SQL-Datei aus, bevor Sie mit dem Datenbankimport fortfahren.",
       "no_files_selected_title": "Keine Dateien ausgewählt",
       "no_files_selected_body": "Bitte wählen Sie eine oder mehrere HTML- oder Markdown-Dateien aus, bevor Sie mit dem Import fortfahren.",
       "too_many_files_title": "Zu viele Dateien ausgewählt",
@@ -3271,122 +2968,13 @@
       "summary": "{{imported}} Notiz(en) importiert, {{updated}} aktualisiert."
     }
   },
-  "markdown_guide": {
-    "page_title": "Markdown-Anleitung",
-    "title": "Markdown-Anleitung",
-    "toc": {
-      "label": "Inhaltsverzeichnis",
-      "title": "Inhaltsverzeichnis"
-    },
-    "common": {
-      "syntax": "Syntax",
-      "result": "Ergebnis"
-    },
-    "sections": {
-      "headers": {
-        "title": "Überschriften",
-        "heading1": "Überschrift 1",
-        "heading2": "Überschrift 2",
-        "heading3": "Überschrift 3"
-      },
-      "text_formatting": {
-        "title": "Textformatierung",
-        "bold": "fetter Text",
-        "italic": "kursiver Text",
-        "strikethrough": "durchgestrichener Text",
-        "inline_code": "Inline-Code"
-      },
-      "unordered_lists": {
-        "title": "Ungeordnete Listen",
-        "item_one": "Erstes Element",
-        "item_two": "Zweites Element",
-        "nested_item": "Verschachteltes Element"
-      },
-      "ordered_lists": {
-        "title": "Geordnete Listen",
-        "first": "Erstes",
-        "second": "Zweites",
-        "third": "Drittes"
-      },
-      "checkboxes": {
-        "title": "Kontrollkästchen",
-        "unchecked_note": "Nicht markiertes Element (nur ein Leerzeichen!)",
-        "unchecked": "Nicht markiertes Element",
-        "checked": "Markiertes Element"
-      },
-      "images": {
-        "title": "Bilder",
-        "alt_text": "Alternativtext",
-        "preview": "(Bildvorschau)"
-      },
-      "urls": {
-        "title": "URLs",
-        "link_text": "Link-Text"
-      },
-      "code_blocks": {
-        "title": "Code-Blöcke"
-      },
-      "quotes": {
-        "title": "Zitate",
-        "quote_text": "Dies ist ein Zitat",
-        "quote_line2": "das sich über zwei Zeilen erstreckt"
-      },
-      "line_breaks": {
-        "title": "Zeilenumbrüche",
-        "description": "Ein einzelner Zeilenumbruch im Bearbeitungsmodus erzeugt einen Zeilenumbruch in der Vorschau.",
-        "first_line": "Erste Zeile",
-        "second_line": "Zweite Zeile"
-      },
-      "horizontal_rule": {
-        "title": "Horizontale Linie"
-      },
-      "tables": {
-        "title": "Tabellen",
-        "col_name": "Name",
-        "col_value": "Wert"
-      },
-      "math": {
-        "title": "Mathematische Gleichungen",
-        "inline": {
-          "title": "Inline-Gleichungen"
-        },
-        "block": {
-          "title": "Block-Gleichungen"
-        },
-        "examples": {
-          "title": "Weitere Beispiele"
-        }
-      },
-      "mermaid": {
-        "title": "Mermaid-Diagramme",
-        "node_a": "Markdown schreiben",
-        "node_b": "Diagramm benötigt?",
-        "node_c": "Mermaid verwenden",
-        "node_d": "Weiterschreiben",
-        "edge_yes": "Ja",
-        "edge_no": "Nein"
-      }
-    }
-  },
   "public": {
-    "button": "Geteilte Notizen",
-    "view_public_notes": "Geteilte Notizen anzeigen",
-    "page": {
-      "title": "Geteilte Notizen",
-      "no_public_notes": "Noch keine geteilten Notizen.",
-      "public_hint": "Teilen Sie eine Notiz, indem Sie auf die Wolken-Schaltfläche in der Notiz-Symbolleiste klicken."
-    },
     "filter_placeholder": "Nach Name oder Token filtern...",
     "no_filter_results": "Keine Einträge entsprechen Ihrer Suche.",
-    "filter_all": "Alle",
-    "filter_notes": "Notizen",
-    "filter_folders": "Ordner",
     "sort_label": "Freigaben sortieren",
     "sort_name": "Nach Name sortieren",
     "sort_updated": "Nach letzter Änderung sortieren",
     "sort_shared": "Nach Freigabedatum sortieren",
-    "no_shared_notes": "Noch keine geteilten Notizen.",
-    "no_shared_folders": "Noch keine geteilten Ordner.",
     "no_shares": "Noch keine Freigaben.",
     "no_shares_hint": "Beim Teilen erhält eine Notiz oder ein Ordner einen Link, der sich in jedem Browser ohne Poznote-Konto öffnen lässt.",
     "no_shares_note": "Um eine Notiz zu teilen, öffnen Sie sie und klicken Sie auf {{icon}} in ihrer Symbolleiste, oder wählen Sie „{{share}}“ in ihrem Menü in der Seitenleiste.",
@@ -3396,7 +2984,6 @@
     "no_shares_list": "Die Freigaben dieses Arbeitsbereichs werden hier aufgelistet, zusammen mit dem, was andere Benutzer mit Ihnen teilen.",
     "restrict_users": "Auf Benutzer beschränken",
     "restrict_users_mobile": "Beschränken",
-    "restrict_users_placeholder": "Benutzer auswählen...",
     "restricted_badge": "Eingeschränkt",
     "restricted_help": "Bei eingeschränktem Zugang können nur die aufgeführten Benutzer nach dem Anmelden auf diesen Share zugreifen.",
     "disabled_badge": "Unzugänglich",
@@ -3440,9 +3027,7 @@
     },
     "no_users_found": "Keine anderen Benutzer gefunden",
     "users_loading": "Benutzer werden geladen...",
-    "shared_with_me": "Mit mir geteilt",
     "shared_by": "Geteilt von",
-    "no_shared_with_me": "Es wurde noch nichts mit Ihnen geteilt.",
     "expand_all": "Alle ausklappen",
     "collapse_all": "Alle einklappen",
     "expand_folder": "Ordner ausklappen",
@@ -3453,10 +3038,6 @@
     "access_denied_message": "Sie haben keine Berechtigung, diesen Inhalt anzuzeigen.",
     "table": {
       "name": "Name",
-      "note": "Notiz",
-      "path": "Pfad",
-      "url": "Geteilte URL",
-      "folder": "Ordner",
       "token": "Link",
       "actions": "Aktionen"
     },
@@ -3467,18 +3048,10 @@
       "url_copied": "URL kopiert!",
       "revoke": "Widerrufen"
     },
-    "direct_share": "Geteilte Notiz",
     "via_folder": "Über Ordner geteilt",
-    "shared_folder_title": "Geteilter Ordner",
     "note_shared_through_folder": "Notiz über einen übergeordneten Ordner geteilt",
     "folder_shared_through_parent": "Ordner über übergeordneten Ordner geteilt",
     "token_help": "Der benutzerdefinierte Link ist der eindeutige Teil, den Sie in der öffentlichen URL wählen. Wenn Sie zum Beispiel projekt-2026 verwenden, wird daraus für eine Notiz https://ihre-domain.beispiel/projekt-2026 und für einen Ordner https://ihre-domain.beispiel/folder/projekt-2026.",
-    "indexable": "Indexierbar",
-    "password_protected": "Passwortgeschützt",
-    "add_password_title": "Passwortschutz hinzufügen",
-    "change_password_title": "Passwort ändern",
-    "password_remove_hint": "Leer lassen, um den Passwortschutz zu entfernen.",
-    "enter_new_password": "Neues Passwort eingeben",
     "protection": {
       "title": "Passwortgeschützt",
       "note_heading": "Passwortgeschützt",
@@ -3517,8 +3090,6 @@
       "locked": "Jemand anderes bearbeitet diese Notiz gerade. Bitte versuchen Sie es später erneut.",
       "lock_lost": "Jemand anderes bearbeitet diese Notiz jetzt. Ihre letzten Änderungen können nicht gespeichert werden."
     },
-    "tree_tools": "Ordnerbaum",
-    "tree_search_hint": "Suchergebnisse werden automatisch aufgeklappt angezeigt.",
     "access_denied_hint": "Nur die vom Besitzer ausgewählten Konten können diese Freigabe öffnen. Wenden Sie sich an den Besitzer oder den Administrator, wenn Sie Zugriff benötigen.",
     "token_update_failed": "Token konnte nicht aktualisiert werden"
   },
@@ -3940,18 +3511,6 @@
   "folder_icon": {
     "default": "Standard"
   },
-  "shared_folders": {
-    "page": {
-      "title": "Geteilte Ordner",
-      "no_shared_folders": "Noch keine geteilten Ordner.",
-      "shared_folders_hint": "Teilen Sie einen Ordner, indem Sie auf die Wolken-Schaltfläche im Ordnermenü klicken."
-    },
-    "button": "Geteilte Ordner",
-    "view_shared_folders": "Geteilte Ordner anzeigen",
-    "filter_placeholder": "Nach Ordnername oder Token filtern...",
-    "empty": "Keine geteilten Ordner gefunden.",
-    "confirm_revoke": "Sind Sie sicher, dass Sie die Freigabe für diesen Ordner widerrufen möchten? Alle Notizen in diesem Ordner werden ebenfalls nicht mehr geteilt."
-  },
   "search_replace": {
     "search_placeholder": "Suchen...",
     "replace_placeholder": "Ersetzen...",
@@ -3968,7 +3527,6 @@
     "replaced_all": "{{count}} Ersetzung(en) durchgeführt"
   },
   "multiuser": {
-    "acting_as": "als {{user}}",
     "admin": {
       "id": "ID",
       "username": "Benutzer",
@@ -3992,7 +3550,6 @@
       "export_csv": "CSV exportieren",
       "edit_user": "Benutzer bearbeiten",
       "filter_placeholder": "Benutzer filtern...",
-      "hide_inactive": "Deaktivierte Konten ausblenden",
       "pager": {
         "previous": "Zurück",
         "next": "Weiter",
@@ -4015,7 +3572,6 @@
       "toggle_admin": "Administrator-Berechtigungen gewähren oder entziehen",
       "admin_id_1_locked": "Die Administrator-Rolle kann für Benutzer-ID 1 nicht entfernt werden",
       "email_usage_note": "Benutzer können sich mit ihrer E-Mail-Adresse statt mit ihrem Benutzernamen anmelden. E-Mail-Adressen werden außerdem für die OIDC-Authentifizierung verwendet, wenn diese konfiguriert ist. Poznote sendet keine E-Mails.",
-      "admin_note": "Verwenden Sie das Admin-Kontrollkästchen, um Administrator-Berechtigungen für einen anderen Benutzer zu gewähren oder zu entziehen.",
       "account_access": {
         "column": "Notizzugriff",
         "title": "Notizzugriff",
@@ -4027,18 +3583,7 @@
       "password_management": {
         "manage_password": "Passwort",
         "reset_password": "Passwort zurücksetzen",
-        "set_password": "Passwort festlegen",
         "reset_to_default": "Auf Standardpasswort zurücksetzen",
-        "modal_help": "Legen Sie ein eigenes Passwort für dieses Konto fest oder setzen Sie es auf den Standard zurück.",
-        "current_mode": "Aktueller Modus",
-        "set_help": "Mindestens 4 Zeichen.",
-        "reset_help": "Entfernt das eigene Passwort und stellt das Standardpasswort für diesen Benutzer wieder her.",
-        "reset_confirm": "Passwort von \"{{username}}\" auf den Standard zurücksetzen?",
-        "set_new_password": "Neues Passwort für \"{{username}}\":",
-        "reset_success": "Passwort auf den Standard zurückgesetzt.",
-        "set_success": "Passwort erfolgreich aktualisiert.",
-        "status_custom": "Benutzerdefiniert",
-        "status_default": "Standard",
         "status_custom_detail": "Dieser Benutzer verwendet ein benutzerdefiniertes Passwort.",
         "status_default_detail": "Dieser Benutzer verwendet das Standardpasswort.",
         "changed_at_prefix": "Aktualisiert:",
@@ -4071,10 +3616,8 @@
       "delete_confirm_placeholder": "Benutzernamen zur Bestätigung eingeben",
       "maintenance": {
         "title": "Hauptdatenbank neu aufbauen",
-        "subtitle": "Benutzerprofile und öffentliche Freigabelinks wiederherstellen",
         "description": "Die Hauptdatenbank (master.db) speichert die Benutzerinformationen, ihre öffentlichen Links und die globalen Einstellungen von Poznote. Geht diese Datei verloren oder wird sie beschädigt, oder funktionieren einige öffentliche Links nicht mehr, nachdem Benutzerordner von Hand kopiert wurden, durchsucht dieses Werkzeug Ihre Ordner „data/users“, um die Konten automatisch neu zu registrieren, ihre echten Namen aus den persönlichen Datenbanken wiederherzustellen und alle öffentlichen Freigabelinks wiederherzustellen.",
         "repair_registry": "Neu aufbauen",
-        "repair_registry_confirm": "Alle Benutzerordner werden durchsucht und die Hauptdatenbank wird neu aufgebaut. Fortfahren?",
         "repair_registry_success": "Hauptdatenbank erfolgreich neu aufgebaut:\n\n- {{scanned}} Ordner durchsucht\n- {{added}} Benutzer wiederhergestellt\n- {{links}} Freigabelinks neu aufgebaut",
         "repair_registry_skipped": "- {{skipped}} Freigabelinks bei einem anderen Konto belassen",
         "repair_registry_error": "Fehler beim Neuaufbau: {{error}}"
@@ -4117,25 +3660,16 @@
     "warning": "Verlassen Sie sich nicht ausschließlich auf diese Funktion als Backup-Lösung.\nExportieren Sie Ihre Daten regelmäßig über die Backup-Funktion in den Einstellungen.",
     "confirm_push": "Alle Notizen und Anhänge zu {{provider}} pushen? Vorhandene Dateien werden aktualisiert und Dateien, die nicht mehr in Poznote vorhanden sind, werden aus dem Repository gelöscht.",
     "confirm_pull": "Alle Notizen und Anhänge von {{provider}} pullen? Lokale Daten werden mit der Remote-Version überschrieben. Notizen, die auf {{provider}} nicht gefunden werden, werden in den Papierkorb verschoben.",
-    "confirm_auto_pull": "Eine neue Sitzung wurde gestartet. Möchten Sie Änderungen von {{provider}} abrufen?",
     "confirm_auto_pull_warning": "Eine neue Sitzung wurde gestartet. Möchten Sie Änderungen von {{provider}} abrufen?\n\nLokale Notizen, die nicht auf {{provider}} gefunden werden, werden in den Papierkorb verschoben.",
-    "auto_pull_complete": "Git-Synchronisation abgeschlossen. Seite wird aktualisiert...",
-    "auto_pull_no_changes": "Git-Synchronisation abgeschlossen. Keine Änderungen gefunden.",
-    "pulling": "Änderungen abrufen...",
     "starting": "Synchronisierung...",
     "completed": "Fertig!",
     "config": {
-      "title": "Konfiguration",
       "status": "Status",
       "repository": "Repository",
       "branch": "Branch",
-      "mode": "Synchronisierungsmodus",
       "token": "Zugriffstoken",
       "token_set": "Konfiguriert",
-      "token_missing": "Nicht konfiguriert",
       "not_configured": "Nicht konfiguriert",
-      "not_configured_yet": "Zu konfigurieren",
-      "hint": "Die {{provider}}-Synchronisierung ist deaktiviert. Ein Administrator kann sie in Einstellungen > Admin-Werkzeuge aktivieren.",
       "hint_enable": "Die Git-Synchronisierung ist deaktiviert. Ein Administrator kann sie in Einstellungen > Admin-Werkzeuge aktivieren.",
       "provider": "Anbieter",
       "api_base": "API-Basis-URL",
@@ -4152,31 +3686,14 @@
       "saving": "Konfiguration gespeichert"
     },
     "test": {
-      "title": "Verbindung testen",
       "button": "Verbindung testen"
     },
-    "last_sync": {
-      "title": "Letzte Synchronisierung",
-      "action": "Aktion",
-      "time": "Zeit",
-      "pushed": "Gesendet",
-      "pulled": "Abgerufen",
-      "notes": "Notizen"
-    },
     "actions": {
-      "title": "Synchronisierungsaktionen",
-      "workspace": "Arbeitsbereich: {{workspace}}",
-      "target_workspace": "Zielarbeitsbereich",
-      "all_workspaces": "Alle Arbeitsbereiche",
       "home_hint": "Senden und Abrufen können über die Seitenleiste der Startseite ausgeführt werden",
       "push": {
-        "title": "An {{provider}} senden",
-        "description": "Exportiert alle Notizen und Anhänge als flache Dateien zu {{provider}}. Aktualisiert vorhandene Dateien und entfernt Dateien, die in Poznote nicht mehr vorhanden sind.",
         "button": "Senden"
       },
       "pull": {
-        "title": "Von {{provider}} abrufen",
-        "description": "Importiert alle Notizen und Anhänge von {{provider}}. Überschreibt lokale Inhalte und verschiebt Notizen, die nicht im Repository vorhanden sind, in den Papierkorb.",
         "button": "Abrufen"
       }
     },
@@ -4199,15 +3716,6 @@
       "show_changes": "Nur Änderungen",
       "show_all": "Alle anzeigen",
       "no_changes": "Keine Änderungen im Debug gefunden."
-    },
-    "not_configured": {
-      "title": "{{provider}}-Synchronisierung nicht konfiguriert",
-      "description": "Um die {{provider}}-Synchronisierung zu verwenden, müssen Sie Ihre {{provider}}-Anmeldedaten in der .env-Datei konfigurieren.",
-      "steps_title": "Konfigurationsanleitung",
-      "step1": "Erstellen Sie ein persönliches {{provider}}-Zugriffstoken unter mit dem Bereich 'repo'",
-      "step2": "Erstellen Sie ein {{provider}}-Repository (öffentlich oder privat) für Ihre Notizen",
-      "step3": "Fügen Sie die Konfiguration zu Ihrer .env-Datei hinzu",
-      "step4": "Starten Sie die Anwendung neu, damit die Änderungen wirksam werden"
     }
   },
   "sort": {
@@ -4285,8 +3793,6 @@
     }
   },
   "workspace_menu": {
-    "acting_as": " (als {{user}})",
-    "workspaces": "Arbeitsbereiche",
     "logout": "Abmelden"
   },
   "page_title": {
@@ -4301,27 +3807,17 @@
       "scan_button": "Nach verwaisten Anhängen suchen",
       "delete_button": "Verwaiste Anhänge löschen",
       "delete_confirm": "Sind Sie sicher, dass Sie diese Dateien dauerhaft löschen möchten?",
-      "table_user_id": "Benutzer-ID",
       "table_total_files": "Dateien gesamt",
-      "table_orphans_found": "Verwaiste Anhänge gefunden",
       "table_details": "Dateien",
-      "orphans_label": "verwaist",
       "deleted_files": "{{count}} Dateien gelöscht",
       "table_user_id_short": "Ben.",
       "table_orphans_found_short": "Verwaist",
-      "view_files": "{{count}} Dateien anzeigen",
-      "modal_title": "Verwaiste Dateien",
-      "modal_title_user": "Verwaiste Dateien - Benutzer",
-      "files_label": "Dateien"
+      "view_files": "{{count}} Dateien anzeigen"
     },
     "storage_stats": {
       "title": "Speicherstatistik",
       "description": "Anzahl der Notizen und belegter Speicherplatz pro Konto.",
       "quota_click_tip": "Tipp: Klicken Sie auf einen Quotenwert in der Tabelle, um ihn für dieses Konto direkt zu ändern.",
-      "user_description": "Anzahl der Notizen und belegter Speicherplatz Ihres Kontos.",
-      "user_s3_notice": "Anhänge werden gemäß der Konfiguration des Administrators in einem S3-Speicher statt lokal gespeichert.",
-      "db_help": "Die Datenbank enthält Ihre Einstellungen und den Rohtext Ihrer Notizen für die schnelle Suche.",
-      "files_help": "Die Dateien sind die Inhalte deiner Notizen.",
       "table_id": "ID",
       "table_account": "Konto",
       "table_notes": "Notizen",
@@ -4518,7 +4014,6 @@
     }
   },
   "backlinks": {
-    "title": "Backlinks",
     "mentions": {
       "show": "Text um jeden Link anzeigen",
       "hide": "Text um jeden Link ausblenden",
@@ -4571,8 +4066,7 @@
       "mismatch": "Die neuen Passwörter stimmen nicht überein",
       "too_short": "Das Passwort muss mindestens 4 Zeichen lang sein",
       "incorrect_current": "Das aktuelle Passwort ist falsch"
-    },
-    "success": "Passwort erfolgreich geändert."
+    }
   },
   "app_passwords": {
     "status": {
@@ -4710,11 +4204,9 @@
   },
   "oidc_admin": {
     "title": "OIDC-Konfiguration",
-    "description": "Konfigurieren Sie die OpenID Connect (SSO)-Authentifizierung. Client ID und Client Secret werden aus Sicherheitsgründen in der .env-Datei konfiguriert.",
     "saved": "OIDC-Konfiguration erfolgreich gespeichert.",
     "error_saving": "Fehler beim Speichern einiger Einstellungen. Bitte versuchen Sie es erneut.",
     "error_csrf": "Ungültige Formularübermittlung. Bitte versuchen Sie es erneut.",
-    "deprecated": "Veraltet",
     "section_general": "Allgemein",
     "section_credentials": "Anmeldedaten",
     "section_advanced": "Erweitert",
@@ -4724,8 +4216,6 @@
       "enabled": "OIDC-Authentifizierung aktivieren",
       "provider_name": "Anbietername",
       "issuer": "Issuer-URL",
-      "client_id": "Client ID",
-      "client_secret": "Client Secret",
       "scopes": "Scopes",
       "discovery_url": "Discovery-URL",
       "redirect_uri": "Redirect-URI",
@@ -4738,7 +4228,6 @@
       "max_users": "Maximale Anzahl an Konten",
       "allowed_users": "Erlaubte Benutzer",
       "api_audience": "JWT-Audience der API",
-      "disable_normal_login": "Anmeldung mit Benutzername/Passwort deaktivieren (nur SSO)",
       "disable_basic_auth": "HTTP Basic Auth für die API deaktivieren"
     },
     "hints": {
@@ -4758,7 +4247,6 @@
       "max_users_current": "Aktuell: {{count}} Profil(e).",
       "allowed_users": "E-Mail oder Benutzernamen eingeben und mit der Eingabetaste hinzufügen. Leer lassen, um alle authentifizierten Benutzer zuzulassen.",
       "api_audience": "Akzeptierter aud-Claim für API-Anfragen mit OIDC Bearer JWT. Leer lassen, um die Client ID zu verwenden. Mehrere Audiences mit Kommas trennen.",
-      "disable_normal_login": "Wenn aktiviert, ist auf der Login-Seite nur die OIDC-Anmeldung verfügbar",
       "disable_normal_login_env": "Um die Passwortanmeldung zu deaktivieren (nur SSO), setzen Sie POZNOTE_OIDC_DISABLE_NORMAL_LOGIN=true in Ihrer .env-Datei.",
       "disable_normal_login_active": "(Derzeit aktiv)",
       "sso_only_admin_password": "Sie können diese Instanz auf reines SSO umstellen, indem Sie POZNOTE_OIDC_DISABLE_NORMAL_LOGIN=true in der .env-Datei setzen.",
@@ -4778,17 +4266,9 @@
     "disabled": "SMTP-Konfiguration deaktiviert.",
     "error_saving": "Fehler beim Speichern der SMTP-Konfiguration.",
     "error_csrf": "Ungültige Formularübermittlung. Bitte versuchen Sie es erneut.",
-    "section_delivery": "Zustellung von Erinnerungs-E-Mails",
     "section_provider": "SMTP-Anbieter",
-    "section_links": "Links",
-    "section_test": "Test",
     "security_none": "Keine",
-    "actions": {
-      "enable": "SMTP aktivieren",
-      "disable": "SMTP deaktivieren"
-    },
     "status": {
-      "configured": "Konfiguriert",
       "not_configured": "Nicht konfiguriert"
     },
     "fields": {
@@ -4798,22 +4278,14 @@
       "security": "Verschlüsselung",
       "username": "Benutzername",
       "password": "Passwort",
-      "clear_password": "Gespeichertes Passwort löschen",
       "from_email": "Absender-E-Mail",
-      "from_name": "Absendername",
-      "app_url": "Anwendungs-URL",
-      "test_recipient": "Testempfänger"
+      "from_name": "Absendername"
     },
     "hints": {
-      "enabled": "Wenn aktiviert, kann Poznote diesen SMTP-Anbieter zum Senden von E-Mails verwenden.",
       "security_summary": "STARTTLS verwendet normalerweise Port 587 und wechselt nach dem Verbindungsaufbau zu TLS. SSL/TLS ist ab der Verbindung verschlüsselt, normalerweise auf Port 465. „Keine“ verschlüsselt die Verbindung nicht.",
       "security_tls": "STARTTLS: Standardverbindung, danach Wechsel zu TLS, normalerweise Port 587.",
       "security_ssl": "SSL/TLS: ab der Verbindung verschlüsselt, normalerweise Port 465.",
-      "security_none": "Keine: keine Verschlüsselung, nur für ein lokales Relay oder ein vertrauenswürdiges Netzwerk.",
-      "password_configured": "Ein Passwort ist konfiguriert. Lassen Sie das Feld leer, um es beizubehalten.",
-      "password_empty": "Kein Passwort konfiguriert.",
-      "app_url": "Wird verwendet, um einen direkten Notizlink in Erinnerungs-E-Mails einzufügen. Dieser Wert wird automatisch erkannt; ändern Sie ihn, wenn Ihre öffentliche URL anders ist.",
-      "test_recipient": "Verwenden Sie dies, um den Anbieter zu überprüfen, bevor Sie die SMTP-Konfiguration aktivieren."
+      "security_none": "Keine: keine Verschlüsselung, nur für ein lokales Relay oder ein vertrauenswürdiges Netzwerk."
     },
     "test": {
       "button": "Test-E-Mail senden",
@@ -4924,8 +4396,6 @@
     "removed": "Erinnerung entfernt",
     "repeats": "Wiederholt sich",
     "just_now": "Gerade eben",
-    "new_notifications": "Sie haben",
-    "notification_s": "Benachrichtigung(en)",
     "email": {
       "subject": "Erinnerung: {{note}}",
       "intro": "Eine Erinnerung ist in Poznote fällig.",
@@ -4940,13 +4410,6 @@
     },
     "modal": {
       "title": "Erinnerung",
-      "date_label": "Datum und Uhrzeit",
-      "in_30min": "30 Min",
-      "in_1h": "1 Stunde",
-      "in_3h": "3 Stunden",
-      "tomorrow": "Morgen",
-      "in_1week": "1 Woche",
-      "remove": "Erinnerung entfernen",
       "email_toggle": "Mir eine E-Mail senden",
       "email_hint": "An {{email}}",
       "select_date": "Bitte wählen Sie Datum und Uhrzeit",
@@ -4989,7 +4452,6 @@
   "note_lock": {
     "banner": "Nur lesen: {{user}} bearbeitet diese Notiz gerade.",
     "current_user_other_tab": "Nur lesen: Diese Notiz wird bereits in einem anderen Tab oder auf einem anderen Gerät vom selben Benutzer bearbeitet.",
-    "checking": "Bearbeitungszugriff wird geprüft...",
     "unavailable": "Nur lesen: Der Bearbeitungszugriff für diese Notiz konnte nicht geprüft werden.",
     "another_user": "ein anderer Benutzer",
     "popup_title": "Achtung",
@@ -5028,7 +4490,6 @@
     "note_changed_conflict": "Diese Notiz wurde außerhalb dieses Tabs geändert, während Sie hier ungespeicherte Änderungen haben. Die beiden Änderungen überschneiden sich und konnten nicht automatisch zusammengeführt werden."
   },
   "dashboard": {
-    "title": "Notiz-Board",
     "empty": "Noch keine favorisierten Notizen. Markieren Sie Notizen als Favoriten, um sie an dieses Board zu heften.",
     "filter_placeholder": "Nach Titel, Inhalt oder Tag filtern...",
     "pin_note": "Oben anheften",
@@ -5036,18 +4497,11 @@
     "pin_error": "Der Anheft-Status konnte nicht aktualisiert werden.",
     "reorder_error": "Die Reihenfolge der Karten konnte nicht gespeichert werden.",
     "others_section": "Andere",
-    "unpin": "Aus Favoriten entfernen",
-    "no_folder": "Andere Notizen",
-    "toggle_all": "Alle Notizen anzeigen",
-    "toggle_favorites": "Nur Favoriten anzeigen",
     "view": {
-      "button": "Ansicht",
-      "size": "Kartengröße",
       "size_small": "Klein",
       "size_medium": "Mittel",
       "size_large": "Groß",
       "size_wide": "Breit",
-      "layout": "Anordnung",
       "layout_grid": "Raster",
       "layout_list": "Liste",
       "full_height": "Karten in voller Höhe"
@@ -5055,7 +4509,6 @@
     "scope": {
       "title": "Bereich",
       "hint": "Wähle die anzuzeigenden Arbeitsbereiche. Ein Tag wählt alle Arbeitsbereiche aus, die ihn tragen.",
-      "menu_item": "Mehrere Arbeitsbereiche...",
       "all": "Alle Arbeitsbereiche",
       "by_tag": "Nach Tag",
       "workspaces": "Arbeitsbereiche",
@@ -5071,7 +4524,6 @@
       "manage_workspaces": "Arbeitsbereiche verwalten"
     },
     "modified": {
-      "button": "Nach letzter Änderung filtern",
       "any": "Jederzeit",
       "today": "Heute",
       "week": "Letzte 7 Tage",
@@ -5080,7 +4532,6 @@
       "year": "Letzte 12 Monate"
     },
     "tag_filter": {
-      "button": "Nach Tag filtern",
       "all": "Alle Tags",
       "empty": "Keine Tags auf diesem Board.",
       "search": "Tags filtern...",
@@ -5543,7 +4994,6 @@
     "progress": "{{completed}} von {{total}} Aufgaben erledigt",
     "filter_all": "Alle",
     "filter_open": "Offen",
-    "filter_important": "Wichtig",
     "filter_overdue": "Überfällig",
     "filter_dated": "Mit Datum",
     "filter_completed": "Erledigt",
@@ -5899,11 +5349,6 @@
     "delete_line": "Zeile löschen",
     "tree_open_new_tab": "Notiz in einem neuen Tab öffnen, oder das Kanban-Board des Ordners"
   },
-  "account_note": {
-    "banner": "Notiz aus dem Konto {{account}}, schreibgeschützt",
-    "open_to_edit": "Zum Bearbeiten öffnen",
-    "not_found": "Diese Notiz ist nicht mehr verfügbar."
-  },
   "tree_selection": {
     "count": "{{count}} ausgewählt",
     "delete_title": "{{count}} Elemente löschen",
@@ -6065,7 +5510,6 @@
       "disabled": "Offline-Notizen sind deaktiviert.",
       "disabled_hint": "Legen Sie unter Einstellungen, Offline-Notizen fest, wie viele Tage an Notizen behalten werden.",
       "no_notes": "Keine Notizen offline verfügbar.",
-      "no_folders": "Keine Ordner offline behalten.",
       "own_account_only": "Offline-Kopien werden nur für Ihr eigenes Konto behalten."
     },
     "info": {

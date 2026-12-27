@@ -8,8 +8,7 @@
   },
   "markdown_syntax": {
     "menu_item": "Markdown 语法",
-    "page_title": "Markdown 语法",
-    "heading": "Poznote 支持的 Markdown 语法"
+    "page_title": "Markdown 语法"
   },
   "common": {
     "notes": "笔记",
@@ -17,9 +16,7 @@
     "back": "返回",
     "back_to_notes": "笔记",
     "home": "主页",
-    "back_to_settings": "返回设置",
     "close": "关闭",
-    "disable": "禁用",
     "cancel": "取消",
     "confirm": "确认",
     "confirm_action": "确认操作",
@@ -27,20 +24,7 @@
     "save": "保存",
     "untitled": "无标题",
     "login": {
-      "fields": {
-        "username": "用户名",
-        "username_or_email": "用户名或邮箱",
-        "password": "密码",
-        "profile": "个人资料"
-      },
-      "button": "登录",
-      "no_profiles": "没有可用的个人资料。请联系管理员。",
-      "oidc_button": "使用 {{provider}} 继续",
-      "documentation": "Poznote 文档",
-      "redirecting": "正在重定向...",
-      "errors": {
-        "invalid_credentials": "用户名或密码错误。"
-      }
+      "button": "登录"
     },
     "download": "下载",
     "print": "打印",
@@ -65,10 +49,8 @@
     "yes": "是",
     "no": "否",
     "not_available": "不可用",
-    "not_specified": "未指定",
     "apply": "应用",
     "at": "于",
-    "kanban": "看板",
     "scroll_top": "转到笔记顶部",
     "scroll_bottom": "转到笔记底部",
     "outline": {
@@ -80,19 +62,10 @@
     },
     "link_copied": "链接已复制",
     "ok": "确定",
-    "caution": "注意",
-    "tip": "提示",
-    "important": "重要",
-    "note": "笔记",
     "access_denied": "拒绝访问",
     "scroll_left": "向左滚动",
     "scroll_right": "向右滚动",
     "calendar": "日历",
-    "date": {
-      "days_ago": "天前",
-      "today": "今天",
-      "yesterday": "昨天"
-    },
     "network_error": "网络错误",
     "none": "无",
     "show_more_notes": "显示更多（还剩 {{count}} 条）",
@@ -124,21 +97,13 @@
     }
   },
   "kanban": {
-    "title": "看板 - {{folder}}",
-    "view_label": "看板视图",
     "uncategorized": "在父文件夹中",
     "empty": {
       "title": "没有子文件夹",
       "message": "创建子文件夹以在此处将它们显示为列。"
     },
     "actions": {
-      "enable": "启用看板视图",
-      "disable": "禁用看板视图",
       "open": "打开看板视图"
-    },
-    "notifications": {
-      "activated_title": "看板视图已启用",
-      "activated_message": "此文件夹现在处于看板模式。点击其图标打开看板。"
     },
     "completed": {
       "show": "显示已完成",
@@ -164,11 +129,6 @@
     "add_column": "添加列",
     "new_column_title": "新建列",
     "new_column_placeholder": "列名称",
-    "list": {
-      "filter_placeholder": "按看板名称筛选...",
-      "no_boards": "还没有看板。",
-      "hint": "在文件夹上启用看板视图后，它会显示在这里。"
-    },
     "add_note": "添加笔记",
     "background": {
       "button": "背景图片",
@@ -184,10 +144,6 @@
         "note_singular_html": "<strong>• {{count}}</strong> 篇笔记将被移至回收站",
         "note_plural_html": "<strong>• {{count}}</strong> 篇笔记将被移至回收站"
       }
-    },
-    "download": {
-      "starting": "正在准备下载文件夹 \"{{folder}}\"...",
-      "started": "文件夹 \"{{folder}}\" 的下载已开始"
     },
     "move_all": {
       "same_source_target": "源文件夹和目标文件夹不能相同",
@@ -212,26 +168,17 @@
       "delete_prefix": "删除文件夹时出错: {{error}}",
       "duplicate_prefix": "复制文件夹时出错: {{error}}",
       "rename_prefix": "重命名文件夹时出错: {{error}}",
-      "load_prefix": "加载文件夹时出错: {{error}}",
-      "empty_folder_prefix": "清空文件夹时出错: {{error}}"
+      "load_prefix": "加载文件夹时出错: {{error}}"
     },
     "validation": {
       "enter_folder_name": "请输入文件夹名称"
-    },
-    "empty": {
-      "title": "清空文件夹",
-      "confirm_message": "您确定要将 \"{{folder}}\" 中的所有笔记移至回收站吗？",
-      "confirm_button": "将笔记移至回收站",
-      "success_moved_to_trash": "已将文件夹 \"{{folder}}\" 中的所有笔记移至回收站"
     },
     "move_note": {
       "select_note_first": "请先选择一篇笔记再移动到文件夹。",
       "select_target_folder": "请选择目标文件夹",
       "create_and_move": "创建并移动",
       "errors": {
-        "move_prefix": "移动笔记时出错: {{error}}",
-        "duplicate_title": "目标文件夹中已存在同名笔记。",
-        "duplicate_title_root": "根目录中已存在同名笔记。"
+        "move_prefix": "移动笔记时出错: {{error}}"
       }
     },
     "subfolder": {
@@ -249,9 +196,7 @@
   },
   "excalidraw": {
     "titles": {
-      "unsaved_note": "未保存的笔记",
-      "insertion_error": "插入错误",
-      "image_not_found": "图片未找到"
+      "unsaved_note": "未保存的笔记"
     },
     "editor": {
       "titles": {
@@ -275,11 +220,6 @@
         "save_timeout": "服务器未及时响应。您的图表仍在此处打开，请尝试再次保存。"
       }
     },
-    "messages": {
-      "disabled_small_screens": "为了获得更好的用户体验，Excalidraw 编辑在小屏幕上已禁用。",
-      "disabled_mobile": "Excalidraw 编辑在移动设备上已禁用。",
-      "disabled_under_800": "Excalidraw 编辑在小于 800 像素的屏幕上已禁用。"
-    },
     "spinner": {
       "saving_note": "正在保存笔记...",
       "saving_title": "保存中"
@@ -289,9 +229,7 @@
       "save_before_editing": "编辑图表前请先保存笔记",
       "note_editor_not_found": "未找到笔记编辑器",
       "failed_to_save_try_again": "保存笔记失败。请稍后重试。",
-      "error_saving_note_prefix": "保存笔记时出错: {{error}}",
-      "insert_area_not_found": "找不到用于插入图表的笔记内容区域",
-      "image_not_found": "未找到 Excalidraw 图片。请先在编辑器中打开图表并保存。"
+      "error_saving_note_prefix": "保存笔记时出错: {{error}}"
     }
   },
   "note_reference": {
@@ -341,15 +279,12 @@
       "open_attachments": "打开附件",
       "download": "下载 {{filename}}",
       "open": "打开 {{filename}}",
-      "copy_link": "复制链接",
       "move": "移动到其他笔记"
     },
     "errors": {
       "select_file": "请选择要上传的文件。",
       "no_note_selected": "未选择笔记。",
       "file_too_large": "文件太大 (最大: {{maxSize}})。",
-      "http_error": "HTTP 错误: {{status}}",
-      "invalid_server_response": "无效的服务器响应。",
       "upload_failed": "上传失败: {{error}}",
       "deletion_failed": "删除失败: {{error}}",
       "deletion_failed_generic": "删除失败。",
@@ -373,12 +308,9 @@
       "attached_one": "已附加：{{filename}}",
       "attached_many": "已附加 {{count}} 个文件",
       "deleted_success": "附件删除成功",
-      "link_copied": "链接已复制！",
       "moved_success": "附件已移动到「{{heading}}」"
     },
     "page": {
-      "title": "管理附件",
-      "subtitle": "管理笔记的附件:",
       "upload_section_title": "上传新附件",
       "drag_drop_info": "您可以将文件拖放到下方（可多个）:",
       "all_types_accepted": "接受所有文件类型 (最大 200MB)",
@@ -388,8 +320,7 @@
       "preview_alt": "预览",
       "uploaded_prefix": "已上传: ",
       "open_in_new_tab": "在新标签页中打开",
-      "pdf_label": "PDF",
-      "inline_images_hidden_notice": "直接插入笔记内容的图片仍会作为附件存储，但此处会隐藏它们，以避免混淆。"
+      "pdf_label": "PDF"
     },
     "modals": {
       "delete": {
@@ -406,22 +337,12 @@
       }
     },
     "list": {
-      "title": "包含附件的笔记",
       "no_attachments": "目前没有笔记包含附件。",
-      "back_to_notes": "笔记",
-      "manage_attachments": "管理附件",
-      "attachment_count_singular": "1个附件",
-      "attachment_count_plural": "{{count}}个附件",
-      "hint": "在笔记工具栏中使用回形针按钮向笔记添加附件。",
       "filter_placeholder": "按笔记标题或附件名称过滤...",
       "no_filter_results": "没有与您的搜索匹配的笔记。",
       "show_thumbnails": "在此列表显示缩略图",
-      "show_inline_images": "同时显示笔记内容中已可见的图片",
       "all_file_types": "所有类型",
       "file_type_filter": "按文件类型筛选",
-      "download": "下载",
-      "grid_view": "网格视图",
-      "list_view": "列表视图",
       "pager_status": "第 {{page}} 页，共 {{pages}} 页，{{total}} 个附件"
     },
     "context_menu": {
@@ -481,13 +402,10 @@
       "install_app": "将 Poznote 作为应用安装到您的设备（PWA）。",
       "check_updates": "检查是否有新版本的 Poznote。",
       "backup_export": "将您的笔记、附件和数据库下载为备份。",
-      "restore_import": "恢复备份或将笔记导入此实例。",
-      "storage_stats_user": "查看您的笔记和附件占用了多少存储空间。",
       "delete_account": "永久删除您的账户及其所有数据。",
       "login_display": "自定义登录页面显示的标题。",
       "language": "更改界面语言。",
       "main_font": "选择整个应用使用的字体。",
-      "markdown_font": "选择 Markdown 编辑器使用的字体。",
       "markdown_default_view_mode": "选择笔记以预览、编辑、实时预览、富文本还是分栏模式打开。",
       "markdown_new_note_view_mode": "选择新建的笔记以分栏、编辑、实时预览还是富文本模式打开。选择实时预览或富文本后，其他笔记也会切换到该视图。在手机上新笔记不会以分栏模式打开。",
       "font_size": "调整笔记、侧边栏、代码块、文件夹路径/标签/附件/反向链接行、大纲以及设置页面的字体大小。",
@@ -498,10 +416,7 @@
       "note_age_filter": "仅显示在所选天数内更新过的笔记。",
       "tasklist_insert_order": "选择新任务添加到任务列表的顶部还是底部。",
       "diary_date_format": "选择用于命名新日记条目的日期格式。",
-      "show_created": "在笔记标题栏显示创建日期。",
-      "note_icons": "在笔记列表的标题旁显示自定义图标。",
       "note_color_palette": "自定义笔记可用的颜色调色板。",
-      "folder_counts": "在每个文件夹旁显示笔记数量。",
       "notes_without_folders": "将没有文件夹的笔记显示在文件夹列表之后而不是之前。",
       "folder_icon_opens_kanban": "点击笔记列表中的文件夹图标将打开该文件夹的看板视图，而不是图标选择器。仍可通过文件夹菜单或看板视图更改图标。",
       "folder_count_parentheses": "以括号形式显示文件夹中的笔记数量，例如 (12)，而不是小标签。",
@@ -542,7 +457,6 @@
       "orphan_scanner": "查找并清理不再属于任何笔记的附件文件。",
       "storage_stats": "查看此实例所有用户的存储使用情况。",
       "activity_log": "查看敏感操作：账户删除、备份、恢复、清空回收站和工作区删除。",
-      "version": "在 GitHub 上打开此版本的更新说明。",
       "github": "在 GitHub 上打开 Poznote 源代码。",
       "api_rest": "显示 Poznote REST API 的相关信息。",
       "website": "打开 Poznote 官方网站。",
@@ -611,8 +525,6 @@
       "sidebar": "侧边栏",
       "note_content": "笔记内容",
       "diary": "日记",
-      "other": "其他",
-      "about": "关于",
       "documentation": "关于"
     },
     "groups": {
@@ -636,11 +548,6 @@
       "restore": "恢复",
       "import": "导入"
     },
-    "sections": {
-      "account_display": "账户与显示",
-      "notes_folders": "笔记与文件夹",
-      "backup_restore": "备份、还原与更新"
-    },
     "language": {
       "label": "语言",
       "english": "英语",
@@ -654,11 +561,7 @@
       "korean": "韩语",
       "japanese": "日语",
       "catalan": "加泰罗尼亚语",
-      "dutch": "荷兰语",
-      "login_page": "登录页面语言:",
-      "saved": "语言已保存",
-      "save_error": "无法保存语言",
-      "reload_hint": "正在重载..."
+      "dutch": "荷兰语"
     },
     "cards": {
       "tenant_isolation": "租户隔离",
@@ -667,21 +570,15 @@
       "backup_export": "备份 / 导出",
       "restore_import": "还原 / 导入",
       "git_sync": "Git 同步",
-      "check_updates": "检查更新",
       "version": "版本",
-      "api_docs": "API 文档",
       "documentation": "Documentation GitHub",
       "discussions": "GitHub 讨论",
-      "news": "Poznote 博客",
       "website": "Poznote 网站",
       "tips": "技巧",
       "discord": "Discord",
-      "github_star": "在 GitHub 上加星",
-      "guestbook": "Poznote 留言板",
       "custom_css": "自定义 CSS 文件",
       "theme_list": "主题列表",
       "support": "支持 Poznote",
-      "buy_me_a_coffee": "请我喝杯咖啡",
       "install_extension": "安装扩展",
       "install_app": "安装应用（PWA）",
       "release_notes": "发布日志",
@@ -796,10 +693,6 @@
     }
   },
   "workspaces": {
-    "page": {
-      "title": "管理工作区 - Poznote"
-    },
-    "description": "工作区允许您在单个 Poznote 实例中将笔记组织到不同的环境中，就像为工作、个人生活或项目设置不同的笔记本一样。",
     "sections": {
       "create": {
         "title": "创建新工作区",
@@ -815,15 +708,9 @@
       "menu": "工作区操作",
       "background": "背景"
     },
-    "count": {
-      "notes_0": "0 篇笔记",
-      "notes_1": "1 篇笔记",
-      "notes_n": "{{count}} 篇笔记"
-    },
     "default": {
       "title": "启动工作区",
       "description_1": "选择启动 Poznote 时打开的工作区。",
-      "description_2": "选择 \"{{last}}\" 以始终打开您上次使用的工作区。",
       "last_opened": "上次打开的工作区（所有设备）",
       "last_opened_device": "在此设备上上次打开的工作区"
     },
@@ -849,7 +736,6 @@
     "menu": {
       "loading": "正在加载工作区...",
       "error_loading": "加载工作区出错",
-      "logout": "注销",
       "edit_workspaces": "编辑工作区",
       "new_workspace": "新建工作区",
       "accounts": "账户",
@@ -859,15 +745,12 @@
     "errors": {
       "already_exists": "同名工作区已存在",
       "name_required": "需要工作区名称",
-      "cannot_delete_default": "无法删除启动工作区",
       "not_found": "未找到工作区",
-      "cannot_rename_default": "无法重命名启动工作区",
       "invalid_new_name": "新工作区名称无效。仅限使用字母、数字、连字符和下划线（无空格）。",
       "name_and_target_required": "需要工作区名称和目标",
       "source_target_must_differ": "源工作区和目标工作区必须不同",
       "cannot_delete_last": "无法删除最后一个工作区",
-      "name_exists": "已存在同名工作区",
-      "no_workspace_selected": "未选择工作区"
+      "name_exists": "已存在同名工作区"
     },
     "messages": {
       "deleted_all": "工作区已删除，所有关联的笔记、文件夹和附件已被移除",
@@ -946,7 +829,6 @@
     }
   },
   "display": {
-    "title": "显示",
     "cards": {
       "main_font": "应用字体",
       "markdown_font": "Markdown 编辑器字体",
@@ -965,8 +847,6 @@
       "notes_without_folders_after": "在文件夹后显示笔记",
       "folder_icon_opens_kanban": "文件夹图标打开看板",
       "folder_count_parentheses": "文件夹计数使用括号",
-      "show_folder_actions": "显示文件夹操作",
-      "kanban_on_folder_click": "点击文件夹时打开看板视图",
       "index_icon_scale": "索引页图标缩放",
       "icon_rail_scale": "图标侧边栏图标缩放",
       "note_content_width": "笔记内容宽度",
@@ -986,7 +866,6 @@
       "note_virtual_space": "笔记下方留白",
       "default_image_border_no_padding": "默认图片边框",
       "icon_sidebar_order": "图标侧边栏布局",
-      "notes_dashboard": "笔记看板",
       "spellcheck_html_notes": "拼写检查",
       "note_autocapitalize": "自动大写",
       "note_color_palette": "笔记颜色",
@@ -1008,13 +887,7 @@
       "display_profiles": "显示配置"
     },
     "badges": {
-      "font_size_default": "默认 ({{size}}px)",
       "icon_sidebar_order_configure": "配置",
-      "toolbar_mode": {
-        "full": "仅工具栏",
-        "slash": "仅斜杠命令",
-        "both": "工具栏图标 + 斜杠命令菜单"
-      },
       "slash_menu_alt_slash": "Alt + /",
       "slash_menu_slash": "/",
       "note_font_size": "{{size}}px",
@@ -1032,17 +905,9 @@
     },
     "alerts": {
       "error_saving_preference": "保存偏好设置出错"
-    },
-    "timezone": {
-      "alerts": {
-        "updated_success": "时区更新成功。更改将立即生效。",
-        "update_error": "更新时区出错"
-      }
     }
   },
   "sidebar": {
-    "display": "显示",
-    "home": "仪表盘",
     "settings": "设置",
     "create": "创建",
     "expand_all_folders": "展开所有文件夹",
@@ -1055,8 +920,7 @@
       "title": "其他账户",
       "error": "无法加载此账户的笔记",
       "empty": "没有笔记",
-      "open": "打开此账户",
-      "view_here": "在标签页中显示，不切换账户"
+      "open": "打开此账户"
     },
     "show_offline_dots": "显示离线圆点",
     "hide_offline_dots": "隐藏离线圆点",
@@ -1102,20 +966,10 @@
     }
   },
   "home": {
-    "title": "仪表盘",
-    "dashboard": "仪表盘",
     "folders": "文件夹",
-    "shared_notes": "共享笔记",
-    "shared_folders": "共享文件夹",
     "shares": "共享",
-    "kanban": "看板",
-    "note": "笔记",
-    "notes": "笔记",
-    "support_poznote": "支持 Poznote",
-    "version": "版本",
     "filter_placeholder": "筛选...",
-    "graph": "图谱",
-    "no_filter_results": "未找到结果。"
+    "graph": "图谱"
   },
   "search": {
     "placeholder": "搜索...",
@@ -1154,7 +1008,6 @@
     }
   },
   "autosave": {
-    "confirm_switch": "⚠️ 检测到未保存的更改\n\n您有未保存的更改，如果现在切换，这些更改将会丢失。\n\n点击“确定”保存并继续，或点击“取消”留下。\n（停止输入 2 秒后将自动保存）",
     "beforeunload_warning": "⚠️ 您有未保存的更改。确定要离开吗？",
     "confirm_navigation": "⚠️ 未保存的更改\n\n您有未保存的更改，这些更改将会丢失。\n要在离开前保存吗？",
     "notification": {
@@ -1178,8 +1031,6 @@
     "completed_section_one": "1 个已完成任务",
     "completed_section_other": "{{count}} 个已完成任务",
     "drag_to_reorder": "拖动以重新排序",
-    "add_to_top": "在顶部添加新任务",
-    "add_to_bottom": "在底部添加新任务",
     "insert_order_top": "顶部",
     "insert_order_bottom": "底部",
     "clear_completed": "清除已完成任务",
@@ -1197,8 +1048,6 @@
     "due_remove": "移除日期",
     "due_remove_time": "移除时间",
     "move_to_list": "移动到其他清单",
-    "mark_important": "标记为重要",
-    "unmark_important": "取消重要标记",
     "task_options": "任务选项",
     "remind_me": "提醒我",
     "remind_me_hint": "将在截止日期和时间触发通知。",
@@ -1338,10 +1187,6 @@
       "preview_mode_hint": "您处于预览模式。请使用工具栏中的按钮切换到编辑模式开始编写 Markdown。",
       "split_preview_placeholder": "预览将随着您的输入在此处显示..."
     },
-    "panes": {
-      "edit": "编辑",
-      "preview": "预览"
-    },
     "images": {
       "delete_confirm": {
         "title": "删除图片",
@@ -1364,15 +1209,6 @@
     "colors": {
       "none": "无"
     },
-    "font_size": {
-      "very_small": "极小",
-      "small": "较小",
-      "normal": "正常",
-      "large": "较大",
-      "very_large": "极大",
-      "huge": "超大",
-      "giant": "巨大"
-    },
     "table_picker": {
       "title": "插入表格",
       "rows_placeholder": "行",
@@ -1390,21 +1226,15 @@
       "highlight": "高亮",
       "bullet_list": "无序列表",
       "numbered_list": "有序列表",
-      "font_size": "字体大小",
       "code_block": "代码块",
       "inline_code": "内联代码",
       "clear_formatting": "清除格式",
-      "insert_excalidraw": "插入 Excalidraw 图表",
-      "insert_emoji": "插入表情符号",
-      "insert_table": "插入表格",
       "toggle_checklist": "切换清单",
       "remove_checklist": "移除复选框",
-      "add_separator": "添加分隔符",
       "insert_note_reference": "插入笔记引用",
       "create_linked_note": "创建快捷方式",
       "open_in_new_tab": "在标签页中打开",
       "search_replace": "查找替换",
-      "split_view": "切换分屏视图",
       "view_cycle_live": "切换到实时预览",
       "view_cycle_rich": "切换到富文本",
       "view_cycle_split": "切换到分屏视图",
@@ -1468,7 +1298,6 @@
       "characters": "字符:",
       "words": "字词:",
       "lines": "行:",
-      "note_id": "笔记 ID:",
       "full_path": "完整路径:",
       "created_by": "创建者：",
       "last_modified_by": "最后修改者：",
@@ -1533,17 +1362,13 @@
       "backup_hint": "<strong>设置 > 备份</strong>",
       "current_version": "当前版本:",
       "latest_available": "最新可用版本:",
-      "release_notes_button": "查看发布日志",
-      "self_hosted": "自托管说明",
-      "cloud": "云端说明"
+      "release_notes_button": "查看发布日志"
     },
     "update_check": {
       "title": "正在检查更新...",
       "status": "请稍候，我们正在检查更新..."
     },
     "login_display": {
-      "title": "登录显示名称",
-      "description": "设置在登录界面显示的名称。",
       "placeholder": "显示名称"
     },
     "custom_css": {
@@ -1558,9 +1383,7 @@
       "pending_replace": "保存时替换",
       "delete_confirm": "删除 {{name}}？该文件将从你的数据卷中移除。",
       "upload": "上传 CSS 文件",
-      "validation": "请选择一个 CSS 文件。",
-      "placeholder": "custom.css",
-      "hint": "Docker 用户：请将文件放入数据卷 data/css/ 文件夹中（例如 data/css/custom.css）。否则将从镜像内的 css/custom.css 加载。"
+      "validation": "请选择一个 CSS 文件。"
     },
     "theme_list": {
       "title": "主题列表",
@@ -1613,13 +1436,11 @@
       "code_block_delete": "代码块删除按钮",
       "share_restrict_users": "分享：限制为特定用户",
       "share_protocol_toggle": "分享：HTTPS 开关",
-      "share_shared_with_me": "分享：“与我共享”",
       "filter_placeholder": "筛选项目...",
       "no_results": "未找到匹配的项目。",
       "show_unchecked_only": "仅显示未勾选的项目",
       "no_unchecked_results": "没有未勾选的项目。",
       "sections": {
-        "home_cards": "仪表盘卡片",
         "create_cards": "创建卡片",
         "settings_cards": "设置卡片",
         "toolbar": "工具栏",
@@ -1662,7 +1483,6 @@
       "note_actions_hint": "侧边栏中每条笔记的 ⋮ 菜单项。全部取消勾选将隐藏菜单按钮。",
       "theme_toggle": "主题切换",
       "panel_title": "元素可见性",
-      "panel_button": "自定义界面",
       "panel_hint": "仅列出此页面的元素。在下方勾选或取消勾选即可显示或隐藏任意元素。",
       "panel_all_options": "所有选项",
       "panel_saving": "正在保存…",
@@ -1708,15 +1528,10 @@
       "add_divider": "添加分隔线",
       "remove_divider": "删除分隔线"
     },
-    "language": {
-      "description": "选择您的首选语言:",
-      "title": "选择语言"
-    },
     "input": {
       "placeholder": "输入文本"
     },
     "main_font": {
-      "title": "应用字体",
       "description": "选择界面的主要字体。除 Inter 外的字体将使用您设备上安装的字体。",
       "options": {
         "inter": "Inter（默认）",
@@ -1724,7 +1539,6 @@
       }
     },
     "markdown_font": {
-      "title": "Markdown 编辑器字体",
       "description": "编辑笔记时使用的字体。渲染后的预览仍使用应用字体。字体将使用您设备上安装的字体。",
       "options": {
         "inherit": "应用字体（默认）",
@@ -1736,8 +1550,6 @@
       "note_label": "笔记内容 (px):",
       "sidebar_label": "侧边栏 (px):",
       "menus_label": "菜单 (px)：",
-      "default_value": "{{size}} 像素是默认值",
-      "preview": "预览",
       "code_block_label": "代码块（px）：",
       "folder_path_label": "文件夹路径（px）：",
       "tags_label": "标签（px）：",
@@ -1760,15 +1572,7 @@
       }
     },
     "note_width": {
-      "title": "笔记内容宽度",
-      "description": "选择笔记内容的最大宽度，以笔记栏宽度的百分比表示（100 = 全宽）：",
-      "label": "最大宽度 (%)：",
-      "full_width": "全宽",
-      "default_value": "{{width}} % 是默认值"
-    },
-    "index_icon_scale": {
-      "title": "索引页图标缩放",
-      "description": "调整索引页上图标的大小（缩放因子）："
+      "full_width": "全宽"
     },
     "confirm": {
       "title": "确认操作",
@@ -1780,7 +1584,6 @@
       "new_title": "新建文件夹",
       "new_placeholder": "新文件夹名称",
       "new_subfolder_placeholder": "新子文件夹名称",
-      "create": "创建",
       "rename_title": "重命名文件夹",
       "rename_placeholder": "新文件夹名称",
       "delete_title": "删除文件夹",
@@ -1788,7 +1591,6 @@
       "change_folder": "更改文件夹",
       "move_prefix": "移动",
       "move_suffix": "至:",
-      "move_prompt": "将 \"{{title}}\" 移动至:",
       "no_folder": "无文件夹"
     },
     "move_note_folder": {
@@ -1826,7 +1628,6 @@
       "prompt_suffix": "到:",
       "select_target": "选择父文件夹...",
       "root": "根目录 (顶层)",
-      "hint": "这将移动该文件夹及其包含的所有笔记作为子文件夹。选择“根目录”将其移至顶层。",
       "move": "移动文件夹",
       "workspace": "目标工作区",
       "parent": "目标父文件夹"
@@ -1849,8 +1650,6 @@
       "edit_profile_button": "编辑资料"
     },
     "create": {
-      "title_in_folder": "在 {{folder}} 中创建",
-      "folder_fallback": "文件夹",
       "markdown": {
         "title": "笔记"
       },
@@ -1858,9 +1657,7 @@
         "title": "任务列表"
       },
       "linked": {
-        "title": "快捷方式",
         "default_heading": "{{note}}",
-        "success": "快捷方式创建成功",
         "error": "创建快捷方式时出错"
       },
       "subfolder": {
@@ -1871,26 +1668,15 @@
       }
     },
     "folder_icon": {
-      "title": "更改文件夹图标",
       "default_icon": "设置默认图标",
-      "reset": "恢复默认行为",
       "search_placeholder": "搜索图标...",
       "default_color": "默认",
       "apply_to_folder_title": "将颜色应用到文件夹标题",
       "apply_to_note_title": "将颜色应用到笔记标题"
     },
-    "linked_selector": {
-      "title": "从笔记创建快捷方式",
-      "description": "从一条笔记创建快捷方式，以便在另一个文件夹中引用它。",
-      "search_placeholder": "搜索笔记...",
-      "recent_label": "最近的笔记"
-    },
     "linked_folder_selector": {
       "title": "选择快捷方式的文件夹",
-      "description": "选择将创建快捷方式的文件夹：",
-      "search_label": "筛选文件夹",
       "search_placeholder": "搜索文件夹...",
-      "folder_label": "目标文件夹",
       "root": "根目录（无文件夹）"
     },
     "delete_linked_note": {
@@ -1986,8 +1772,6 @@
       }
     },
     "timezone": {
-      "title": "时区",
-      "description": "选择您的时区：",
       "groups": {
         "europe": "欧洲",
         "america": "美洲",
@@ -2009,7 +1793,6 @@
         "custom": "自定义"
       },
       "custom_placeholder": "YYYY-MM-DD HH:mm:ss",
-      "custom_hint": "标记：YYYY、MMMM、MMM、MM、dddd、ddd、DD、D、HH、h、hh、mm、ss、A",
       "custom_invalid": "请输入有效的自定义格式。",
       "tokens_title": "占位符：",
       "tokens": {
@@ -2030,12 +1813,9 @@
       }
     },
     "markdown_default_view_mode": {
-      "title": "默认打开模式",
-      "description": "选择笔记的打开方式：",
       "options": {
         "preview": "预览",
         "edit": "编辑",
-        "split": "分栏（编辑器与预览并排）",
         "split_short": "分栏",
         "last": "上次使用的模式",
         "live": "实时预览",
@@ -2056,7 +1836,6 @@
         "custom": "自定义"
       },
       "custom_placeholder": "DD MMMM YYYY",
-      "custom_hint": "可用标记：YYYY、YY、MMMM、MMM、MM、dddd、ddd、DD、D。必须包含年、月和日。",
       "custom_invalid": "请输入有效的自定义格式，需包含年、月和日。",
       "hint": "已有条目保留原标题，并仍与其日期关联。",
       "tokens_title": "占位符：",
@@ -2121,7 +1900,6 @@
         "unit": "天，每天一个自动修订版本",
         "safety_unit": "个安全修订版本"
       },
-      "badge": "每篇笔记 {{count}} 天",
       "badge_with_safety": "每篇笔记 {{count}} 天，{{safety}} 个安全版本",
       "warning_title": "修订版本只保存笔记文本。附件和图片永远不会被复制。",
       "warning": "即使从笔记中移除，只要该笔记的某个修订版本仍包含附件和图片，它们就会保留在磁盘上。只有当最后一个包含它们的修订版本被删除或过期（最多 {{days}} 天后），或笔记被永久删除时，它们才会被释放。"
@@ -2240,13 +2018,8 @@
       "tags": "标签",
       "favorites": "收藏",
       "recent": "最近的笔记",
-      "public": "共享",
       "attachments": "附件",
       "no_folder": "无文件夹"
-    },
-    "favorites": {
-      "empty": "暂无收藏笔记。",
-      "filter_placeholder": "按标题或文件夹名称筛选..."
     },
     "drop_zone": {
       "remove_from_folder": "拖放到此处从文件夹中移除"
@@ -2300,7 +2073,6 @@
       "rename_note": "重命名笔记",
       "delete_note": "删除笔记",
       "enter_note_name": "请输入笔记标题",
-      "attachments": "附件",
       "copy_note": "复制",
       "cut_note": "剪切",
       "paste_note": "粘贴到此处",
@@ -2365,7 +2137,6 @@
     "custom": "自定义颜色",
     "remove": "移除颜色",
     "apply_error": "无法更新笔记颜色。",
-    "filter": "按颜色筛选",
     "filter_all": "全部笔记",
     "filter_any": "任意颜色",
     "filter_none": "无颜色",
@@ -2407,7 +2178,6 @@
     "tags_placeholder": "标签1, 标签2",
     "move": "移动",
     "applying": "正在应用...",
-    "selected": "已选择",
     "select_all": "选择全部可见",
     "deselect_all": "取消全选",
     "move_to": "移动到...",
@@ -2428,9 +2198,7 @@
   "update": {
     "new_available": "🎉 有新版本可用！",
     "new_version_available": "如果这个实例由您自己管理，请按 GitHub 上的说明<a href=\"https://github.com/timothepoznanski/poznote/blob/main/docs/README.zh-cn.md#更新应用\" target=\"_blank\">此处</a>进行更新。否则需要等待您的托管服务商完成更新。",
-    "description": "您的数据在更新过程中将被保留。",
     "up_to_date": "✅ Poznote 已是最新版本",
-    "error_loading_version": "加载版本信息出错",
     "error_getting_version": "获取版本出错"
   },
   "slash_menu": {
@@ -2451,7 +2219,6 @@
     "align_center": "居中",
     "align_right": "右对齐",
     "align_justify": "两端对齐",
-    "red": "红色",
     "bold": "加粗",
     "italic": "斜体",
     "highlight": "高亮",
@@ -2513,10 +2280,6 @@
     "toggle": "Toggle",
     "toggle_placeholder": "Toggle",
     "toggle_content_placeholder": "在折叠块内在此输入…",
-    "code_block_normal": "普通代码块",
-    "code_block_placeholder_before": "在此处输入文本…",
-    "code_block_placeholder_after": "在此处输入文本…",
-    "youtube_video": "YouTube 视频",
     "youtube_modal_title": "插入 YouTube 视频",
     "youtube_url_label": "YouTube 链接或视频 ID：",
     "youtube_url_prompt": "输入 YouTube 视频链接或 ID：",
@@ -2525,7 +2288,6 @@
     "youtube_invalid_url": "YouTube 链接无效",
     "mp4_video": "MP4 视频",
     "mp4_uploading": "正在上传视频...",
-    "mp4_upload_success": "视频上传成功！",
     "mp4_no_note": "未选择笔记",
     "mp4_invalid_file": "请选择 MP4 视频。",
     "mp4_upload_failed": "上传失败：{{error}}",
@@ -2584,31 +2346,15 @@
     "git_file": "Git 仓库中的文件"
   },
   "api": {
-    "settings": {
-      "key_required": "需要 Key",
-      "invalid_action": "操作无效",
-      "internal_error": "系统内部错误"
-    },
     "errors": {
       "workspace_not_found": "未找到工作区",
       "folder_not_found": "未找到文件夹",
       "note_quota_reached": "已达到笔记数量上限：此实例允许该用户最多 {{max}} 条笔记（包含回收站）。",
       "storage_quota_reached": "已达到存储上限：此实例允许该用户最多 {{max}} MB 存储空间。",
-      "linked_note_already_exists": "此笔记已存在快捷方式",
-      "method_not_allowed": "方法不允许",
-      "invalid_action": "无效操作",
-      "internal_server_error": "服务器内部错误",
-      "duplicate_title_in_folder": "该文件夹中已存在同名笔记。",
-      "note_id_required": "需要 note_id",
       "note_not_found": "未找到笔记",
-      "invalid_custom_token": "无效的自定义链接。\n\n允许使用：\n\n字母、数字、-、_、. (4-128 个字符)",
-      "token_already_in_use": "自定义链接已被使用",
-      "no_token_generated": "未生成链接",
-      "server_error": "服务器错误: {{error}}",
       "storage_s3_quota_reached": "已达到 S3 存储上限:此实例最多允许该用户使用 {{max}} MB 的 S3 存储。",
       "backups_s3_quota_reached": "已达到 S3 备份上限:此实例最多允许该用户使用 {{max}} MB 的备份存档。",
       "cannot_delete_last_workspace": "无法删除最后一个工作区",
-      "workspace_required": "需要指定工作区",
       "attachment_not_found": "未找到附件",
       "attachment_move_same_note": "该附件已在这条笔记上",
       "attachment_move_target_not_found": "未找到目标笔记",
@@ -2616,11 +2362,7 @@
     }
   },
   "ui": {
-    "login_display": {
-      "prompt": "登录显示名称 (留空则清除):"
-    },
     "alerts": {
-      "saved": "已保存",
       "save_error": "保存出错",
       "network_error": "网络错误",
       "request_failed": "请求失败"
@@ -2635,8 +2377,7 @@
       "lavender": "薰衣草",
       "sepia": "棕褐",
       "terminal": "终端"
-    },
-    "choose": "选择主题"
+    }
   },
   "table": {
     "context_menu": {
@@ -2690,19 +2431,14 @@
     },
     "errors": {
       "create_task_list": "创建任务列表出错",
-      "create_task_list_prefix": "创建任务列表出错: ",
-      "create_markdown_note": "创建笔记出错",
-      "create_markdown_note_prefix": "创建笔记出错: ",
-      "conversion_failed_prefix": "转换失败: {{error}}"
+      "create_markdown_note": "创建笔记出错"
     },
     "toolbar": {
       "favorite_add": "添加到收藏",
       "favorite_remove": "取消收藏",
-      "public_note": "共享笔记",
       "attachments_with_count": "附件 ({{count}})",
       "menu_actions": "菜单操作",
       "note_width": "笔记宽度",
-      "note_width_current": "笔记宽度：{{width}}",
       "note_width_default": "默认（{{width}}）",
       "split_width": "分屏视图宽度",
       "split_resize": "拖动以调整分栏宽度",
@@ -2727,17 +2463,11 @@
     },
     "public_modal": {
       "title": "已共享 URL",
-      "renew": "更新",
       "renew_token": "更新链接",
       "manage": "编辑",
-      "custom_token": "自定义链接 (可选)",
       "custom_token_placeholder": "my-custom-link-1",
       "indexable": "允许搜索引擎索引",
       "indexable_mobile": "允许索引",
-      "tasklist_access": "任务列表公开访问权限",
-      "access_read_only": "只读",
-      "access_check_only": "仅勾选或取消勾选",
-      "access_full": "完全编辑",
       "password": "密码 (可选)",
       "password_placeholder": "输入密码",
       "token_from_name": "用名称生成令牌"
@@ -2818,12 +2548,6 @@
     }
   },
   "backup_export": {
-    "page": {
-      "title": "备份 / 导出"
-    },
-    "info": {
-      "individual_export": "您还可以通过打开笔记并点击工具栏中的下载图标，以不同格式（PDF、HTML、Markdown、文本）导出单篇笔记。"
-    },
     "common": {
       "all_workspaces": "所有工作区",
       "skip_s3_attachments": "压缩包中不包含 S3 附件(更轻量的存档)",
@@ -2921,24 +2645,18 @@
     }
   },
   "login": {
-    "page": {
-      "title": "登录"
-    },
     "redirecting": "正在重定向...",
     "show_password": "显示密码",
     "hide_password": "隐藏密码",
     "admin_warning": "请使用用户名 <code>{{username}}</code> 和密码 <code>admin</code> 登录。登录后请立即在设置中修改密码，您也可以修改用户名。",
     "fields": {
-      "username": "用户名",
       "username_or_email": "用户名或邮箱",
-      "password": "密码",
-      "profile": "选择您的个人资料"
+      "password": "密码"
     },
     "remember_me": "保持登录 {{days}} 天",
     "remember_me_one": "保持登录 1 天",
     "button": "登录",
     "oidc_other_account": "使用其他账号登录",
-    "no_profiles": "没有可用的用户个人资料。请联系管理员。",
     "errors": {
       "invalid_credentials": "用户名或密码错误。",
       "oidc_disabled": "您的账户已被管理员禁用。请联系管理员了解更多信息。",
@@ -2984,15 +2702,7 @@
     "idle_signed_out": "由于一段时间未活动，您已被自动退出登录。请重新登录以返回之前的页面。"
   },
   "restore_import": {
-    "page": {
-      "title": "还原 / 导入"
-    },
-    "advanced": {
-      "show": "显示高级导入选项",
-      "hide": "隐藏高级导入选项"
-    },
     "messages": {
-      "database_restored": "数据库还原成功！",
       "complete_backup_restored": "{{message}}",
       "notes_imported": "已将 {{count}} 篇笔记导入到工作区 \"{{workspace}}\" 的文件夹 \"{{folder}}\" 中。",
       "attachments_imported": "{{message}}",
@@ -3020,9 +2730,6 @@
     "errors": {
       "complete_restore_form_not_found": "未找到完整还原表单。请稍后再试。",
       "form_not_found": "未找到表单。请稍后再试。",
-      "select_backup_first": "请先选择一个备份文件。",
-      "restore_error": "还原错误: {{error}}",
-      "no_backup_file_or_upload": "未提供备份文件或上传出错。",
       "complete_restore_error": "完整还原错误: {{error}}{{message}}",
       "no_complete_backup_file_or_upload": "未提供完整备份文件或上传出错。",
       "import_error": "导入错误: {{error}}",
@@ -3062,16 +2769,12 @@
       "no_backup_found_hint": "请先运行 docker cp 命令。",
       "completed_successfully_prefix": "直接文件复制还原成功完成！",
       "failed_prefix": "直接文件复制还原失败：",
-      "backup_not_found_for_restoration": "未找到用于还原的备份文件。",
-      "buttons": {
-        "yes_restore_direct_copy": "是，通过直接复制进行还原"
-      }
+      "backup_not_found_for_restoration": "未找到用于还原的备份文件。"
     },
     "individual_notes": {
       "default_title_with_date": "导入的笔记 {{date}}",
       "file_count_one": "1 篇笔记",
       "file_count_many": "{{count}} 篇笔记",
-      "summary": "这将导入 {{fileText}} 到 Poznote 工作区，而不分配文件夹。",
       "errors": {
         "too_many_files": "选择的文件过多。允许的最大值：{{max}}。您选择了：{{count}}。",
         "workspace_not_found": "工作区不存在",
@@ -3115,14 +2818,11 @@
         "workspace": "目标工作区",
         "loading": "加载中...",
         "folder": "目标文件夹",
-        "optional": "可选",
         "frontmatter_warning": "Markdown 文件头信息中的 folder 键优先于目标文件夹。该文件夹必须已存在，否则笔记将创建在工作区根目录下。",
         "zip_folders_description": "如果您的 ZIP 包含文件夹，它们将在 Poznote 中自动创建，并保留其层级结构（包括子文件夹）。",
         "no_folder": "无文件夹（根级）",
         "select_files": "选择文件",
         "supported_formats": "支持：.html, .md, .markdown, .txt, .json, .zip",
-        "description_html": "导入个人 HTML、Markdown、文本或 JSON 文件，或包含多个文件的 ZIP 归档。<br><br>标题将根据文件名自动创建（不含扩展名），除非在 MD 文件的前置内容中定义了 title 键。<br><br><strong>任务列表：</strong> 包含任务数组的 .json 文件和带有复选框语法的 .md 文件 (- [ ] 或 - [x]) 将被自动导入为任务列表。",
-        "helper": "您可以一次选择多个文件（最多 50 个）。支持格式：.html, .md, .markdown, .txt, .json",
         "dropzone_title": "将文件拖放到此处，或点击浏览",
         "clear_selection": "移除所选文件",
         "selected_count": "已选择 {{count}} 个文件",
@@ -3203,12 +2903,7 @@
     },
     "alerts": {
       "ok": "确定",
-      "no_zip_selected_target": "未选择 ZIP 文件",
       "no_zip_selected_restore": "在执行还原前，请先选择一个完整的备份 ZIP 文件。",
-      "no_zip_selected_notes": "导入前请选择包含笔记的 ZIP 文件。",
-      "no_zip_selected_attachments": "在执行导入前，请先选择一个包含附件的 ZIP 文件。",
-      "no_sql_selected_title": "未选择 SQL 文件",
-      "no_sql_selected_body": "在执行数据库导入前，请先选择一个 SQL 文件。",
       "no_files_selected_title": "未选择文件",
       "no_files_selected_body": "在执行导入前，请先选择一个或多个 HTML 或 Markdown 文件。",
       "too_many_files_title": "选择的文件过多",
@@ -3270,122 +2965,13 @@
       "summary": "已导入 {{imported}} 条笔记，更新 {{updated}} 条。"
     }
   },
-  "markdown_guide": {
-    "page_title": "Markdown 指南",
-    "title": "Markdown 指南",
-    "toc": {
-      "label": "目录",
-      "title": "目录"
-    },
-    "common": {
-      "syntax": "语法",
-      "result": "效果"
-    },
-    "sections": {
-      "headers": {
-        "title": "标题",
-        "heading1": "一级标题",
-        "heading2": "二级标题",
-        "heading3": "三级标题"
-      },
-      "text_formatting": {
-        "title": "文本格式",
-        "bold": "加粗文本",
-        "italic": "斜体文本",
-        "strikethrough": "删除线",
-        "inline_code": "行内代码"
-      },
-      "unordered_lists": {
-        "title": "无序列表",
-        "item_one": "项目一",
-        "item_two": "项目二",
-        "nested_item": "嵌套项目"
-      },
-      "ordered_lists": {
-        "title": "有序列表",
-        "first": "第一步",
-        "second": "第二步",
-        "third": "第三步"
-      },
-      "checkboxes": {
-        "title": "复选框",
-        "unchecked_note": "未勾选项目（仅限一个空格！）",
-        "unchecked": "未勾选项目",
-        "checked": "已勾选项目"
-      },
-      "images": {
-        "title": "图片",
-        "alt_text": "替代文本",
-        "preview": "(图片预览)"
-      },
-      "urls": {
-        "title": "URL 链接",
-        "link_text": "链接文本"
-      },
-      "code_blocks": {
-        "title": "代码块"
-      },
-      "quotes": {
-        "title": "引用",
-        "quote_text": "这是一段引用",
-        "quote_line2": "跨越两行"
-      },
-      "line_breaks": {
-        "title": "换行",
-        "description": "在编辑模式下，单次换行会在预览中创建一个换行。",
-        "first_line": "第一行",
-        "second_line": "第二行"
-      },
-      "horizontal_rule": {
-        "title": "水平线"
-      },
-      "tables": {
-        "title": "表格",
-        "col_name": "名称",
-        "col_value": "数值"
-      },
-      "math": {
-        "title": "数学公式",
-        "inline": {
-          "title": "行内公式"
-        },
-        "block": {
-          "title": "块级公式"
-        },
-        "examples": {
-          "title": "更多示例"
-        }
-      },
-      "mermaid": {
-        "title": "Mermaid 图表",
-        "node_a": "编写 Markdown",
-        "node_b": "需要图表吗？",
-        "node_c": "使用 Mermaid",
-        "node_d": "继续编写",
-        "edge_yes": "是",
-        "edge_no": "否"
-      }
-    }
-  },
   "public": {
-    "button": "共享笔记",
-    "view_public_notes": "查看共享笔记",
-    "page": {
-      "title": "共享笔记",
-      "no_public_notes": "目前还没有共享笔记。",
-      "public_hint": "点击笔记工具栏中的云端按钮来共享笔记。"
-    },
     "filter_placeholder": "按名称或 Token 过滤...",
     "no_filter_results": "没有与您的搜索匹配的项目。",
-    "filter_all": "全部",
-    "filter_notes": "笔记",
-    "filter_folders": "文件夹",
     "sort_label": "排序共享项",
     "sort_name": "按名称排序",
     "sort_updated": "按最后编辑时间排序",
     "sort_shared": "按共享日期排序",
-    "no_shared_notes": "目前还没有共享笔记。",
-    "no_shared_folders": "目前还没有共享文件夹。",
     "no_shares": "暂无共享。",
     "no_shares_hint": "共享笔记或文件夹会生成一个链接，无需 Poznote 账户即可在任何浏览器中打开。",
     "no_shares_note": "要共享笔记，请打开笔记并点击其工具栏中的 {{icon}}，或在侧边栏的笔记菜单中选择“{{share}}”。",
@@ -3395,7 +2981,6 @@
     "no_shares_list": "此工作区的共享以及其他用户与您共享的内容都会列在这里。",
     "restrict_users": "限制用户",
     "restrict_users_mobile": "限制",
-    "restrict_users_placeholder": "选择用户...",
     "restricted_badge": "已限制",
     "restricted_help": "限制后，只有列出的用户登录后才能访问此共享链接。",
     "disabled_badge": "不可访问",
@@ -3439,9 +3024,7 @@
     },
     "no_users_found": "未找到其他用户",
     "users_loading": "正在加载用户...",
-    "shared_with_me": "与我共享",
     "shared_by": "共享者",
-    "no_shared_with_me": "暂时没有人与您共享内容。",
     "expand_all": "全部展开",
     "collapse_all": "全部折叠",
     "expand_folder": "展开文件夹",
@@ -3452,10 +3035,6 @@
     "access_denied_message": "您没有权限查看此内容。",
     "table": {
       "name": "名称",
-      "note": "笔记",
-      "path": "路径",
-      "url": "共享 URL",
-      "folder": "文件夹",
       "token": "链接",
       "actions": "操作"
     },
@@ -3466,18 +3045,10 @@
       "url_copied": "链接已复制！",
       "revoke": "撤销"
     },
-    "direct_share": "共享笔记",
     "via_folder": "通过文件夹共享",
-    "shared_folder_title": "共享文件夹",
     "note_shared_through_folder": "笔记通过父文件夹共享",
     "folder_shared_through_parent": "文件夹通过父文件夹共享",
     "token_help": "自定义链接是你在公开 URL 中选择的唯一部分。例如，使用 project-2026 时，笔记链接可以是 https://your-domain.example/project-2026，文件夹链接可以是 https://your-domain.example/folder/project-2026。",
-    "indexable": "可被索引",
-    "password_protected": "受密码保护",
-    "add_password_title": "添加密码保护",
-    "change_password_title": "修改密码",
-    "password_remove_hint": "留空则移除密码保护。",
-    "enter_new_password": "输入新密码",
     "protection": {
       "title": "受密码保护",
       "note_heading": "受密码保护",
@@ -3516,8 +3087,6 @@
       "locked": "其他人正在编辑此笔记，请稍后再试。",
       "lock_lost": "其他人正在编辑此笔记，您的最新更改无法保存。"
     },
-    "tree_tools": "文件夹树",
-    "tree_search_hint": "搜索结果会自动展开显示。",
     "access_denied_hint": "只有所有者选定的账户才能打开此分享。如果您需要访问权限，请联系所有者或管理员。",
     "token_update_failed": "更新令牌失败"
   },
@@ -3939,18 +3508,6 @@
   "folder_icon": {
     "default": "默认"
   },
-  "shared_folders": {
-    "page": {
-      "title": "共享文件夹",
-      "no_shared_folders": "目前还没有共享文件夹。",
-      "shared_folders_hint": "点击文件夹菜单中的云端按钮来共享文件夹。"
-    },
-    "button": "共享文件夹",
-    "view_shared_folders": "查看共享文件夹",
-    "filter_placeholder": "按文件夹名称或 Token 过滤...",
-    "empty": "未找到共享文件夹。",
-    "confirm_revoke": "您确定要撤销此文件夹的共享吗？该文件夹中的所有笔记也将取消共享。"
-  },
   "search_replace": {
     "search_placeholder": "查找...",
     "replace_placeholder": "替换为...",
@@ -3967,16 +3524,11 @@
     "replaced_all": "已替换 {{count}} 个匹配项"
   },
   "multiuser": {
-    "acting_as": "以 {{user}} 身份",
     "admin": {
-      "title": "用户管理",
-      "subtitle": "管理用户及其访问权限",
-      "users_list": "用户列表",
       "create_user": "创建用户",
       "export_csv": "导出 CSV",
       "edit_user": "编辑用户",
       "filter_placeholder": "筛选用户...",
-      "hide_inactive": "隐藏已停用的账户",
       "pager": {
         "previous": "上一页",
         "next": "下一页",
@@ -3987,13 +3539,8 @@
       "first_name": "名字",
       "last_name": "姓氏",
       "delete_user": "删除用户",
-      "reset_password": "重置密码",
-      "logout_all_sessions": "注销所有会话",
-      "download_backup": "下载备份",
       "username": "用户名",
       "email": "邮箱",
-      "display_name": "显示名称",
-      "role": "角色",
       "status": "状态",
       "active": "激活",
       "inactive": "未激活",
@@ -4005,9 +3552,6 @@
       "created_at": "创建于",
       "last_login": "上次登录",
       "never_connected": "从未",
-      "storage": "存储",
-      "notes_count": "笔记数",
-      "attachments_count": "附件数",
       "actions": "操作",
       "not_defined": "未定义",
       "email_usage_note": "用户可以使用邮箱地址而不是用户名登录。如果配置了 OIDC，邮箱地址也会用于 OIDC 身份验证。Poznote 不会发送任何电子邮件。",
@@ -4026,22 +3570,10 @@
       "click_to_deactivate": "点击停用",
       "toggle_admin": "切换管理员角色",
       "admin_id_1_locked": "无法移除用户 ID 1 的管理员角色",
-      "admin_note": "只有用户1是管理员。其他用户不能拥有管理员权限。",
       "password_management": {
         "manage_password": "密码",
         "reset_password": "重置密码",
-        "set_password": "设置密码",
         "reset_to_default": "重置为默认密码",
-        "modal_help": "为此账户设置自定义密码，或恢复为默认密码。",
-        "current_mode": "当前模式",
-        "set_help": "至少 4 个字符。",
-        "reset_help": "删除自定义密码，并恢复为该用户的默认密码。",
-        "reset_confirm": "将“{{username}}”的密码重置为默认值？",
-        "set_new_password": "为“{{username}}”设置新密码：",
-        "set_success": "密码更新成功。",
-        "reset_success": "密码已重置为默认值。",
-        "status_custom": "自定义",
-        "status_default": "默认",
         "status_custom_detail": "该用户使用自定义密码。",
         "status_default_detail": "该用户使用默认密码。",
         "changed_at_prefix": "更新时间：",
@@ -4054,51 +3586,24 @@
         "reset_done": "双重身份验证已停用。该用户现在仅凭密码登录。",
         "reset_done_required": "已关闭双重身份验证。由于它是必需的，该用户将在下次登录时重新设置。"
       },
-      "password": "密码",
-      "confirm_password": "确认密码",
       "new_password": "新密码",
-      "role_admin": "管理员",
-      "role_user": "普通用户",
       "confirm_delete": "您确定要删除用户 \"{{username}}\" 吗？",
-      "confirm_delete_data": "同时删除所有用户数据（笔记、附件等）",
-      "confirm_reset_password": "要重置用户 \"{{username}}\" 的密码吗？",
-      "confirm_logout_all": "要注销用户 \"{{username}}\" 的所有会话吗？",
-      "user_created": "用户创建成功",
-      "user_updated": "用户更新成功",
-      "user_deleted": "用户删除成功",
-      "password_reset": "密码重置成功",
-      "sessions_terminated": "所有会话已终止",
       "errors": {
         "username_required": "必须输入用户名",
-        "password_required": "必须输入密码",
-        "password_mismatch": "密码不匹配",
-        "password_too_short": "密码必须至少为 8 个字符",
         "username_taken": "用户名已被占用",
         "email_taken": "邮箱已被使用",
         "cannot_delete_self": "您无法删除自己的资料",
         "s3_cleanup_failed": "账户已删除，但其文件无法从 S3 存储桶中删除：{{error}}。请手动删除它们。",
-        "cannot_demote_self": "您无法移除自己的管理员权限",
         "cannot_change_self": "您无法更改自己的状态/角色",
         "confirm_username_mismatch": "您输入的用户名与要删除的账户不匹配。未删除任何内容。",
         "no_email_profile_exists": "已存在另一个没有邮箱地址的用户资料。请为该用户填写邮箱地址。",
         "oidc_subject_taken": "该 OIDC 主题已关联到其他用户资料",
         "database_error": "发生数据库错误，请查看服务器日志了解详情。"
       },
-      "stats": {
-        "title": "系统统计",
-        "total_users": "总用户数",
-        "active_users": "活跃用户数",
-        "admin_users": "管理员人数",
-        "total_storage": "总存储占用",
-        "total_notes": "总笔记数",
-        "total_attachments": "总附件数"
-      },
       "maintenance": {
         "title": "重建主数据库",
-        "subtitle": "",
         "description": "主数据库（master.db）包含用户信息、他们的公开链接以及 Poznote 的全局设置。如果此文件丢失或损坏，或者某些公开链接在手动复制用户目录后不再工作，此工具会扫描您的 'data/users' 目录，自动重新登记账户，从各自的个人数据库中恢复真实名称，并重建所有公开分享链接。",
         "repair_registry": "重建",
-        "repair_registry_confirm": "这将扫描所有用户文件夹并重建主数据库注册表。",
         "repair_registry_success": "主数据库重建成功：\n\n- 扫描了 {{scanned}} 个文件夹\n- 恢复了 {{added}} 个用户\n- 重建了 {{links}} 个共享链接",
         "repair_registry_skipped": "- {{skipped}} 个共享链接由其他账户保留",
         "repair_registry_error": "重建出错: {{error}}"
@@ -4106,8 +3611,6 @@
       "processing": "正在处理...",
       "errors_label": "错误：",
       "network_error": "网络错误：",
-      "click_to_rename": "点击重命名",
-      "rename_user": "重命名用户",
       "access_denied_admin": "拒绝访问。需要管理员权限。",
       "confirm_admin": {
         "title": "确认提升为管理员",
@@ -4136,66 +3639,6 @@
       "oidc_subject": "OIDC Subject（UUID）",
       "oidc_subject_help": "可选：来自你的 OIDC 提供方（LLDAP、Authelia 等）的 UUID",
       "oidc_subject_placeholder": "例如 510ec799-02f8-42e0-..."
-    },
-    "profile": {
-      "title": "我的资料",
-      "subtitle": "管理您的账户设置",
-      "account_info": "账户信息",
-      "username": "用户名",
-      "email": "邮箱",
-      "display_name": "显示名称",
-      "role": "角色",
-      "created_at": "账户创建于",
-      "last_login": "上次登录",
-      "update_profile": "更新资料",
-      "change_password": "修改密码",
-      "current_password": "当前密码",
-      "new_password": "新密码",
-      "confirm_password": "确认新密码",
-      "my_sessions": "我的会话",
-      "current_session": "当前会话",
-      "other_sessions": "其他会话",
-      "terminate_session": "终止",
-      "terminate_all_others": "注销其他所有会话",
-      "storage_usage": "存储占用",
-      "notes_count": "笔记数",
-      "attachments_count": "附件数",
-      "backups_count": "备份数",
-      "profile_updated": "资料已成功更新",
-      "password_changed": "密码已成功修改",
-      "session_terminated": "会话已终止",
-      "sessions_terminated": "其他所有会话已终止",
-      "errors": {
-        "current_password_wrong": "当前密码错误",
-        "password_mismatch": "新密码不匹配",
-        "password_too_short": "密码必须至少为 8 个字符"
-      }
-    },
-    "login": {
-      "title": "登录",
-      "username": "用户名",
-      "password": "密码",
-      "remember_me": "记住我",
-      "sign_in": "登录",
-      "sign_in_with_oidc": "使用 {{provider}} 登录",
-      "forgot_password": "忘记密码？",
-      "no_account": "没有账户？",
-      "register": "注册",
-      "errors": {
-        "invalid_credentials": "用户名或密码错误",
-        "account_disabled": "您的账户已被禁用",
-        "too_many_attempts": "尝试次数过多。请稍后再试。"
-      }
-    },
-    "settings": {
-      "profile_card": {
-        "title": "基本资料",
-        "description": "管理您的账户设置和密码"
-      },
-      "admin_card": {
-        "title": "用户管理",
-        "description": "管理用户及其访问权限（仅限管理员）"
-      }
     }
   },
   "git_sync": {
@@ -4214,24 +3657,15 @@
     "warning": "请勿将此功能作为唯一的备份方案。\n请定期使用设置中的备份功能导出您的数据。",
     "confirm_push": "将所有笔记和附件推送到 {{provider}} 吗？现有文件将被更新，Poznote 中不再存在的文件将从仓库中删除。",
     "confirm_pull": "从 {{provider}} 拉取所有笔记和附件吗？本地数据将被远程版本覆盖。在 {{provider}} 上找不到的笔记将被移至回收站。",
-    "confirm_auto_pull": "新会话已开始。您想要从 {{provider}} 拉取更改吗？",
     "confirm_auto_pull_warning": "新会话已开始。您想要从 {{provider}} 拉取更改吗？\n\n在 {{provider}} 上未找到的本地笔记将被移至回收站。",
-    "auto_pull_complete": "Git 同步完成。正在刷新页面...",
-    "auto_pull_no_changes": "Git 同步完成。未发现更改。",
-    "pulling": "正在拉取更改...",
     "starting": "同步中...",
     "completed": "已完成！",
     "config": {
-      "title": "配置",
       "status": "状态",
       "branch": "分支",
-      "mode": "同步模式",
       "token": "访问令牌",
       "token_set": "已配置",
-      "token_missing": "未配置",
       "not_configured": "未配置",
-      "not_configured_yet": "待配置",
-      "hint": "{{provider}} 同步已禁用。管理员可以在设置 > 管理工具中启用它。",
       "hint_enable": "Git 同步已禁用。管理员可以在设置 > 管理工具中启用它。",
       "repository": "仓库",
       "provider": "服务提供方",
@@ -4249,31 +3683,14 @@
       "saving": "配置已保存"
     },
     "test": {
-      "title": "测试连接",
       "button": "测试连接"
     },
-    "last_sync": {
-      "title": "上次同步",
-      "action": "操作",
-      "time": "时间",
-      "pushed": "已推送",
-      "pulled": "已拉取",
-      "notes": "笔记"
-    },
     "actions": {
-      "title": "同步操作",
-      "workspace": "工作区",
-      "target_workspace": "目标工作区",
-      "all_workspaces": "所有工作区",
       "home_hint": "可从主页侧边栏执行推送和拉取操作",
       "push": {
-        "title": "推送到 {{provider}}",
-        "description": "将您的所有笔记和附件作为扁平文件导出到 {{provider}}。更新现有文件并删除 Poznote 中不再存在的文件。",
         "button": "推送"
       },
       "pull": {
-        "title": "从 {{provider}} 拉取",
-        "description": "从 {{provider}} 导入所有笔记和附件。覆盖本地内容，并将仓库中不存在的笔记移至回收站。",
         "button": "拉取"
       }
     },
@@ -4296,15 +3713,6 @@
       "show_changes": "仅显示更改",
       "show_all": "显示全部",
       "no_changes": "调试信息中未找到更改。"
-    },
-    "not_configured": {
-      "title": "{{provider}} 同步未配置",
-      "description": "要使用 {{provider}} 同步，您需要在 .env 文件中配置 {{provider}} 凭据。",
-      "steps_title": "配置指南",
-      "step1": "在 创建 {{provider}} 个人访问令牌，带有 'repo' 范围",
-      "step2": "为您的笔记创建一个 {{provider}} 仓库（公开或私有）",
-      "step3": "将配置添加到您的 .env 文件",
-      "step4": "重启应用程序以使更改生效"
     }
   },
   "sort": {
@@ -4382,8 +3790,6 @@
     }
   },
   "workspace_menu": {
-    "acting_as": "（以 {{user}} 身份）",
-    "workspaces": "工作区",
     "logout": "退出登录"
   },
   "page_title": {
@@ -4398,27 +3804,17 @@
       "scan_button": "搜索孤立附件",
       "delete_button": "删除孤立附件",
       "delete_confirm": "确定要永久删除这些文件吗?",
-      "table_user_id": "用户ID",
       "table_total_files": "总文件数",
-      "table_orphans_found": "找到的孤立附件",
       "table_details": "文件",
-      "orphans_label": "孤立",
       "deleted_files": "已删除 {{count}} 个文件",
       "table_user_id_short": "用户",
       "table_orphans_found_short": "孤立",
-      "view_files": "查看 {{count}} 个文件",
-      "modal_title": "孤立文件",
-      "modal_title_user": "孤立文件 - 用户",
-      "files_label": "文件"
+      "view_files": "查看 {{count}} 个文件"
     },
     "storage_stats": {
       "title": "存储统计",
       "description": "每个账户的笔记数量和已用磁盘空间。",
       "quota_click_tip": "提示：点击表格中的配额值即可直接为该账户修改。",
-      "user_description": "您账户的笔记数量和已用磁盘空间。",
-      "user_s3_notice": "根据管理员的配置，附件存储在 S3 存储中而不是本地。",
-      "db_help": "数据库存储您的设置以及用于快速搜索的笔记原始文本。",
-      "files_help": "这些文件是笔记的内容。",
       "table_id": "ID",
       "table_account": "账户",
       "table_notes": "笔记",
@@ -4615,7 +4011,6 @@
     }
   },
   "backlinks": {
-    "title": "反向链接",
     "mentions": {
       "show": "显示每个链接周围的文字",
       "hide": "隐藏每个链接周围的文字",
@@ -4668,8 +4063,7 @@
       "mismatch": "新密码不匹配",
       "too_short": "密码必须至少为 4 个字符",
       "incorrect_current": "当前密码错误"
-    },
-    "success": "密码修改成功。"
+    }
   },
   "app_passwords": {
     "status": {
@@ -4807,11 +4201,9 @@
   },
   "oidc_admin": {
     "title": "OIDC 配置",
-    "description": "配置 OpenID Connect（SSO）认证。出于安全原因，Client ID 和 Client Secret 在 .env 文件中配置。",
     "saved": "OIDC 配置已成功保存。",
     "error_saving": "保存部分设置时出错。请重试。",
     "error_csrf": "无效的表单提交。请重试。",
-    "deprecated": "已弃用",
     "section_general": "常规",
     "section_credentials": "凭据",
     "section_advanced": "高级",
@@ -4821,8 +4213,6 @@
       "enabled": "启用 OIDC 认证",
       "provider_name": "提供商名称",
       "issuer": "Issuer URL",
-      "client_id": "Client ID",
-      "client_secret": "Client Secret",
       "scopes": "Scopes",
       "discovery_url": "发现 URL",
       "redirect_uri": "重定向 URI",
@@ -4835,7 +4225,6 @@
       "max_users": "最大账户数量",
       "allowed_users": "允许的用户",
       "api_audience": "API JWT 受众",
-      "disable_normal_login": "禁用用户名/密码登录（仅 SSO）",
       "disable_basic_auth": "为 API 禁用 HTTP Basic Auth"
     },
     "hints": {
@@ -4855,7 +4244,6 @@
       "max_users_current": "当前：{{count}} 个配置文件。",
       "allowed_users": "输入邮箱或用户名后按回车键添加。留空则允许所有已认证用户。",
       "api_audience": "OIDC Bearer JWT API 请求接受的 aud claim。留空则使用 Client ID。多个 audience 请用逗号分隔。",
-      "disable_normal_login": "启用后，登录页上将只提供 OIDC 登录",
       "disable_normal_login_env": "要禁用密码登录（仅 SSO），请在 .env 文件中设置 POZNOTE_OIDC_DISABLE_NORMAL_LOGIN=true。",
       "disable_normal_login_active": "（当前已启用）",
       "sso_only_admin_password": "您可以在 .env 文件中设置 POZNOTE_OIDC_DISABLE_NORMAL_LOGIN=true，使该实例仅允许 SSO 登录。",
@@ -4875,17 +4263,9 @@
     "disabled": "SMTP 配置已禁用。",
     "error_saving": "保存 SMTP 配置时出错。",
     "error_csrf": "表单提交无效，请重试。",
-    "section_delivery": "提醒邮件发送",
     "section_provider": "SMTP 提供商",
-    "section_links": "链接",
-    "section_test": "测试",
     "security_none": "无",
-    "actions": {
-      "enable": "启用 SMTP",
-      "disable": "禁用 SMTP"
-    },
     "status": {
-      "configured": "已配置",
       "not_configured": "未配置"
     },
     "fields": {
@@ -4895,22 +4275,14 @@
       "security": "加密方式",
       "username": "用户名",
       "password": "密码",
-      "clear_password": "清除已保存的密码",
       "from_email": "发件人邮箱",
-      "from_name": "发件人名称",
-      "app_url": "应用 URL",
-      "test_recipient": "测试收件人"
+      "from_name": "发件人名称"
     },
     "hints": {
-      "enabled": "启用后，Poznote 可以使用此 SMTP 提供商发送邮件。",
       "security_summary": "STARTTLS 通常使用 587 端口，并在连接后升级到 TLS。SSL/TLS 从连接开始即加密，通常使用 465 端口。无表示不使用加密。",
       "security_tls": "STARTTLS：标准连接后升级到 TLS，通常使用 587 端口。",
       "security_ssl": "SSL/TLS：从连接开始即加密，通常使用 465 端口。",
-      "security_none": "无：不加密，仅适用于本地中继或可信网络。",
-      "password_configured": "已配置密码，留空则保留现有密码。",
-      "password_empty": "未配置密码。",
-      "app_url": "用于在提醒邮件中附上直接打开笔记的链接。此值会自动检测；如果您的公网 URL 不同，请修改它。",
-      "test_recipient": "在启用 SMTP 配置前，使用此项验证提供商。"
+      "security_none": "无：不加密，仅适用于本地中继或可信网络。"
     },
     "test": {
       "button": "发送测试邮件",
@@ -5021,8 +4393,6 @@
     "removed": "提醒已移除",
     "repeats": "重复提醒",
     "just_now": "刚刚",
-    "new_notifications": "您有",
-    "notification_s": "条通知",
     "email": {
       "subject": "提醒：{{note}}",
       "intro": "Poznote 中有一个提醒已到期。",
@@ -5037,13 +4407,6 @@
     },
     "modal": {
       "title": "提醒",
-      "date_label": "日期和时间",
-      "in_30min": "30 分钟",
-      "in_1h": "1 小时",
-      "in_3h": "3 小时",
-      "tomorrow": "明天",
-      "in_1week": "1 周",
-      "remove": "移除提醒",
       "email_toggle": "给我发送邮件",
       "email_hint": "发送至 {{email}}",
       "select_date": "请选择日期和时间",
@@ -5086,7 +4449,6 @@
   "note_lock": {
     "banner": "只读：{{user}} 当前正在编辑这条笔记。",
     "current_user_other_tab": "只读：这条笔记已由同一用户在另一个标签页或另一台设备上编辑。",
-    "checking": "正在检查编辑权限...",
     "unavailable": "只读：无法验证这条笔记的编辑权限。",
     "another_user": "另一位用户",
     "popup_title": "注意",
@@ -5125,7 +4487,6 @@
     "note_changed_conflict": "此笔记在此标签页之外被修改，而您在此处有未保存的更改。两组更改相互重叠，无法自动合并。"
   },
   "dashboard": {
-    "title": "笔记看板",
     "empty": "还没有收藏的笔记。将笔记标记为收藏即可固定到此便签板。",
     "filter_placeholder": "按标题、内容或标签筛选...",
     "pin_note": "置顶",
@@ -5133,18 +4494,11 @@
     "pin_error": "无法更新置顶状态。",
     "reorder_error": "无法保存卡片顺序。",
     "others_section": "其他",
-    "unpin": "取消收藏",
-    "no_folder": "其他笔记",
-    "toggle_all": "显示所有笔记",
-    "toggle_favorites": "仅显示收藏",
     "view": {
-      "button": "视图",
-      "size": "卡片大小",
       "size_small": "小",
       "size_medium": "中",
       "size_large": "大",
       "size_wide": "宽",
-      "layout": "布局",
       "layout_grid": "网格",
       "layout_list": "列表",
       "full_height": "卡片显示完整高度"
@@ -5152,7 +4506,6 @@
     "scope": {
       "title": "范围",
       "hint": "选择要显示的工作区。点击标签会选中所有带该标签的工作区。",
-      "menu_item": "多个工作区...",
       "all": "全部工作区",
       "by_tag": "按标签",
       "workspaces": "工作区",
@@ -5168,7 +4521,6 @@
       "manage_workspaces": "管理工作区"
     },
     "modified": {
-      "button": "按最后修改时间筛选",
       "any": "任意时间",
       "today": "今天",
       "week": "最近 7 天",
@@ -5177,7 +4529,6 @@
       "year": "最近 12 个月"
     },
     "tag_filter": {
-      "button": "按标签筛选",
       "all": "全部标签",
       "empty": "此看板上没有标签。",
       "search": "筛选标签...",
@@ -5640,7 +4991,6 @@
     "progress": "已完成 {{completed}} / {{total}} 个任务",
     "filter_all": "全部",
     "filter_open": "待办",
-    "filter_important": "重要",
     "filter_overdue": "已逾期",
     "filter_dated": "有日期",
     "filter_completed": "已完成",
@@ -5996,11 +5346,6 @@
     "delete_line": "删除该行",
     "tree_open_new_tab": "在新标签页中打开笔记，或打开文件夹的看板"
   },
-  "account_note": {
-    "banner": "来自账户 {{account}} 的笔记，只读",
-    "open_to_edit": "打开以编辑",
-    "not_found": "此笔记已不可用。"
-  },
   "tree_selection": {
     "count": "已选择 {{count}} 项",
     "delete_title": "删除 {{count}} 项",
@@ -6162,7 +5507,6 @@
       "disabled": "离线笔记已关闭。",
       "disabled_hint": "在“设置 > 离线笔记”中选择保留多少天的笔记。",
       "no_notes": "没有可离线使用的笔记。",
-      "no_folders": "没有离线保留的文件夹。",
       "own_account_only": "离线副本只为您自己的账户保留。"
     },
     "info": {

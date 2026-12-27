@@ -479,14 +479,6 @@ html .floating-format-toolbar .toolbar-btn.floating-format-overflowed {
     overscroll-behavior: contain;
 }
 
-/* Note action buttons, toolbar adjustments, and related styles */
-
-.note-header-spacer {
-    width: 100%;
-    height: 15px;
-    background: var(--pz-bg);
-}
-
 a.links_arbo_left,
 a.links_arbo_left:link,
 a.links_arbo_left:visited,

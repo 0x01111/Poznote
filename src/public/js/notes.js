@@ -238,7 +238,6 @@ function saveNoteToServer(options) {
     var titleInput = elements.title;
     var entryElem = elements.entry;
     var tagsElem = elements.tags;
-    var folderElem = elements.folder;
 
     // Check that elements exist
     if (!titleInput || !entryElem) {
@@ -412,11 +411,6 @@ function saveNoteToServer(options) {
                             updateTitleInElement(linkElement, newTitle);
                         });
                     });
-                }
-
-                // Refresh tags count in sidebar after successful save
-                if (typeof window.refreshTagsCount === 'function') {
-                    window.refreshTagsCount();
                 }
 
                 // Refresh Kanban view if active
@@ -603,11 +597,6 @@ function _updateUIAfterSave(timeText, titleChanged) {
         document.title = document.title.substring(3);
     } else if (document.title.startsWith('🔴')) {
         document.title = document.title.substring(2);
-    }
-
-    // Refresh tags count in sidebar after successful save
-    if (typeof window.refreshTagsCount === 'function') {
-        window.refreshTagsCount();
     }
 }
 

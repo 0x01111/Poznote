@@ -739,7 +739,5 @@
         });
     }
 
-    window.poznoteNoteLinkPreview = { close: close };
-
     init();
 })();

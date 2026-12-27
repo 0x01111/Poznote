@@ -19,38 +19,6 @@ let notesWithClickableTags = new Set();
 // Sidebar Tags Count Management
 // ============================================
 
-/**
- * Refresh the tags count from the server
- * Fetches the actual count of unique tags and updates the sidebar badge
- */
-function refreshTagsCount() {
-    // Get current workspace from URL or default
-    const urlParams = new URLSearchParams(window.location.search);
-    const workspace = urlParams.get('workspace') || '';
-
-    const url = '/api/v1/tags' + (workspace ? ('?workspace=' + encodeURIComponent(workspace)) : '');
-
-    fetch(url, { credentials: 'same-origin', headers: { 'Accept': 'application/json' } })
-        .then(r => r.json())
-        .then(data => {
-            if (data && data.success && Array.isArray(data.tags)) {
-                const countEl = document.getElementById('count-tags');
-                if (countEl) {
-                    countEl.textContent = data.tags.length.toString();
-                }
-            }
-        })
-        .catch(err => {
-            // Ignore fetch errors during page navigation (Failed to fetch during unload)
-            // These are expected when the page is navigating away
-            if (err.message && err.message.includes('Failed to fetch')) {
-                console.debug('[Poznote] Tags count refresh aborted (page navigation in progress)');
-            } else {
-                console.error('Error refreshing tags count:', err);
-            }
-        });
-}
-
 // ============================================
 // Initialization
 // ============================================
@@ -446,7 +414,6 @@ function highlightMatchingTags(searchTerm, _attempt = 0) {
     // stay orange in every note it opens, not just the first one.
     const tagsOnly = typeof isNotesSearchActive === 'function' && !isNotesSearchActive();
 
-    let matched = 0;
     tagEls.forEach(el => {
         const text = (el.textContent || '').trim().toLowerCase();
         const isMatch = tokens.some(tok => text === tok || text.includes(tok));
@@ -456,7 +423,6 @@ function highlightMatchingTags(searchTerm, _attempt = 0) {
         if (isMatch) {
             target.classList.add('tag-highlight');
             if (tagsOnly) target.classList.add('search-highlight-active');
-            matched++;
         } else {
             target.classList.remove('tag-highlight');
             target.classList.remove('search-highlight-active');
@@ -1296,12 +1262,6 @@ function getCurrentWorkspace() {
         if (workspace) return workspace;
     }
 
-    // 3. Fallback: try workspace selector
-    const wsSelector = document.getElementById('workspaceSelector');
-    if (wsSelector && wsSelector.value) {
-        return wsSelector.value;
-    }
-
     return '';
 }
 
@@ -1368,7 +1328,6 @@ function redirectToTag(tag) {
 // Make functions available globally for use by other scripts
 window.initializeClickableTags = initializeClickableTags;
 window.reinitializeClickableTagsAfterAjax = initializeClickableTags; // Alias for AJAX reinitialization
-window.refreshTagsCount = refreshTagsCount;
 window.highlightMatchingTags = highlightMatchingTags;
 window.redirectToTag = redirectToTag;
 window.convertTagsToEditable = convertTagsToEditable;

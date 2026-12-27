@@ -353,5 +353,4 @@
         });
     };
 
-    window.closeAttachmentMoveDialog = close;
 })();

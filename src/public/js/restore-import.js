@@ -91,7 +91,6 @@ function handleRestoreImportClick(e) {
     if (!target) return;
 
     const action = target.dataset.action;
-    const section = target.dataset.section;
 
     switch (action) {
         // Card toggles
@@ -183,11 +182,6 @@ function handleRestoreImportClick(e) {
         case 'hide-restore-workspaces-modal':
             hideRestoreWorkspacesModal();
             break;
-
-        // Maintenance actions
-        case 'run-repair':
-            runRepair(target);
-            break;
     }
 }
 
@@ -255,17 +249,6 @@ document.addEventListener('DOMContentLoaded', function () {
             loadFoldersForImport(this.value);
         });
     }
-
-    // Update Back to Notes link with current workspace from PHP
-    try {
-        const workspace = (typeof getSelectedWorkspace === 'function') ? getSelectedWorkspace() :
-            (typeof selectedWorkspace !== 'undefined' && selectedWorkspace) ? selectedWorkspace :
-                (typeof window.selectedWorkspace !== 'undefined' && window.selectedWorkspace) ? window.selectedWorkspace : null;
-        if (workspace) {
-            const backLink = document.getElementById('backToNotesLink');
-            if (backLink) backLink.setAttribute('href', 'index.php?workspace=' + encodeURIComponent(workspace));
-        }
-    } catch (e) { /* ignore */ }
 });
 
 // Setup file input change listeners for standard restore
@@ -1370,20 +1353,6 @@ function notesImportResume() {
         .catch(function () { /* nothing to resume */ });
 }
 
-// Advanced Import Toggle Function
-function toggleAdvancedImport() {
-    const advancedOptions = document.getElementById('advancedImportOptions');
-    const toggleButton = document.querySelector('button[onclick="toggleAdvancedImport()"]');
-
-    if (advancedOptions.style.display === 'none') {
-        advancedOptions.style.display = 'block';
-        toggleButton.innerHTML = '<i class="lucide lucide-chevron-up"></i> ' + tr('restore_import.advanced.hide', 'Hide Advanced Import Options');
-    } else {
-        advancedOptions.style.display = 'none';
-        toggleButton.innerHTML = '<i class="lucide lucide-chevron-down"></i> ' + tr('restore_import.advanced.show', 'Show Advanced Import Options');
-    }
-}
-
 function hideImportConfirmation() {
     document.getElementById('importConfirmModal').style.display = 'none';
 }
@@ -1903,54 +1872,6 @@ function preventDefaults(e) {
 // Initialize cards state on page load
 function initializeCardsState() {
     // All sections are closed by default (standard cards)
-}
-
-/**
- * Status Modal Helpers
- */
-function showStatusAlert(title, message, onOk = null) {
-    const modal = document.getElementById('statusModal');
-    if (!modal) return;
-
-    document.getElementById('statusModalTitle').textContent = title;
-    document.getElementById('statusModalMessage').textContent = message;
-
-    const confirmBtn = document.getElementById('statusModalConfirmBtn');
-    const cancelBtn = document.getElementById('statusModalCancelBtn');
-
-    if (confirmBtn) confirmBtn.style.setProperty('display', 'none', 'important');
-    cancelBtn.style.setProperty('display', 'inline-flex', 'important');
-    cancelBtn.textContent = 'OK';
-    cancelBtn.onclick = () => {
-        modal.style.display = 'none';
-        if (onOk) onOk();
-    };
-
-    modal.style.display = 'flex';
-}
-
-function showStatusConfirm(title, message, onConfirm) {
-    const modal = document.getElementById('statusModal');
-    if (!modal) return;
-
-    document.getElementById('statusModalTitle').textContent = title;
-    document.getElementById('statusModalMessage').textContent = message;
-
-    const confirmBtn = document.getElementById('statusModalConfirmBtn');
-    const cancelBtn = document.getElementById('statusModalCancelBtn');
-
-    confirmBtn.style.setProperty('display', 'inline-flex', 'important');
-    confirmBtn.textContent = 'OK';
-    cancelBtn.style.setProperty('display', 'inline-flex', 'important');
-    cancelBtn.textContent = tr('common.cancel', 'Annuler');
-
-    cancelBtn.onclick = () => modal.style.display = 'none';
-    confirmBtn.onclick = () => {
-        modal.style.display = 'none';
-        onConfirm();
-    };
-
-    modal.style.display = 'flex';
 }
 
 /**

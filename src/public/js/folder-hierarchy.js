@@ -6,17 +6,6 @@
 // Global variables for folder hierarchy
 
 /**
- * Close the create dropdown menu
- */
-function closeCreateDropdown() {
-    var dropdown = document.getElementById('create-dropdown-menu');
-    if (dropdown) {
-        dropdown.remove();
-    }
-    document.removeEventListener('click', closeCreateDropdown);
-}
-
-/**
  * Create a subfolder within a parent folder
  * @param {string} parentFolderKey - The parent folder key (e.g., 'folder_123')
  */

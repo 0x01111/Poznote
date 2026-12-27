@@ -8,8 +8,7 @@
   },
   "markdown_syntax": {
     "menu_item": "Sintaxe Markdown",
-    "page_title": "Sintaxe Markdown",
-    "heading": "Sintaxe Markdown compatível com o Poznote"
+    "page_title": "Sintaxe Markdown"
   },
   "common": {
     "notes": "Notas",
@@ -17,30 +16,14 @@
     "back": "Voltar",
     "back_to_notes": "Notas",
     "home": "Início",
-    "back_to_settings": "Voltar às configurações",
     "close": "Fechar",
-    "disable": "Desativar",
     "cancel": "Cancelar",
     "confirm": "Confirmar",
     "confirmation": "Confirmação",
     "save": "Salvar",
     "untitled": "Sem título",
     "login": {
-      "fields": {
-        "username": "Usuário",
-        "username_or_email": "Nome de usuário ou e-mail",
-        "password": "Senha",
-        "profile": "Perfil"
-      },
-      "button": "Entrar",
-      "no_profiles": "Nenhum perfil disponível. Por favor, contate o administrador.",
-      "oidc_button": "Continuar com {{provider}}",
-      "documentation": "Documentação do Poznote",
-      "redirecting": "Redirecionando...",
-      "admin_warning": "Inicie sessão com o nome de usuário <code>{{username}}</code> e a senha <code>admin</code>. Em seguida, altere sua senha imediatamente nas configurações. Você também pode alterar seu nome de usuário.",
-      "errors": {
-        "invalid_credentials": "Usuário ou senha incorretos."
-      }
+      "button": "Entrar"
     },
     "download": "Baixar",
     "print": "Imprimir",
@@ -64,10 +47,8 @@
     "yes": "Sim",
     "no": "Não",
     "not_available": "Não disponível",
-    "not_specified": "Não especificado",
     "apply": "Aplicar",
     "at": "às",
-    "kanban": "Kanban",
     "scroll_top": "Ir para o topo da nota",
     "scroll_bottom": "Ir para o fim da nota",
     "outline": {
@@ -80,20 +61,11 @@
     "link_copied": "Link copiado",
     "ok": "OK",
     "delete": "Excluir",
-    "caution": "Cuidado",
-    "tip": "Dica",
-    "important": "Importante",
-    "note": "Nota",
     "access_denied": "Acesso negado",
     "scroll_left": "Rolar para a esquerda",
     "scroll_right": "Rolar para a direita",
     "calendar": "Calendário",
     "confirm_action": "Confirmar ação",
-    "date": {
-      "days_ago": "dias atrás",
-      "today": "Hoje",
-      "yesterday": "Ontem"
-    },
     "network_error": "Erro de rede",
     "none": "Nenhum",
     "show_more_notes": "Mostrar mais ({{count}} restantes)",
@@ -125,21 +97,13 @@
     }
   },
   "kanban": {
-    "title": "Kanban - {{folder}}",
-    "view_label": "Visualização Kanban",
     "uncategorized": "Na pasta pai",
     "empty": {
       "title": "Sem subpastas",
       "message": "Crie subpastas para vê-las como colunas aqui."
     },
     "actions": {
-      "enable": "Ativar visualização Kanban",
-      "disable": "Desativar visualização Kanban",
       "open": "Abrir visualização Kanban"
-    },
-    "notifications": {
-      "activated_title": "Vista Kanban ativada",
-      "activated_message": "Esta pasta está agora no modo Kanban. Clique no seu ícone para abrir o quadro."
     },
     "completed": {
       "show": "Mostrar concluídas",
@@ -165,11 +129,6 @@
     "add_column": "Adicionar coluna",
     "new_column_title": "Nova coluna",
     "new_column_placeholder": "Nome da coluna",
-    "list": {
-      "filter_placeholder": "Filtrar por nome do quadro...",
-      "no_boards": "Ainda não há quadros Kanban.",
-      "hint": "Ative a visualização Kanban em uma pasta para vê-la aqui."
-    },
     "add_note": "Adicionar nota",
     "background": {
       "button": "Imagem de fundo",
@@ -185,10 +144,6 @@
         "note_singular_html": "<strong>• {{count}}</strong> nota será movida para a lixeira",
         "note_plural_html": "<strong>• {{count}}</strong> notas serão movidas para a lixeira"
       }
-    },
-    "download": {
-      "starting": "Preparando download da pasta \"{{folder}}\"...",
-      "started": "Download iniciado para a pasta \"{{folder}}\""
     },
     "move_all": {
       "same_source_target": "A pasta de origem e destino não podem ser a mesma",
@@ -209,26 +164,17 @@
       "duplicate_prefix": "Erro ao duplicar pasta: {{error}}",
       "rename_prefix": "Erro ao renomear pasta: {{error}}",
       "load_prefix": "Erro ao carregar pastas: {{error}}",
-      "empty_folder_prefix": "Erro ao esvaziar pasta: {{error}}",
       "move_folder_prefix": "Erro ao mover a pasta: {{error}}"
     },
     "validation": {
       "enter_folder_name": "Por favor, insira um nome de pasta"
-    },
-    "empty": {
-      "title": "Esvaziar Pasta",
-      "confirm_message": "Tem certeza de que deseja mover todas as notas de \"{{folder}}\" para a lixeira?",
-      "confirm_button": "Enviar notas para a lixeira",
-      "success_moved_to_trash": "Todas as notas movidas para a lixeira da pasta: {{folder}}"
     },
     "move_note": {
       "select_note_first": "Por favor, selecione uma nota primeiro antes de movê-la para uma pasta.",
       "select_target_folder": "Por favor, selecione uma pasta de destino",
       "create_and_move": "Criar e Mover",
       "errors": {
-        "move_prefix": "Erro ao mover nota: {{error}}",
-        "duplicate_title": "Já existe uma nota com o mesmo título na pasta de destino.",
-        "duplicate_title_root": "Já existe uma nota com o mesmo título no nível raiz."
+        "move_prefix": "Erro ao mover nota: {{error}}"
       }
     },
     "subfolder": {
@@ -250,9 +196,7 @@
   },
   "excalidraw": {
     "titles": {
-      "unsaved_note": "Nota não salva",
-      "insertion_error": "Erro de Inserção",
-      "image_not_found": "Imagem não encontrada"
+      "unsaved_note": "Nota não salva"
     },
     "editor": {
       "titles": {
@@ -276,11 +220,6 @@
         "save_timeout": "O servidor não respondeu a tempo. O seu diagrama continua aberto aqui, tente guardar novamente."
       }
     },
-    "messages": {
-      "disabled_small_screens": "A edição do Excalidraw está desabilitada em telas pequenas para uma melhor experiência do usuário.",
-      "disabled_mobile": "A edição do Excalidraw está desabilitada em dispositivos móveis.",
-      "disabled_under_800": "A edição do Excalidraw está desabilitada em telas menores que 800px."
-    },
     "spinner": {
       "saving_note": "Salvando nota...",
       "saving_title": "Salvando"
@@ -290,9 +229,7 @@
       "save_before_editing": "Por favor, salve a nota antes de editar diagramas",
       "note_editor_not_found": "Editor de nota não encontrado",
       "failed_to_save_try_again": "Falha ao salvar nota. Por favor, tente novamente.",
-      "error_saving_note_prefix": "Erro ao salvar nota: {{error}}",
-      "insert_area_not_found": "Não foi possível encontrar a área de conteúdo da nota para inserir o diagrama",
-      "image_not_found": "Imagem do Excalidraw não encontrada. Por favor, abra o diagrama no editor e salve-o primeiro."
+      "error_saving_note_prefix": "Erro ao salvar nota: {{error}}"
     }
   },
   "note_reference": {
@@ -342,15 +279,12 @@
       "open_attachments": "Abrir anexos",
       "download": "Baixar {{filename}}",
       "open": "Abrir {{filename}}",
-      "copy_link": "Copiar link",
       "move": "Mover para outra nota"
     },
     "errors": {
       "select_file": "Por favor, selecione um arquivo para enviar.",
       "no_note_selected": "Nenhuma nota selecionada.",
       "file_too_large": "O arquivo é muito grande (máx: {{maxSize}}).",
-      "http_error": "Erro HTTP: {{status}}",
-      "invalid_server_response": "Resposta do servidor inválida.",
       "upload_failed": "Falha no envio: {{error}}",
       "deletion_failed": "Falha na exclusão: {{error}}",
       "deletion_failed_generic": "Falha na exclusão.",
@@ -374,12 +308,9 @@
       "attached_one": "Anexado: {{filename}}",
       "attached_many": "{{count}} arquivos anexados",
       "deleted_success": "Anexo excluído com sucesso",
-      "link_copied": "Link copiado!",
       "moved_success": "Anexo movido para \"{{heading}}\""
     },
     "page": {
-      "title": "Gerenciar Anexos",
-      "subtitle": "Gerenciar anexos para nota:",
       "upload_section_title": "Enviar Novo Anexo",
       "drag_drop_info": "Você pode arrastar e soltar seus arquivos abaixo:",
       "all_types_accepted": "Todos os tipos de arquivo aceitos (máx 200MB)",
@@ -389,7 +320,6 @@
       "preview_alt": "Pré-visualização",
       "uploaded_prefix": "Enviado: ",
       "open_in_new_tab": "Abrir em nova aba",
-      "inline_images_hidden_notice": "As imagens inseridas diretamente no conteúdo da nota continuam armazenadas como anexos, mas ficam ocultas aqui para evitar ambiguidade.",
       "pdf_label": "PDF"
     },
     "modals": {
@@ -407,22 +337,12 @@
       }
     },
     "list": {
-      "title": "Notas com anexos",
       "no_attachments": "Ainda não há notas com anexos.",
-      "back_to_notes": "Notas",
-      "manage_attachments": "Gerenciar anexos",
-      "attachment_count_singular": "1 anexo",
-      "attachment_count_plural": "{{count}} anexos",
-      "hint": "Adicione anexos às suas notas usando o botão de clipe na barra de ferramentas.",
       "filter_placeholder": "Filtrar por título da nota ou nome do anexo...",
       "no_filter_results": "Nenhuma nota corresponde à sua pesquisa.",
       "show_thumbnails": "Mostrar miniaturas nesta lista",
-      "show_inline_images": "Mostrar também as imagens já visíveis no conteúdo da nota",
       "all_file_types": "Todos os tipos",
       "file_type_filter": "Filtrar por tipo de arquivo",
-      "download": "Baixar",
-      "grid_view": "Vista em grelha",
-      "list_view": "Vista em lista",
       "pager_status": "Página {{page}} de {{pages}}, {{total}} anexos"
     },
     "context_menu": {
@@ -482,13 +402,10 @@
       "install_app": "Instale o Poznote como aplicativo no seu dispositivo (PWA).",
       "check_updates": "Verifique se há uma versão mais recente do Poznote disponível.",
       "backup_export": "Baixe suas notas, anexos e banco de dados como backup.",
-      "restore_import": "Restaure um backup ou importe notas para esta instância.",
-      "storage_stats_user": "Veja quanto armazenamento suas notas e anexos usam.",
       "delete_account": "Exclua permanentemente sua conta e todos os seus dados.",
       "login_display": "Personalize o título exibido na página de login.",
       "language": "Altere o idioma da interface.",
       "main_font": "Escolha a fonte usada em todo o aplicativo.",
-      "markdown_font": "Escolha a fonte usada no editor markdown.",
       "markdown_default_view_mode": "Escolha se as notas abrem em pré-visualização, edição, pré-visualização em tempo real, texto formatado ou vista dividida.",
       "markdown_new_note_view_mode": "Escolha se uma nota nova abre em vista dividida, em edição, em pré-visualização em tempo real ou em texto formatado. Com a pré-visualização em tempo real ou o texto formatado, as outras notas passam também para essa vista. No celular, uma nota nova nunca abre em vista dividida.",
       "font_size": "Ajuste o tamanho da fonte das notas, da barra lateral, dos blocos de código, das linhas de caminho da pasta, etiquetas, anexos e backlinks, do sumário e da página de configurações.",
@@ -499,10 +416,7 @@
       "note_age_filter": "Mostre apenas as notas modificadas nos últimos dias escolhidos.",
       "tasklist_insert_order": "Escolha se novas tarefas são adicionadas no topo ou no final das listas de tarefas.",
       "diary_date_format": "Escolha o formato de data usado para intitular as novas entradas do diário.",
-      "show_created": "Mostre a data de criação no cabeçalho da nota.",
-      "note_icons": "Mostre ícones personalizados ao lado dos títulos na lista de notas.",
       "note_color_palette": "Personalize a paleta de cores disponível para as notas.",
-      "folder_counts": "Mostre o número de notas ao lado de cada pasta.",
       "notes_without_folders": "Mostre as notas sem pasta depois da lista de pastas em vez de antes.",
       "folder_icon_opens_kanban": "Um clique no ícone de uma pasta na lista de notas abre a vista Kanban da pasta em vez do seletor de ícones. O ícone continua a poder ser alterado no menu da pasta ou na vista Kanban.",
       "folder_count_parentheses": "Mostrar o número de notas de uma pasta entre parênteses, como (12), em vez de uma pequena etiqueta.",
@@ -543,7 +457,6 @@
       "orphan_scanner": "Encontre e limpe arquivos de anexos que não pertencem mais a nenhuma nota.",
       "storage_stats": "Veja o uso de armazenamento de todos os usuários desta instância.",
       "activity_log": "Consultar operações sensíveis: eliminações de conta, backups, restauros, esvaziamento do lixo e eliminações de área de trabalho.",
-      "version": "Abra as notas da versão no GitHub.",
       "github": "Abra o código-fonte do Poznote no GitHub.",
       "api_rest": "Mostre informações sobre a API REST do Poznote.",
       "website": "Abra o site oficial do Poznote.",
@@ -612,8 +525,6 @@
       "sidebar": "Barra lateral",
       "note_content": "Conteúdo das notas",
       "diary": "Diário",
-      "other": "Outros",
-      "about": "Sobre",
       "documentation": "Sobre"
     },
     "groups": {
@@ -637,11 +548,6 @@
       "restore": "Restauração",
       "import": "Importação"
     },
-    "sections": {
-      "account_display": "Conta e Exibição",
-      "notes_folders": "Notas e Pastas",
-      "backup_restore": "Backup, Restauração e Atualizações"
-    },
     "language": {
       "label": "Idioma",
       "english": "Inglês",
@@ -655,11 +561,7 @@
       "korean": "Coreano",
       "japanese": "Japonês",
       "catalan": "Catalão",
-      "dutch": "Holandês",
-      "login_page": "Idioma da página de login:",
-      "saved": "Idioma salvo",
-      "save_error": "Não foi possível salvar o idioma",
-      "reload_hint": "Recarregando…"
+      "dutch": "Holandês"
     },
     "cards": {
       "tenant_isolation": "Isolamento de contas",
@@ -667,19 +569,13 @@
       "backup_export": "Backup / Exportar",
       "restore_import": "Restaurar / Importar",
       "git_sync": "Sincronização Git",
-      "check_updates": "Verificar atualizações",
       "version": "Versão",
-      "api_docs": "Documentação da API",
       "documentation": "Documentation GitHub",
       "discussions": "Discussões do GitHub",
-      "news": "Blog do Poznote",
       "website": "Site do Poznote",
       "tips": "Dicas",
       "discord": "Discord",
-      "github_star": "Dar uma estrela no GitHub",
-      "guestbook": "Livro de visitas do Poznote",
       "support": "Apoiar Poznote",
-      "buy_me_a_coffee": "Oferece-me um café",
       "custom_css": "Arquivo CSS personalizado",
       "theme_list": "Lista de temas",
       "install_extension": "Instalar extensão",
@@ -797,10 +693,6 @@
     }
   },
   "workspaces": {
-    "page": {
-      "title": "Gerenciar Espaços de Trabalho - Poznote"
-    },
-    "description": "Os espaços de trabalho permitem organizar suas notas em ambientes separados dentro de uma única instância do Poznote - como ter cadernos diferentes para trabalho, vida pessoal ou projetos.",
     "sections": {
       "create": {
         "title": "Criar um novo espaço de trabalho",
@@ -816,15 +708,9 @@
       "menu": "Ações da área de trabalho",
       "background": "Fundo"
     },
-    "count": {
-      "notes_0": "0 notas",
-      "notes_1": "1 nota",
-      "notes_n": "{{count}} notas"
-    },
     "default": {
       "title": "Espaço de Trabalho Inicial",
       "description_1": "Escolha qual espaço de trabalho abrir ao iniciar o Poznote.",
-      "description_2": "Selecione \"{{last}}\" para sempre abrir o espaço de trabalho que você estava usando anteriormente.",
       "last_opened": "Último espaço de trabalho aberto (todos os dispositivos)",
       "last_opened_device": "Último espaço de trabalho aberto neste dispositivo"
     },
@@ -850,7 +736,6 @@
     "menu": {
       "loading": "Carregando espaços de trabalho...",
       "error_loading": "Erro ao carregar espaços de trabalho",
-      "logout": "Sair",
       "edit_workspaces": "Editar espaços de trabalho",
       "new_workspace": "Novo espaço de trabalho",
       "accounts": "Contas",
@@ -860,15 +745,12 @@
     "errors": {
       "already_exists": "Já existe um espaço de trabalho com este nome",
       "name_required": "Nome do espaço de trabalho obrigatório",
-      "cannot_delete_default": "Não é possível excluir o espaço de trabalho inicial",
       "not_found": "Espaço de trabalho não encontrado",
-      "cannot_rename_default": "Não é possível renomear o espaço de trabalho inicial",
       "invalid_new_name": "Nome de espaço de trabalho novo inválido. Use apenas letras, números, traço e sublinhado (sem espaços).",
       "name_and_target_required": "Nome do espaço de trabalho e destino obrigatórios",
       "source_target_must_differ": "Os espaços de trabalho de origem e destino devem ser diferentes",
       "cannot_delete_last": "Não é possível excluir o último espaço de trabalho",
-      "name_exists": "Já existe um espaço de trabalho com este nome",
-      "no_workspace_selected": "Nenhum espaço de trabalho selecionado"
+      "name_exists": "Já existe um espaço de trabalho com este nome"
     },
     "messages": {
       "deleted_all": "Espaço de trabalho excluído e todas as notas, pastas e anexos associados removidos",
@@ -947,7 +829,6 @@
     }
   },
   "display": {
-    "title": "Exibição",
     "cards": {
       "main_font": "Fonte do aplicativo",
       "markdown_font": "Fonte do editor markdown",
@@ -966,8 +847,6 @@
       "notes_without_folders_after": "Mostrar notas após as pastas",
       "folder_icon_opens_kanban": "O ícone da pasta abre o Kanban",
       "folder_count_parentheses": "Contagem de notas entre parênteses",
-      "show_folder_actions": "Mostrar Ações da Pasta",
-      "kanban_on_folder_click": "Abrir visualização Kanban ao clicar na pasta",
       "index_icon_scale": "Escala de ícones do índice",
       "icon_rail_scale": "Escala de ícones da barra de ícones",
       "note_content_width": "Largura do conteúdo da nota",
@@ -987,7 +866,6 @@
       "note_virtual_space": "Espaço abaixo da nota",
       "default_image_border_no_padding": "Borda padrão de imagem",
       "icon_sidebar_order": "Layout da barra de ícones",
-      "notes_dashboard": "Quadro de notas",
       "spellcheck_html_notes": "Verificação ortográfica",
       "note_autocapitalize": "Maiúsculas automáticas",
       "note_color_palette": "Cores das notas",
@@ -1009,13 +887,7 @@
       "display_profiles": "Perfis de exibição"
     },
     "badges": {
-      "font_size_default": "padrão ({{size}}px)",
       "icon_sidebar_order_configure": "Configurar",
-      "toolbar_mode": {
-        "full": "Apenas barra de ferramentas",
-        "slash": "Apenas comando barra",
-        "both": "Ícones da barra de ferramentas + menu de comando barra"
-      },
       "slash_menu_alt_slash": "Alt + /",
       "slash_menu_slash": "/",
       "note_font_size": "{{size}}px",
@@ -1033,17 +905,9 @@
     },
     "alerts": {
       "error_saving_preference": "Erro ao salvar preferência"
-    },
-    "timezone": {
-      "alerts": {
-        "updated_success": "Fuso horário atualizado com sucesso. As alterações terão efeito imediato.",
-        "update_error": "Erro ao atualizar fuso horário"
-      }
     }
   },
   "sidebar": {
-    "display": "Exibição",
-    "home": "Painel",
     "settings": "Configurações",
     "create": "Criar",
     "expand_all_folders": "Expandir todas as pastas",
@@ -1056,8 +920,7 @@
       "title": "Outras contas",
       "error": "Não foi possível carregar as notas desta conta",
       "empty": "Sem notas",
-      "open": "Abrir esta conta",
-      "view_here": "Mostrar num separador, sem mudar de conta"
+      "open": "Abrir esta conta"
     },
     "show_offline_dots": "Mostrar os pontos offline",
     "hide_offline_dots": "Ocultar os pontos offline",
@@ -1103,20 +966,10 @@
     }
   },
   "home": {
-    "title": "Painel",
-    "dashboard": "Painel",
     "folders": "Pastas",
-    "shared_notes": "Notas compartilhadas",
-    "shared_folders": "Pastas compartilhadas",
     "shares": "Compartilhamentos",
-    "kanban": "Kanban",
-    "note": "nota",
-    "notes": "notas",
-    "support_poznote": "Apoiar o Poznote",
-    "version": "Versão",
     "filter_placeholder": "Filtrar...",
-    "graph": "Grafo",
-    "no_filter_results": "Nenhum resultado encontrado."
+    "graph": "Grafo"
   },
   "search": {
     "placeholder": "Buscar...",
@@ -1155,7 +1008,6 @@
     }
   },
   "autosave": {
-    "confirm_switch": "⚠️ Alterações Não Salvas Detectadas\n\nVocê tem alterações não salvas que serão perdidas se continuar agora.\n\nClique em OK para salvar e continuar, ou Cancelar para ficar.\n(Auto-salvamento ocorre 2 segundos após você parar de digitar)",
     "beforeunload_warning": "⚠️ Você tem alterações não salvas. Tem certeza de que deseja sair?",
     "confirm_navigation": "⚠️ Alterações Não Salvas\n\nVocê tem alterações não salvas que serão perdidas.\nSalvar antes de navegar?",
     "notification": {
@@ -1179,15 +1031,12 @@
     "completed_section_one": "1 tarefa concluída",
     "completed_section_other": "{{count}} tarefas concluídas",
     "drag_to_reorder": "Arraste para reordenar",
-    "add_to_top": "Adicionar novas tarefas no topo",
-    "add_to_bottom": "Adicionar novas tarefas no final",
     "insert_order_top": "Em cima",
     "insert_order_bottom": "Em baixo",
     "clear_completed": "Limpar tarefas concluídas",
     "no_completed_tasks": "Nenhuma tarefa concluída para limpar.",
     "confirm_clear_completed": "Excluir {{count}} tarefa(s) concluída(s)?",
     "move_to_list": "Mover para outra lista",
-    "move_success": "Tarefa movida",
     "move_error": "Não foi possível mover a tarefa",
     "actions": "Ações da lista de tarefas",
     "uncheck_all": "Desmarcar todas as tarefas",
@@ -1200,8 +1049,6 @@
     "due_date": "Data de vencimento",
     "due_remove": "Remover data",
     "due_remove_time": "Remover hora",
-    "mark_important": "Marcar como importante",
-    "unmark_important": "Remover importante",
     "task_options": "Opções da tarefa",
     "remind_me": "Lembrar-me",
     "remind_me_hint": "Uma notificação é disparada na data e hora de vencimento.",
@@ -1340,10 +1187,6 @@
       "preview_mode_hint": "Você está no modo de visualização. Mude para o modo de edição usando o botão na barra de ferramentas para começar a escrever markdown.",
       "split_preview_placeholder": "A visualização aparecerá aqui conforme você digita..."
     },
-    "panes": {
-      "edit": "Editar",
-      "preview": "Pré-visualização"
-    },
     "images": {
       "delete_confirm": {
         "title": "Excluir Imagem",
@@ -1366,15 +1209,6 @@
     "colors": {
       "none": "Nenhum"
     },
-    "font_size": {
-      "very_small": "Muito pequeno",
-      "small": "Pequeno",
-      "normal": "Normal",
-      "large": "Grande",
-      "very_large": "Muito grande",
-      "huge": "Enorme",
-      "giant": "Gigante"
-    },
     "table_picker": {
       "title": "Inserir Tabela",
       "rows_placeholder": "Linhas",
@@ -1392,20 +1226,14 @@
       "highlight": "Realçar",
       "bullet_list": "Lista com marcadores",
       "numbered_list": "Lista numerada",
-      "font_size": "Tamanho da fonte",
       "code_block": "Bloco de código",
       "inline_code": "Código inline",
       "clear_formatting": "Limpar formatação",
-      "insert_excalidraw": "Inserir diagrama Excalidraw",
-      "insert_emoji": "Inserir emoji",
-      "insert_table": "Inserir tabela",
       "toggle_checklist": "Alternar lista de tarefas",
       "remove_checklist": "Remover caixas de seleção",
-      "add_separator": "Adicionar separador",
       "insert_note_reference": "Inserir referência de nota",
       "create_linked_note": "Criar atalho",
       "open_in_new_tab": "Abrir em uma aba",
-      "split_view": "Alternar vista dividida",
       "view_cycle_live": "Mudar para pré-visualização em tempo real",
       "view_cycle_rich": "Mudar para texto formatado",
       "view_cycle_split": "Mudar para vista dividida",
@@ -1470,7 +1298,6 @@
       "characters": "Caracteres:",
       "words": "Palavras:",
       "lines": "Linhas:",
-      "note_id": "ID da Nota:",
       "full_path": "Caminho Completo:",
       "created_by": "Criado por:",
       "last_modified_by": "Última modificação por:",
@@ -1535,17 +1362,13 @@
       "backup_hint": "<strong>Configurações > Backup</strong>",
       "current_version": "Versão atual:",
       "latest_available": "Última disponível:",
-      "release_notes_button": "Ver notas de versão",
-      "self_hosted": "Instruções para Auto-hospedagem",
-      "cloud": "Instruções para Nuvem"
+      "release_notes_button": "Ver notas de versão"
     },
     "update_check": {
       "title": "Verificando Atualizações...",
       "status": "Por favor, aguarde enquanto verificamos atualizações..."
     },
     "login_display": {
-      "title": "Nome de exibição do login",
-      "description": "Defina o nome mostrado na tela de login.",
       "placeholder": "Nome de exibição"
     },
     "custom_css": {
@@ -1560,9 +1383,7 @@
       "pending_replace": "Substituído ao guardar",
       "delete_confirm": "Eliminar {{name}}? O ficheiro é removido do seu volume de dados.",
       "upload": "Carregar arquivo CSS",
-      "validation": "Por favor, selecione um arquivo CSS.",
-      "placeholder": "custom.css",
-      "hint": "Usuários Docker: coloque o arquivo na pasta de volume data/css/ (ex. data/css/custom.css). Caso contrário, é carregado de css/custom.css dentro da imagem."
+      "validation": "Por favor, selecione um arquivo CSS."
     },
     "theme_list": {
       "title": "Lista de temas",
@@ -1615,13 +1436,11 @@
       "code_block_delete": "Botão de excluir dos blocos de código",
       "share_restrict_users": "Partilha: restringir a utilizadores específicos",
       "share_protocol_toggle": "Partilha: interruptor HTTPS",
-      "share_shared_with_me": "Partilha: «Partilhado comigo»",
       "filter_placeholder": "Filtrar itens...",
       "no_results": "Nenhum item correspondente encontrado.",
       "show_unchecked_only": "Mostrar apenas os itens desmarcados",
       "no_unchecked_results": "Nenhum item desmarcado.",
       "sections": {
-        "home_cards": "Cartões do painel",
         "create_cards": "Cartões de criação",
         "settings_cards": "Cartões de configurações",
         "toolbar": "Barra de ferramentas",
@@ -1664,7 +1483,6 @@
       "note_actions_hint": "Itens do menu ⋮ de cada nota na barra lateral. Desmarcar todos oculta o botão do menu.",
       "theme_toggle": "Botão de tema",
       "panel_title": "Visibilidade dos elementos",
-      "panel_button": "Personalizar a interface",
       "panel_hint": "Apenas os elementos desta página são listados. Oculte ou mostre qualquer elemento marcando ou desmarcando abaixo.",
       "panel_all_options": "Todas as opções",
       "panel_saving": "A guardar…",
@@ -1710,15 +1528,10 @@
       "add_divider": "Adicionar um separador",
       "remove_divider": "Remover o separador"
     },
-    "language": {
-      "description": "Selecione seu idioma preferido:",
-      "title": "Seleção de idioma"
-    },
     "input": {
       "placeholder": "Insira texto"
     },
     "main_font": {
-      "title": "Fonte do aplicativo",
       "description": "Escolha a fonte principal da interface. Fontes diferentes de Inter usam as fontes instaladas no seu dispositivo.",
       "options": {
         "inter": "Inter (padrão)",
@@ -1726,7 +1539,6 @@
       }
     },
     "markdown_font": {
-      "title": "Fonte do editor markdown",
       "description": "Fonte usada ao editar uma nota. A pré-visualização mantém a fonte do aplicativo. As fontes usam as instaladas no seu dispositivo.",
       "options": {
         "inherit": "Fonte do aplicativo (padrão)",
@@ -1738,8 +1550,6 @@
       "note_label": "Conteúdo da nota (px):",
       "sidebar_label": "Barra lateral (px):",
       "menus_label": "Menus (px):",
-      "default_value": "{{size}} px é o valor Padrão",
-      "preview": "Pré-visualização",
       "code_block_label": "Blocos de código (px):",
       "folder_path_label": "Caminho da pasta (px):",
       "tags_label": "Etiquetas (px):",
@@ -1762,15 +1572,7 @@
       }
     },
     "note_width": {
-      "title": "Largura do conteúdo da nota",
-      "description": "Selecione a largura máxima do conteúdo de suas notas, como porcentagem da coluna da nota (100 = largura total):",
-      "label": "Largura máxima (%):",
-      "full_width": "Largura total",
-      "default_value": "{{width}} % é o valor padrão"
-    },
-    "index_icon_scale": {
-      "title": "Escala de ícones do índice",
-      "description": "Ajuste o tamanho dos ícones na página do índice (fator de escala):"
+      "full_width": "Largura total"
     },
     "confirm": {
       "title": "Confirmar Ação",
@@ -1782,7 +1584,6 @@
       "new_title": "Nova Pasta",
       "new_placeholder": "Novo nome da pasta",
       "new_subfolder_placeholder": "Novo nome da subpasta",
-      "create": "Criar",
       "rename_title": "Renomear Pasta",
       "rename_placeholder": "Novo nome da pasta",
       "delete_title": "Excluir Pasta",
@@ -1790,7 +1591,6 @@
       "change_folder": "Alterar pasta",
       "move_prefix": "Mover",
       "move_suffix": "para:",
-      "move_prompt": "Mover \"{{title}}\" para:",
       "no_folder": "Nenhuma pasta"
     },
     "move_note_folder": {
@@ -1840,8 +1640,6 @@
       "edit_profile_button": "Editar perfil"
     },
     "create": {
-      "title_in_folder": "Criar em {{folder}}",
-      "folder_fallback": "pasta",
       "markdown": {
         "title": "Nota"
       },
@@ -1849,9 +1647,7 @@
         "title": "Lista de Tarefas"
       },
       "linked": {
-        "title": "Atalho",
         "default_heading": "{{note}}",
-        "success": "Atalho criado com sucesso",
         "error": "Erro ao criar o atalho"
       },
       "subfolder": {
@@ -1862,26 +1658,15 @@
       }
     },
     "folder_icon": {
-      "title": "Alterar ícone da pasta",
       "default_icon": "Definir ícone padrão",
-      "reset": "Restaurar comportamento padrão",
       "search_placeholder": "Pesquisar ícones...",
       "default_color": "Padrão",
       "apply_to_folder_title": "Aplicar a cor ao título da pasta",
       "apply_to_note_title": "Aplicar a cor ao título da nota"
     },
-    "linked_selector": {
-      "title": "Criar um atalho a partir de uma nota",
-      "description": "Crie um atalho a partir de uma nota para poder referenciá-la em outra pasta.",
-      "search_placeholder": "Pesquisar notas...",
-      "recent_label": "Notas recentes"
-    },
     "linked_folder_selector": {
       "title": "Escolher pasta para o atalho",
-      "description": "Selecione a pasta onde o atalho será criado:",
-      "search_label": "Filtrar pastas",
       "search_placeholder": "Pesquisar pastas...",
-      "folder_label": "Pasta de destino",
       "root": "Raiz (Sem pasta)"
     },
     "delete_linked_note": {
@@ -1994,8 +1779,6 @@
       }
     },
     "timezone": {
-      "title": "Fuso Horário",
-      "description": "Selecione seu fuso horário:",
       "groups": {
         "europe": "Europa",
         "america": "América",
@@ -2017,7 +1800,6 @@
         "custom": "Personalizado"
       },
       "custom_placeholder": "YYYY-MM-DD HH:mm:ss",
-      "custom_hint": "Tokens: YYYY, MMMM, MMM, MM, dddd, ddd, DD, D, HH, h, hh, mm, ss, A",
       "custom_invalid": "Insira um formato personalizado válido.",
       "tokens_title": "Tokens:",
       "tokens": {
@@ -2038,12 +1820,9 @@
       }
     },
     "markdown_default_view_mode": {
-      "title": "Modo de abertura",
-      "description": "Escolha como as notas abrem:",
       "options": {
         "preview": "Pré-visualização",
         "edit": "Edição",
-        "split": "Vista dividida (editor e pré-visualização lado a lado)",
         "split_short": "Vista dividida",
         "last": "Último modo usado",
         "live": "Pré-visualização em tempo real",
@@ -2064,7 +1843,6 @@
         "custom": "Personalizado"
       },
       "custom_placeholder": "DD MMMM YYYY",
-      "custom_hint": "Tokens: YYYY, YY, MMMM, MMM, MM, dddd, ddd, DD, D. São obrigatórios um ano, um mês e um dia.",
       "custom_invalid": "Introduza um formato personalizado válido, com um ano, um mês e um dia.",
       "hint": "As entradas existentes mantêm o título e continuam associadas ao seu dia.",
       "tokens_title": "Tokens:",
@@ -2087,7 +1865,6 @@
       "prompt_suffix": "para:",
       "select_target": "Selecionar pasta pai...",
       "root": "Raiz (Nível superior)",
-      "hint": "Isso moverá a pasta e todas as suas notas como subpasta. Selecione \"Raiz\" para movê-la para o nível superior.",
       "move": "Mover pasta",
       "workspace": "Espaço de trabalho de destino",
       "parent": "Pasta pai de destino"
@@ -2123,7 +1900,6 @@
         "unit": "dias, uma revisão automática por dia",
         "safety_unit": "revisões de segurança"
       },
-      "badge": "{{count}} dias por nota",
       "badge_with_safety": "{{count}} dias, {{safety}} de segurança por nota",
       "warning_title": "As revisões só guardam o texto da nota. Anexos e imagens nunca são copiados.",
       "warning": "Os anexos e as imagens ficam no disco mesmo depois de os remover de uma nota, enquanto uma das suas revisões ainda os contiver. Só são libertados quando a última revisão que os contém é eliminada ou expira (no máximo após {{days}} dias) ou quando a nota é eliminada definitivamente."
@@ -2242,13 +2018,8 @@
       "tags": "Etiquetas",
       "favorites": "Favoritos",
       "recent": "Notas recentes",
-      "public": "Compartilhadas",
       "attachments": "Anexos",
       "no_folder": "Sem pasta"
-    },
-    "favorites": {
-      "empty": "Ainda não há notas favoritas.",
-      "filter_placeholder": "Filtrar por título ou nome da pasta..."
     },
     "drop_zone": {
       "remove_from_folder": "Solte aqui para remover da pasta"
@@ -2302,7 +2073,6 @@
       "rename_note": "Renomear nota",
       "delete_note": "Excluir nota",
       "enter_note_name": "Digite um título para a nota",
-      "attachments": "Anexos",
       "copy_note": "Copiar",
       "cut_note": "Recortar",
       "paste_note": "Colar aqui",
@@ -2367,7 +2137,6 @@
     "custom": "Cor personalizada",
     "remove": "Remover cor",
     "apply_error": "Não foi possível atualizar a cor da nota.",
-    "filter": "Filtrar por cor",
     "filter_all": "Todas as notas",
     "filter_any": "Qualquer cor",
     "filter_none": "Sem cor",
@@ -2409,7 +2178,6 @@
     "tags_placeholder": "etiqueta1, etiqueta2",
     "move": "Mover",
     "applying": "Aplicando...",
-    "selected": "selecionado(s)",
     "select_all": "Selecionar todos visíveis",
     "deselect_all": "Desmarcar todos",
     "move_to": "Mover para...",
@@ -2430,9 +2198,7 @@
   "update": {
     "new_available": "🎉 Nova Atualização Disponível!",
     "new_version_available": "Se você mesmo gerencia esta instalação, siga as instruções no GitHub <a href=\"https://github.com/timothepoznanski/poznote/blob/main/docs/README.pt.md#atualizar-o-aplicativo\" target=\"_blank\">aqui</a> para atualizar. Caso contrário, o seu provedor de hospedagem precisa fazer a atualização.",
-    "description": "Seus dados serão preservados durante a atualização.",
     "up_to_date": "✅ Poznote está Atualizado",
-    "error_loading_version": "Erro ao carregar versão",
     "error_getting_version": "Erro ao obter a versão"
   },
   "slash_menu": {
@@ -2453,7 +2219,6 @@
     "align_center": "Centralizado",
     "align_right": "À direita",
     "align_justify": "Justificado",
-    "red": "Vermelho",
     "bold": "Negrito",
     "italic": "Itálico",
     "highlight": "Realçar",
@@ -2515,10 +2280,6 @@
     "toggle": "Toggle",
     "toggle_placeholder": "Toggle",
     "toggle_content_placeholder": "Escreva dentro do toggle aqui…",
-    "code_block_normal": "Bloco normal",
-    "code_block_placeholder_before": "Escreva texto aqui…",
-    "code_block_placeholder_after": "Escreva texto aqui…",
-    "youtube_video": "Vídeo do YouTube",
     "youtube_modal_title": "Inserir vídeo do YouTube",
     "youtube_url_label": "URL do YouTube ou ID do Vídeo:",
     "youtube_url_prompt": "Introduza o URL ou o ID do vídeo do YouTube:",
@@ -2527,7 +2288,6 @@
     "youtube_invalid_url": "URL do YouTube inválido",
     "mp4_video": "Vídeo MP4",
     "mp4_uploading": "A enviar vídeo...",
-    "mp4_upload_success": "Vídeo enviado com sucesso!",
     "mp4_no_note": "Nenhuma nota selecionada",
     "mp4_invalid_file": "Por favor, selecione um vídeo MP4.",
     "mp4_upload_failed": "Erro ao enviar: {{error}}",
@@ -2586,31 +2346,15 @@
     "git_file": "Arquivo de um repositório Git"
   },
   "api": {
-    "settings": {
-      "key_required": "chave obrigatória",
-      "invalid_action": "ação inválida",
-      "internal_error": "erro interno"
-    },
     "errors": {
       "workspace_not_found": "Espaço de trabalho não encontrado",
       "folder_not_found": "Pasta não encontrada",
       "note_quota_reached": "Limite de notas atingido: esta instância permite no máximo {{max}} notas para este usuário (lixeira incluída).",
       "storage_quota_reached": "Limite de armazenamento atingido: esta instância permite no máximo {{max}} MB de armazenamento para este usuário.",
-      "linked_note_already_exists": "Já existe um atalho para esta nota",
-      "method_not_allowed": "Método não permitido",
-      "invalid_action": "Ação inválida",
-      "internal_server_error": "Erro interno do servidor",
-      "duplicate_title_in_folder": "Já existe outra nota com o mesmo título nesta pasta.",
-      "note_id_required": "note_id obrigatório",
       "note_not_found": "Nota não encontrada",
-      "invalid_custom_token": "Link personalizado inválido.\n\nPermitidos:\n\nletras, números, -, _, . (4-128 caracteres)",
-      "token_already_in_use": "Link personalizado já em uso",
-      "no_token_generated": "Nenhum link gerado",
-      "server_error": "Erro do servidor: {{error}}",
       "storage_s3_quota_reached": "Limite de armazenamento S3 atingido: esta instância permite no máximo {{max}} MB de armazenamento S3 para este usuário.",
       "backups_s3_quota_reached": "Limite de backups S3 atingido: esta instância permite no máximo {{max}} MB de arquivos de backup para este usuário.",
       "cannot_delete_last_workspace": "Não é possível excluir o último espaço de trabalho",
-      "workspace_required": "O espaço de trabalho é obrigatório",
       "attachment_not_found": "Anexo não encontrado",
       "attachment_move_same_note": "Este anexo já está nessa nota",
       "attachment_move_target_not_found": "A nota de destino não foi encontrada",
@@ -2618,11 +2362,7 @@
     }
   },
   "ui": {
-    "login_display": {
-      "prompt": "Nome de exibição do login (vazio para limpar):"
-    },
     "alerts": {
-      "saved": "Salvo",
       "save_error": "Erro ao salvar",
       "network_error": "Erro de rede",
       "request_failed": "O pedido falhou"
@@ -2637,8 +2377,7 @@
       "lavender": "Lavanda",
       "sepia": "Sépia",
       "terminal": "Terminal"
-    },
-    "choose": "Escolher um tema"
+    }
   },
   "table": {
     "context_menu": {
@@ -2692,19 +2431,14 @@
     },
     "errors": {
       "create_task_list": "Erro ao criar lista de tarefas",
-      "create_task_list_prefix": "Erro ao criar lista de tarefas: ",
-      "create_markdown_note": "Erro ao criar nota",
-      "create_markdown_note_prefix": "Erro ao criar nota: ",
-      "conversion_failed_prefix": "Falha na conversão: {{error}}"
+      "create_markdown_note": "Erro ao criar nota"
     },
     "toolbar": {
       "favorite_add": "Adicionar aos favoritos",
       "favorite_remove": "Remover dos favoritos",
-      "public_note": "Compartilhar nota",
       "attachments_with_count": "Anexos ({{count}})",
       "menu_actions": "Ações do menu",
       "note_width": "Largura da nota",
-      "note_width_current": "Largura da nota: {{width}}",
       "note_width_default": "Padrão ({{width}})",
       "split_width": "Largura da vista dividida",
       "split_resize": "Arraste para redimensionar os painéis",
@@ -2729,17 +2463,11 @@
     },
     "public_modal": {
       "title": "URL compartilhada",
-      "renew": "Renovar",
       "renew_token": "Renovar link",
       "manage": "Editar",
-      "custom_token": "Link personalizado (opcional)",
       "custom_token_placeholder": "meu-link-personalizado-1",
       "indexable": "Permitir indexação por motores de busca",
       "indexable_mobile": "Permitir indexação",
-      "tasklist_access": "Acesso público à lista de tarefas",
-      "access_read_only": "Somente leitura",
-      "access_check_only": "Apenas marcar ou desmarcar",
-      "access_full": "Edição completa",
       "password": "Senha (opcional)",
       "password_placeholder": "Digite uma senha",
       "token_from_name": "Criar o token a partir do nome"
@@ -2823,9 +2551,6 @@
     }
   },
   "backup_export": {
-    "page": {
-      "title": "Backup / Exportar"
-    },
     "common": {
       "all_workspaces": "todos os espaços de trabalho",
       "skip_s3_attachments": "Não incluir os anexos S3 no zip (arquivo mais leve)",
@@ -2923,24 +2648,18 @@
     }
   },
   "login": {
-    "page": {
-      "title": "Login"
-    },
     "redirecting": "Redirecionando...",
     "show_password": "Mostrar senha",
     "hide_password": "Ocultar senha",
     "admin_warning": "Inicie sessão com o nome de usuário <code>{{username}}</code> e a senha <code>admin</code>. Em seguida, altere sua senha imediatamente nas configurações. Você também pode alterar seu nome de usuário.",
     "fields": {
-      "username": "Nome de usuário",
       "username_or_email": "Nome de usuário ou e-mail",
-      "password": "Senha",
-      "profile": "Selecione seu perfil"
+      "password": "Senha"
     },
     "remember_me": "Lembrar-me por {{days}} dias",
     "remember_me_one": "Lembrar-me por 1 dia",
     "button": "Login",
     "oidc_other_account": "Entrar com outra conta",
-    "no_profiles": "Nenhum perfil de usuário disponível. Por favor, entre em contato com o administrador.",
     "errors": {
       "invalid_credentials": "Nome de usuário ou senha incorretos.",
       "oidc_disabled": "A sua conta foi desativada por un administrador. Por favor, contacte-o para mais informações.",
@@ -2986,15 +2705,7 @@
     "idle_signed_out": "A sua sessão foi encerrada automaticamente após um período de inatividade. Inicie sessão novamente para voltar onde estava."
   },
   "restore_import": {
-    "page": {
-      "title": "Restaurar / Importar"
-    },
-    "advanced": {
-      "show": "Mostrar Opções Avançadas de Importação",
-      "hide": "Ocultar Opções Avançadas de Importação"
-    },
     "messages": {
-      "database_restored": "Banco de dados restaurado com sucesso!",
       "complete_backup_restored": "{{message}}",
       "notes_imported": "Importadas {{count}} nota(s) para espaço de trabalho \"{{workspace}}\", pasta \"{{folder}}\".",
       "attachments_imported": "{{message}}",
@@ -3022,9 +2733,6 @@
     "errors": {
       "complete_restore_form_not_found": "Formulário de restauração completa não encontrado. Por favor, tente novamente.",
       "form_not_found": "Formulário não encontrado. Por favor, tente novamente.",
-      "select_backup_first": "Por favor, selecione um arquivo de backup primeiro.",
-      "restore_error": "Erro de restauração: {{error}}",
-      "no_backup_file_or_upload": "Nenhum arquivo de backup fornecido ou erro de upload.",
       "complete_restore_error": "Erro de restauração completa: {{error}}{{message}}",
       "no_complete_backup_file_or_upload": "Nenhum arquivo de backup completo fornecido ou erro de upload.",
       "import_error": "Erro de importação: {{error}}",
@@ -3064,16 +2772,12 @@
       "no_backup_found_hint": "Por favor, execute o comando docker cp primeiro.",
       "completed_successfully_prefix": "Cópia direta de arquivo restaurada com sucesso!",
       "failed_prefix": "Cópia direta de arquivo falhou:",
-      "backup_not_found_for_restoration": "Arquivo de backup não encontrado para restauração.",
-      "buttons": {
-        "yes_restore_direct_copy": "Sim, Restaurar da Cópia Direta"
-      }
+      "backup_not_found_for_restoration": "Arquivo de backup não encontrado para restauração."
     },
     "individual_notes": {
       "default_title_with_date": "Nota Importada {{date}}",
       "file_count_one": "1 nota",
       "file_count_many": "{{count}} notas",
-      "summary": "Isso importará {{fileText}} para o espaço de trabalho Poznote sem atribuí-los a uma pasta.",
       "errors": {
         "too_many_files": "Muitos arquivos selecionados. Máximo permitido: {{max}}. Você selecionou: {{count}}.",
         "workspace_not_found": "Espaço de trabalho não existe",
@@ -3117,14 +2821,11 @@
         "workspace": "Espaço de trabalho destino",
         "loading": "Carregando...",
         "folder": "Pasta destino",
-        "optional": "opcional",
         "frontmatter_warning": "Uma chave folder no front matter de um arquivo Markdown tem prioridade sobre a pasta de destino. Essa pasta já deve existir, caso contrário a nota é criada na raiz do espaço de trabalho.",
         "zip_folders_description": "Se o seu ZIP contiver pastas, elas serão criadas automaticamente como pastas no Poznote, preservando sua hierarquia (subpastas incluídas).",
         "no_folder": "Sem pasta (nível raiz)",
         "select_files": "Selecionar arquivos",
         "supported_formats": "Suportados: .html, .md, .markdown, .txt, .json, .zip",
-        "description_html": "Importe arquivos HTML, Markdown, texto ou JSON individuais, ou um arquivo ZIP contendo vários arquivos.<br><br>O título será criado automaticamente a partir do nome do arquivo (sem a extensão), a menos que uma chave title seja definida em um front matter para arquivos MD.<br><br><strong>Listas de tarefas:</strong> Arquivos .json contendo arrays de tarefas e arquivos .md com sintaxe de checkbox (- [ ] ou - [x]) são automaticamente importados como listas de tarefas.",
-        "helper": "Você pode selecionar vários arquivos de uma vez (máximo 50 arquivos). Formatos suportados: .html, .md, .markdown, .txt, .json",
         "dropzone_title": "Solte os arquivos aqui ou clique para procurar",
         "clear_selection": "Remover a seleção",
         "selected_count": "{{count}} arquivos selecionados",
@@ -3207,10 +2908,6 @@
       "ok": "OK",
       "no_zip_selected_title": "Nenhum Arquivo ZIP Selecionado",
       "no_zip_selected_restore": "Por favor, selecione um arquivo de backup ZIP completo antes de prosseguir.",
-      "no_zip_selected_notes": "Selecione um ficheiro ZIP com notas antes de importar.",
-      "no_zip_selected_attachments": "Por favor, selecione um arquivo ZIP contendo anexos antes de prosseguir com a importação.",
-      "no_sql_selected_title": "Nenhum Arquivo SQL Selecionado",
-      "no_sql_selected_body": "Por favor, selecione um arquivo SQL antes de prosseguir com a importação do banco de dados.",
       "no_files_selected_title": "Nenhum Arquivo Selecionado",
       "no_files_selected_body": "Por favor, selecione um ou mais arquivos HTML ou Markdown antes de prosseguir com a importação.",
       "too_many_files_title": "Muitos Arquivos Selecionados",
@@ -3271,123 +2968,13 @@
       "summary": "{{imported}} nota(s) importada(s), {{updated}} atualizada(s)."
     }
   },
-  "markdown_guide": {
-    "page_title": "Guia Markdown",
-    "title": "Guia Markdown",
-    "toc": {
-      "label": "Índice",
-      "title": "Índice"
-    },
-    "common": {
-      "syntax": "Sintaxe",
-      "result": "Resultado"
-    },
-    "sections": {
-      "headers": {
-        "title": "Cabeçalhos",
-        "heading1": "Cabeçalho 1",
-        "heading2": "Cabeçalho 2",
-        "heading3": "Cabeçalho 3"
-      },
-      "text_formatting": {
-        "title": "Formatação de Texto",
-        "bold": "texto em negrito",
-        "italic": "texto em itálico",
-        "strikethrough": "texto riscado",
-        "inline_code": "código inline"
-      },
-      "unordered_lists": {
-        "title": "Listas Não Ordenadas",
-        "item_one": "Primeiro item",
-        "item_two": "Segundo item",
-        "nested_item": "Item aninhado"
-      },
-      "ordered_lists": {
-        "title": "Listas Ordenadas",
-        "first": "Primeiro",
-        "second": "Segundo",
-        "third": "Terceiro"
-      },
-      "checkboxes": {
-        "title": "Caixas de Seleção",
-        "unchecked_note": "Item não marcado (apenas um espaço!)",
-        "unchecked": "Item não marcado",
-        "checked": "Item marcado"
-      },
-      "images": {
-        "title": "Imagens",
-        "alt_text": "Texto alternativo",
-        "preview": "(pré-visualização da imagem)"
-      },
-      "urls": {
-        "title": "URLs",
-        "link_text": "Texto do link"
-      },
-      "code_blocks": {
-        "title": "Blocos de Código"
-      },
-      "quotes": {
-        "title": "Citações",
-        "quote_text": "Esta é uma citação",
-        "quote_line2": "que se estende por duas linhas"
-      },
-      "line_breaks": {
-        "title": "Quebras de Linha",
-        "description": "Uma quebra de linha única no modo de edição cria uma quebra de linha na pré-visualização.",
-        "first_line": "Primeira linha",
-        "second_line": "Segunda linha"
-      },
-      "horizontal_rule": {
-        "title": "Regra Horizontal"
-      },
-      "tables": {
-        "title": "Tabelas",
-        "url": "URL compartilhada",
-        "col_value": "Valor",
-        "col_name": "Nome"
-      },
-      "math": {
-        "title": "Equações Matemáticas",
-        "inline": {
-          "title": "Equações em Linha"
-        },
-        "block": {
-          "title": "Equações em Bloco"
-        },
-        "examples": {
-          "title": "Mais Exemplos"
-        }
-      },
-      "mermaid": {
-        "title": "Diagramas Mermaid",
-        "node_a": "Escrever Markdown",
-        "node_b": "Precisa de um diagrama?",
-        "node_c": "Usar Mermaid",
-        "node_d": "Continuar escrevendo",
-        "edge_yes": "Sim",
-        "edge_no": "Não"
-      }
-    }
-  },
   "public": {
-    "button": "Notas Compartilhadas",
-    "view_public_notes": "Ver notas compartilhadas",
-    "page": {
-      "title": "Notas Compartilhadas",
-      "no_public_notes": "Ainda não há notas compartilhadas.",
-      "public_hint": "Compartilhe uma nota clicando no botão de nuvem na barra de ferramentas da nota."
-    },
     "filter_placeholder": "Filtrar por nome ou token...",
     "no_filter_results": "Nenhum item corresponde à sua pesquisa.",
-    "filter_all": "Tudo",
-    "filter_notes": "Notas",
-    "filter_folders": "Pastas",
     "sort_label": "Ordenar partilhas",
     "sort_name": "Ordenar por nome",
     "sort_updated": "Ordenar por última edição",
     "sort_shared": "Ordenar por data de partilha",
-    "no_shared_notes": "Ainda não há notas compartilhadas.",
-    "no_shared_folders": "Ainda não há pastas compartilhadas.",
     "no_shares": "Nenhum compartilhamento ainda.",
     "no_shares_hint": "Compartilhar uma nota ou uma pasta cria um link que abre em qualquer navegador, sem conta no Poznote.",
     "no_shares_note": "Para compartilhar uma nota, abra-a e clique em {{icon}} na barra de ferramentas dela, ou escolha \"{{share}}\" no menu dela na barra lateral.",
@@ -3397,7 +2984,6 @@
     "no_shares_list": "Os compartilhamentos deste espaço de trabalho serão listados aqui, junto com o que outros usuários compartilham com você.",
     "restrict_users": "Restringir a utilizadores",
     "restrict_users_mobile": "Restringir",
-    "restrict_users_placeholder": "Selecionar utilizadores...",
     "restricted_badge": "Restrito",
     "restricted_help": "Quando restrito, apenas os utilizadores listados podem aceder a esta partilha após iniciar sessão.",
     "disabled_badge": "Inacessível",
@@ -3441,9 +3027,7 @@
     },
     "no_users_found": "Nenhum outro utilizador encontrado",
     "users_loading": "A carregar utilizadores...",
-    "shared_with_me": "Partilhado comigo",
     "shared_by": "Partilhado por",
-    "no_shared_with_me": "Ainda nada foi partilhado consigo.",
     "expand_all": "Expandir tudo",
     "collapse_all": "Recolher tudo",
     "expand_folder": "Expandir pasta",
@@ -3454,10 +3038,6 @@
     "access_denied_message": "Não tem permissão para ver este conteúdo.",
     "table": {
       "name": "Nome",
-      "note": "Nota",
-      "path": "Caminho",
-      "url": "URL Compartilhada",
-      "folder": "Pasta",
       "token": "Link",
       "actions": "Ações"
     },
@@ -3468,18 +3048,10 @@
       "url_copied": "URL copiada!",
       "revoke": "Revogar"
     },
-    "direct_share": "Nota compartilhada",
     "via_folder": "Compartilhado via pasta",
-    "shared_folder_title": "Pasta compartilhada",
     "note_shared_through_folder": "Nota compartilhada via uma pasta pai",
     "folder_shared_through_parent": "Pasta compartilhada via pasta pai",
     "token_help": "O link personalizado é a parte única que você escolhe na URL pública. Por exemplo, usando projeto-2026, a URL de uma nota pode ficar https://seu-dominio.exemplo/projeto-2026 e a de uma pasta https://seu-dominio.exemplo/folder/projeto-2026.",
-    "indexable": "Indexável",
-    "password_protected": "Protegido por senha",
-    "add_password_title": "Adicionar proteção por senha",
-    "change_password_title": "Alterar senha",
-    "password_remove_hint": "Deixe vazio para remover a proteção por senha.",
-    "enter_new_password": "Digite uma nova senha",
     "protection": {
       "title": "Protegido por senha",
       "note_heading": "Protegido por senha",
@@ -3518,8 +3090,6 @@
       "locked": "Outra pessoa está editando esta nota no momento. Tente novamente mais tarde.",
       "lock_lost": "Outra pessoa está editando esta nota agora. Suas últimas alterações não podem ser salvas."
     },
-    "tree_tools": "Árvore de pastas",
-    "tree_search_hint": "Os resultados da pesquisa são exibidos expandidos automaticamente.",
     "access_denied_hint": "Somente as contas escolhidas pelo proprietário podem abrir este compartilhamento. Entre em contato com o proprietário ou com o administrador se precisar de acesso.",
     "token_update_failed": "Falha ao atualizar o token"
   },
@@ -3941,18 +3511,6 @@
   "folder_icon": {
     "default": "Padrão"
   },
-  "shared_folders": {
-    "page": {
-      "title": "Pastas Compartilhadas",
-      "no_shared_folders": "Ainda não há pastas compartilhadas.",
-      "shared_folders_hint": "Compartilhe uma pasta clicando no botão de nuvem no menu da pasta."
-    },
-    "button": "Pastas Compartilhadas",
-    "view_shared_folders": "Ver pastas compartilhadas",
-    "filter_placeholder": "Filtrar por nome da pasta ou token...",
-    "empty": "Nenhuma pasta compartilhada encontrada.",
-    "confirm_revoke": "Tem certeza de que deseja revogar o compartilhamento desta pasta? Todas as notas nesta pasta também deixarão de ser compartilhadas."
-  },
   "search_replace": {
     "search_placeholder": "Procurar...",
     "replace_placeholder": "Substituir...",
@@ -3969,7 +3527,6 @@
     "replaced_all": "{{count}} substituição(ões) realizada(s)"
   },
   "multiuser": {
-    "acting_as": "como {{user}}",
     "admin": {
       "id": "ID",
       "username": "Usuário",
@@ -3993,7 +3550,6 @@
       "export_csv": "Exportar CSV",
       "edit_user": "Editar usuário",
       "filter_placeholder": "Filtrar usuarios...",
-      "hide_inactive": "Ocultar contas desativadas",
       "pager": {
         "previous": "Anterior",
         "next": "Seguinte",
@@ -4016,7 +3572,6 @@
       "toggle_admin": "Conceder ou revogar privilégios de administrador",
       "admin_id_1_locked": "O perfil de administrador não pode ser removido do usuário com ID 1",
       "email_usage_note": "Os utilizadores podem iniciar sessão com o endereço de e-mail em vez do nome de utilizador. Os endereços de e-mail também são usados para autenticação OIDC, se estiver configurada. O Poznote não envia e-mails.",
-      "admin_note": "Use a caixa de seleção Admin para conceder ou revogar privilégios de administrador para outro usuário.",
       "account_access": {
         "column": "Acesso às notas",
         "title": "Acesso às notas",
@@ -4028,18 +3583,7 @@
       "password_management": {
         "manage_password": "Palavra-passe",
         "reset_password": "Repor palavra-passe",
-        "set_password": "Definir palavra-passe",
         "reset_to_default": "Repor a palavra-passe predefinida",
-        "modal_help": "Defina uma palavra-passe personalizada para esta conta ou reponha a predefinida.",
-        "current_mode": "Modo atual",
-        "set_help": "Pelo menos 4 caracteres.",
-        "reset_help": "Remove a palavra-passe personalizada e repõe a palavra-passe predefinida para este utilizador.",
-        "reset_confirm": "Repor a palavra-passe de \"{{username}}\" para a predefinida?",
-        "set_new_password": "Nova palavra-passe para \"{{username}}\":",
-        "reset_success": "Palavra-passe reposta para a predefinida.",
-        "set_success": "Palavra-passe atualizada com sucesso.",
-        "status_custom": "Personalizada",
-        "status_default": "Predefinida",
         "status_custom_detail": "Este utilizador utiliza uma palavra-passe personalizada.",
         "status_default_detail": "Este utilizador utiliza a palavra-passe predefinida.",
         "changed_at_prefix": "Atualizada:",
@@ -4072,10 +3616,8 @@
       "delete_confirm_placeholder": "Escreva o nome de utilizador para confirmar",
       "maintenance": {
         "title": "Reconstruir o banco de dados principal",
-        "subtitle": "Restaurar perfis de usuário e links públicos de compartilhamento",
         "description": "O banco de dados principal (master.db) armazena as informações dos usuários, seus links públicos e as configurações globais do Poznote. Se esse arquivo for perdido ou corrompido, ou se alguns links públicos pararem de funcionar após copiar manualmente as pastas de usuários, esta ferramenta percorre suas pastas \"data/users\" para registrar novamente as contas automaticamente, recuperar seus nomes reais a partir dos bancos de dados pessoais e restaurar todos os links públicos de compartilhamento.",
         "repair_registry": "Reconstruir",
-        "repair_registry_confirm": "Todas as pastas de usuários serão analisadas e o banco de dados principal será reconstruído. Continuar?",
         "repair_registry_success": "Banco de dados principal reconstruído com sucesso:\n\n- {{scanned}} pastas analisadas\n- {{added}} usuários restaurados\n- {{links}} links compartilhados reconstruídos",
         "repair_registry_skipped": "- {{skipped}} links compartilhados mantidos por outra conta",
         "repair_registry_error": "Erro na reconstrução: {{error}}"
@@ -4118,24 +3660,15 @@
     "warning": "Não dependa desta funcionalidade como única solução de backup.\nExporte seus dados regularmente usando o recurso de backup nas Configurações.",
     "confirm_push": "Enviar todas as notas e anexos para o {{provider}}? Os arquivos existentes serão atualizados e os arquivos que não existem mais no Poznote serão removidos do repositório.",
     "confirm_pull": "Baixar todas as notas e anexos do {{provider}}? Os dados locais serão substituídos pela versão remota. As notas não encontradas no {{provider}} serão movidas para a lixeira.",
-    "confirm_auto_pull": "Uma nova sessão foi iniciada. Deseja puxar as alterações de {{provider}}?",
     "confirm_auto_pull_warning": "Uma nova sessão foi iniciada. Deseja puxar as alterações de {{provider}}?\n\nNotas locais não encontradas em {{provider}} serão movidas para a lixeira.",
-    "auto_pull_complete": "Sincronização Git concluída. Atualizando a página...",
-    "auto_pull_no_changes": "Sincronização Git concluída. Nenhuma alteração encontrada.",
-    "pulling": "Puxando alterações...",
     "starting": "Sincronizando...",
     "completed": "Concluído!",
     "config": {
-      "title": "Configuração",
       "status": "Status",
       "branch": "Branch",
-      "mode": "Modo de sincronização",
       "token": "Token de acesso",
       "token_set": "Configurado",
-      "token_missing": "Não configurado",
       "not_configured": "Não configurado",
-      "not_configured_yet": "A configurar",
-      "hint": "A sincronização com {{provider}} está desativada. Um administrador pode ativá-la em Configurações > Ferramentas de administração.",
       "hint_enable": "A sincronização Git está desativada. Um administrador pode ativá-la em Configurações > Ferramentas de administração.",
       "repository": "Repositório",
       "provider": "Provedor",
@@ -4153,31 +3686,14 @@
       "saving": "Configuração salva"
     },
     "test": {
-      "title": "Testar conexão",
       "button": "Testar conexão"
     },
-    "last_sync": {
-      "title": "Última sincronização",
-      "action": "Ação",
-      "time": "Hora",
-      "pushed": "Enviadas",
-      "pulled": "Recuperadas",
-      "notes": "notas"
-    },
     "actions": {
-      "title": "Ações de sincronização",
-      "workspace": "Espaço de trabalho",
-      "target_workspace": "Espaço de trabalho de destino",
-      "all_workspaces": "Todos os espaços de trabalho",
       "home_hint": "As ações de envio e recuperação podem ser feitas pela barra lateral do início",
       "push": {
-        "title": "Enviar para {{provider}}",
-        "description": "Exporta todas as suas notas e anexos para o {{provider}} como arquivos simples. Atualiza os arquivos existentes e remove os que não existem mais no Poznote.",
         "button": "Enviar"
       },
       "pull": {
-        "title": "Recuperar do {{provider}}",
-        "description": "Importa todas as notas e anexos do {{provider}}. Substitui o conteúdo local e move para a lixeira as notas ausentes do repositório.",
         "button": "Recuperar"
       }
     },
@@ -4200,15 +3716,6 @@
       "show_changes": "Apenas alterações",
       "show_all": "Mostrar tudo",
       "no_changes": "Nenhuma alteração encontrada no debug."
-    },
-    "not_configured": {
-      "title": "Sincronização com {{provider}} não configurada",
-      "description": "Para usar a sincronização com {{provider}}, você deve configurar suas credenciais do {{provider}} no arquivo .env.",
-      "steps_title": "Instruções de configuração",
-      "step1": "Crie um token de acesso pessoal do {{provider}} em com o escopo 'repo'",
-      "step2": "Crie um repositório do {{provider}} (público ou privado) para suas notas",
-      "step3": "Adicione a configuração ao seu arquivo .env",
-      "step4": "Reinicie a aplicação para que as alterações entrem em vigor"
     }
   },
   "sort": {
@@ -4286,8 +3793,6 @@
     }
   },
   "workspace_menu": {
-    "acting_as": " (como {{user}})",
-    "workspaces": "Espaços de trabalho",
     "logout": "Sair"
   },
   "page_title": {
@@ -4302,27 +3807,17 @@
       "scan_button": "Procurar anexos órfãos",
       "delete_button": "Excluir anexos órfãos",
       "delete_confirm": "Tem certeza de que deseja excluir permanentemente esses arquivos?",
-      "table_user_id": "ID do usuário",
       "table_total_files": "Arquivos totais",
-      "table_orphans_found": "Anexos órfãos encontrados",
       "table_details": "Arquivos",
-      "orphans_label": "órfãos",
       "deleted_files": "{{count}} arquivos excluídos",
       "table_user_id_short": "Usu.",
       "table_orphans_found_short": "Órfãos",
-      "view_files": "Ver {{count}} arquivos",
-      "modal_title": "Arquivos órfãos",
-      "modal_title_user": "Arquivos órfãos - Usuário",
-      "files_label": "arquivos"
+      "view_files": "Ver {{count}} arquivos"
     },
     "storage_stats": {
       "title": "Estatísticas de armazenamento",
       "description": "Número de notas e espaço em disco usado por cada conta.",
       "quota_click_tip": "Dica: clique em um valor de cota na tabela para alterá-lo diretamente para essa conta.",
-      "user_description": "Número de notas e espaço em disco usado pela sua conta.",
-      "user_s3_notice": "Os anexos são armazenados em um armazenamento S3 em vez de localmente, conforme configurado pelo administrador.",
-      "db_help": "O banco de dados contém suas configurações e o texto bruto das suas notas, usado para a busca rápida.",
-      "files_help": "Os ficheiros são o conteúdo das suas notas.",
       "table_id": "ID",
       "table_account": "Conta",
       "table_notes": "Notas",
@@ -4519,7 +4014,6 @@
     }
   },
   "backlinks": {
-    "title": "Backlinks",
     "mentions": {
       "show": "Mostrar o texto à volta de cada link",
       "hide": "Ocultar o texto à volta de cada link",
@@ -4572,8 +4066,7 @@
       "mismatch": "As novas palavras-passe não coincidem",
       "too_short": "A palavra-passe deve ter pelo menos 4 caracteres",
       "incorrect_current": "A palavra-passe atual está incorreta"
-    },
-    "success": "Palavra-passe alterada com sucesso."
+    }
   },
   "app_passwords": {
     "status": {
@@ -4711,11 +4204,9 @@
   },
   "oidc_admin": {
     "title": "Configuração OIDC",
-    "description": "Configure a autenticação OpenID Connect (SSO). O Client ID e o Client Secret são configurados no ficheiro .env por motivos de segurança.",
     "saved": "Configuração OIDC guardada com sucesso.",
     "error_saving": "Erro ao guardar algumas definições. Tente novamente.",
     "error_csrf": "Submissão de formulário inválida. Tente novamente.",
-    "deprecated": "Obsoleto",
     "section_general": "Geral",
     "section_credentials": "Credenciais",
     "section_advanced": "Avançado",
@@ -4725,8 +4216,6 @@
       "enabled": "Ativar autenticação OIDC",
       "provider_name": "Nome do fornecedor",
       "issuer": "URL do emissor",
-      "client_id": "Client ID",
-      "client_secret": "Client Secret",
       "scopes": "Scopes",
       "discovery_url": "URL de descoberta",
       "redirect_uri": "URI de redirecionamento",
@@ -4739,7 +4228,6 @@
       "max_users": "Número máximo de contas",
       "allowed_users": "Utilizadores permitidos",
       "api_audience": "Audiência JWT da API",
-      "disable_normal_login": "Desativar login com utilizador/palavra-passe (apenas SSO)",
       "disable_basic_auth": "Desativar HTTP Basic Auth para a API"
     },
     "hints": {
@@ -4759,7 +4247,6 @@
       "max_users_current": "Atualmente: {{count}} perfil(is).",
       "allowed_users": "Escreva um email ou nome de utilizador e prima Enter para o adicionar. Deixe vazio para permitir todos os utilizadores autenticados.",
       "api_audience": "Claim aud aceite para pedidos API com Bearer JWT OIDC. Deixe vazio para usar o Client ID. Use vírgulas para várias audiências.",
-      "disable_normal_login": "Quando ativado, apenas o login OIDC estará disponível na página de autenticação",
       "disable_normal_login_env": "Para desativar o login com palavra-passe (apenas SSO), defina POZNOTE_OIDC_DISABLE_NORMAL_LOGIN=true no seu ficheiro .env.",
       "disable_normal_login_active": "(Atualmente ativo)",
       "sso_only_admin_password": "Pode colocar esta instância em modo apenas SSO definindo POZNOTE_OIDC_DISABLE_NORMAL_LOGIN=true no ficheiro .env.",
@@ -4779,17 +4266,9 @@
     "disabled": "Configuração SMTP desativada.",
     "error_saving": "Erro ao guardar a configuração SMTP.",
     "error_csrf": "Envio de formulário inválido. Tente novamente.",
-    "section_delivery": "Entrega de e-mails de lembrete",
     "section_provider": "Fornecedor SMTP",
-    "section_links": "Links",
-    "section_test": "Teste",
     "security_none": "Nenhum",
-    "actions": {
-      "enable": "Ativar SMTP",
-      "disable": "Desativar SMTP"
-    },
     "status": {
-      "configured": "Configurado",
       "not_configured": "Não configurado"
     },
     "fields": {
@@ -4799,22 +4278,14 @@
       "security": "Encriptação",
       "username": "Nome de utilizador",
       "password": "Palavra-passe",
-      "clear_password": "Limpar palavra-passe guardada",
       "from_email": "E-mail do remetente",
-      "from_name": "Nome do remetente",
-      "app_url": "URL da aplicação",
-      "test_recipient": "Destinatário de teste"
+      "from_name": "Nome do remetente"
     },
     "hints": {
-      "enabled": "Quando ativada, o Poznote pode usar este fornecedor SMTP para enviar e-mails.",
       "security_summary": "STARTTLS usa normalmente a porta 587 e muda para TLS após a ligação. SSL/TLS é encriptado desde a ligação, normalmente na porta 465. «Nenhum» não encripta a ligação.",
       "security_tls": "STARTTLS: ligação padrão e depois mudança para TLS, normalmente porta 587.",
       "security_ssl": "SSL/TLS: encriptado desde a ligação, normalmente porta 465.",
-      "security_none": "Nenhum: sem encriptação, apenas para um relay local ou uma rede de confiança.",
-      "password_configured": "Uma palavra-passe está configurada. Deixe em branco para a manter.",
-      "password_empty": "Nenhuma palavra-passe configurada.",
-      "app_url": "Usado para incluir um link direto para a nota nos e-mails de lembrete. Este valor é detetado automaticamente; edite-o se a sua URL pública for diferente.",
-      "test_recipient": "Use este campo para verificar o fornecedor antes de ativar a configuração SMTP."
+      "security_none": "Nenhum: sem encriptação, apenas para um relay local ou uma rede de confiança."
     },
     "test": {
       "button": "Enviar e-mail de teste",
@@ -4925,8 +4396,6 @@
     "removed": "Lembrete removido",
     "repeats": "Repete-se",
     "just_now": "Agora mesmo",
-    "new_notifications": "Você tem",
-    "notification_s": "notificação(ões)",
     "email": {
       "subject": "Lembrete: {{note}}",
       "intro": "Um lembrete está pendente no Poznote.",
@@ -4941,13 +4410,6 @@
     },
     "modal": {
       "title": "Lembrete",
-      "date_label": "Data e hora",
-      "in_30min": "30 min",
-      "in_1h": "1 hora",
-      "in_3h": "3 horas",
-      "tomorrow": "Amanhã",
-      "in_1week": "1 semana",
-      "remove": "Remover lembrete",
       "email_toggle": "Enviar-me um e-mail",
       "email_hint": "Para {{email}}",
       "select_date": "Selecione uma data e hora",
@@ -4990,7 +4452,6 @@
   "note_lock": {
     "banner": "Somente leitura: {{user}} está editando esta nota no momento.",
     "current_user_other_tab": "Somente leitura: esta nota já está sendo editada em outra aba ou em outro dispositivo pelo mesmo usuário.",
-    "checking": "Verificando acesso de edição...",
     "unavailable": "Somente leitura: não foi possível verificar o acesso de edição desta nota.",
     "another_user": "outro usuário",
     "popup_title": "Atenção",
@@ -5029,7 +4490,6 @@
     "note_changed_conflict": "Esta nota foi modificada fora deste separador enquanto tem alterações por guardar aqui. Os dois conjuntos de alterações sobrepõem-se, pelo que não puderam ser fundidos automaticamente."
   },
   "dashboard": {
-    "title": "Quadro de notas",
     "empty": "Ainda não há notas favoritas. Marque notas como favoritas para fixá-las neste quadro.",
     "filter_placeholder": "Filtrar por título, conteúdo ou etiqueta...",
     "pin_note": "Fixar no topo",
@@ -5037,18 +4497,11 @@
     "pin_error": "Não foi possível atualizar o estado de fixação.",
     "reorder_error": "Não foi possível salvar a ordem dos cartões.",
     "others_section": "Outros",
-    "unpin": "Remover dos favoritos",
-    "no_folder": "Outras notas",
-    "toggle_all": "Mostrar todas as notas",
-    "toggle_favorites": "Mostrar apenas favoritos",
     "view": {
-      "button": "Vista",
-      "size": "Tamanho dos cartões",
       "size_small": "Pequenos",
       "size_medium": "Médios",
       "size_large": "Grandes",
       "size_wide": "Largos",
-      "layout": "Disposição",
       "layout_grid": "Grelha",
       "layout_list": "Lista",
       "full_height": "Cartões em altura completa"
@@ -5056,7 +4509,6 @@
     "scope": {
       "title": "Escopo",
       "hint": "Escolha os espaços de trabalho a exibir. Uma tag seleciona todos os que a possuem.",
-      "menu_item": "Vários espaços de trabalho...",
       "all": "Todos os espaços de trabalho",
       "by_tag": "Por tag",
       "workspaces": "Espaços de trabalho",
@@ -5072,7 +4524,6 @@
       "manage_workspaces": "Gerenciar espaços de trabalho"
     },
     "modified": {
-      "button": "Filtrar por última modificação",
       "any": "Qualquer data",
       "today": "Hoje",
       "week": "Últimos 7 dias",
@@ -5081,7 +4532,6 @@
       "year": "Últimos 12 meses"
     },
     "tag_filter": {
-      "button": "Filtrar por tag",
       "all": "Todas as tags",
       "empty": "Nenhuma tag neste painel.",
       "search": "Filtrar tags...",
@@ -5544,7 +4994,6 @@
     "progress": "{{completed}} de {{total}} tarefas concluídas",
     "filter_all": "Todas",
     "filter_open": "A fazer",
-    "filter_important": "Importantes",
     "filter_overdue": "Atrasadas",
     "filter_dated": "Com data",
     "filter_completed": "Concluídas",
@@ -5900,11 +5349,6 @@
     "delete_line": "Excluir a linha",
     "tree_open_new_tab": "Abrir a nota numa nova aba, ou o quadro Kanban da pasta"
   },
-  "account_note": {
-    "banner": "Nota da conta {{account}}, só de leitura",
-    "open_to_edit": "Abrir para editar",
-    "not_found": "Esta nota já não está disponível."
-  },
   "tree_selection": {
     "count": "{{count}} selecionados",
     "delete_title": "Excluir {{count}} itens",
@@ -6066,7 +5510,6 @@
       "disabled": "As notas offline estão desativadas.",
       "disabled_hint": "Escolha quantos dias de notas manter em Configurações, Notas offline.",
       "no_notes": "Nenhuma nota disponível offline.",
-      "no_folders": "Nenhuma pasta mantida offline.",
       "own_account_only": "As cópias offline só são mantidas para a sua própria conta."
     },
     "info": {

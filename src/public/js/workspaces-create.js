@@ -133,7 +133,6 @@ function switchToWorkspace(workspaceName) {
     }
 
     closeWorkspaceMenus();
-    updateWorkspaceNameInHeaders(workspaceName);
 
     // Remember the old workspace for tab saving
     var oldWorkspace = selectedWorkspace;
@@ -187,22 +186,8 @@ function switchToWorkspace(workspaceName) {
 }
 
 function closeWorkspaceMenus() {
-    var menu1 = document.getElementById('workspaceMenu');
-    var menu2 = document.getElementById('workspaceMenuMobile');
-    if (menu1) menu1.style.display = 'none';
-    if (menu2) menu2.style.display = 'none';
-}
-
-function updateWorkspaceNameInHeaders(workspaceName) {
-    var desktopElement = document.getElementById('workspaceNameDesktop');
-    var mobileElement = document.getElementById('workspaceNameMobile');
-
-    if (desktopElement) {
-        desktopElement.textContent = workspaceName;
-    }
-    if (mobileElement) {
-        mobileElement.textContent = workspaceName;
-    }
+    var menu = document.getElementById('workspaceMenu');
+    if (menu) menu.style.display = 'none';
 }
 
 // Replace the <style id="poznote-workspace-accent"> config.php writes in the
@@ -396,17 +381,6 @@ function showTopAlert(message, type) {
     // Auto-hide success messages after 3s
     if (type !== 'danger' && type !== 'Error') {
         setTimeout(function () { el.style.display = 'none'; }, 3000);
-    }
-}
-
-function scrollToTopAlert() {
-    var el = document.getElementById('topAlert');
-    if (el) {
-        try {
-            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        } catch (e) {
-            console.error('Error scrolling to alert:', e);
-        }
     }
 }
 
