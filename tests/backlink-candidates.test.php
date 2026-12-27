@@ -15,7 +15,7 @@ test('every form of link to the note is kept', function () {
         'see [[Été 100% "vu"]]',
         '[{"text":"index.php?note=12"}]',
     ] as $text) {
-        assertTrue(poznoteMayLinkToNote($text, 12, $heading, false), $text);
+        assertTrue(poznoteMayLinkToNote($text, strlen($text), 12, $heading, false), $text);
     }
 });
 
@@ -25,21 +25,24 @@ test('a note that cannot link is not read', function () {
         '[Beta](index.php?note=99) and [[Beta]]',
         'the title alone, Alpha',
     ] as $text) {
-        assertFalse(poznoteMayLinkToNote($text, 12, 'Alpha', false), $text);
+        assertFalse(poznoteMayLinkToNote($text, strlen($text), 12, 'Alpha', false), $text);
     }
 });
 
-test('a note whose column is empty is left to its file', function () {
-    assertTrue(poznoteMayLinkToNote(null, 12, 'Alpha', false));
-    assertTrue(poznoteMayLinkToNote('', 12, 'Alpha', false));
+// Until December 2026 the database repair filled an empty column with the first
+// 500 characters of the file, and older versions stored other texts there.
+test('a column that is not the whole file is left to its file', function () {
+    $file = str_repeat('text ', 200) . '[Alpha](index.php?note=12)';
+    assertTrue(poznoteMayLinkToNote(substr($file, 0, 500), strlen($file), 12, 'Alpha', false));
+    assertTrue(poznoteMayLinkToNote('', strlen($file), 12, 'Alpha', false));
 });
 
 test('a diary link counts only when the note is a diary entry', function () {
     $text = '[day](diary.php?date=2026-12-27)';
-    assertTrue(poznoteMayLinkToNote($text, 12, '2026-12-27', true));
-    assertFalse(poznoteMayLinkToNote($text, 12, '2026-12-27', false));
+    assertTrue(poznoteMayLinkToNote($text, strlen($text), 12, '2026-12-27', true));
+    assertFalse(poznoteMayLinkToNote($text, strlen($text), 12, '2026-12-27', false));
 });
 
 test('an untitled note is not looked for as [[]]', function () {
-    assertFalse(poznoteMayLinkToNote('an empty [[]] pair', 12, '', false));
+    assertFalse(poznoteMayLinkToNote('an empty [[]] pair', 18, 12, '', false));
 });
