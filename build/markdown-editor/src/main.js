@@ -25,7 +25,7 @@ import { ruby } from '@codemirror/legacy-modes/mode/ruby'
 import { shell } from '@codemirror/legacy-modes/mode/shell'
 import { hclMode, tomlMode } from './config-languages.js'
 import { listMoveKeymap } from './list-move.js'
-import { continueLetteredList, indentLetteredItems, letteredListSyntax, listItemOfLine, quotePrefix } from './lettered-list.js'
+import { continueLetteredList, indentLetteredItems, letteredListSyntax, liftEmptyItem, listItemOfLine, quotePrefix } from './lettered-list.js'
 import { previewListSyntax } from './list-grammar.js'
 import { isMarkdownTableSourceLine, sidewaysScroll } from './sideways-scroll.js'
 import { highlightSelectionMatches, searchKeymap } from '@codemirror/search'
@@ -1150,14 +1150,19 @@ const TASK_BOX_ONLY_LINE_REGEX = /^[\s>]*(?:[-*+]|\d{1,9}[.)])[ \t]+\[[ xX]\]$/
 // Only markers, the last one with nothing after it ("-", "> 1.", "- -")
 const BARE_ITEM_MARKER_LINE_REGEX = /^[\s>]*(?:(?:[-*+]|\d{1,9}[.)])[ \t]+)*(?:[-*+]|\d{1,9}[.)])$/
 const NUMBERED_ITEM_PREFIX_REGEX = /^[\s>]*\d{1,9}[.)][ \t]+/
+const EMPTY_NESTED_ITEM_LINE_REGEX = /^[ \t]+(?:[-*+]|\d{1,9}[.)])(?:[ \t]+\[[ xX]\])?[ \t]*$/
 
-function continueMarkupKeepingTaskBoxes({ state, dispatch }) {
+function continueMarkupKeepingTaskBoxes(view) {
+  const { state, dispatch } = view
   // Text at the margin right under an item: CodeMirror takes its first
   // characters, as many as the item's marker is wide, for the marker's own
   // spaces, and Enter erased a line as short as that ("ok" under "- text")
   const main = state.selection.main
   const line = state.doc.lineAt(main.head)
   const quote = quotePrefix(line.text)
+  if (main.empty && EMPTY_NESTED_ITEM_LINE_REGEX.test(line.text.slice(quote.length)) && liftEmptyItem(view, line)) {
+    return true
+  }
   if (/^\S/.test(line.text.slice(quote.length)) && main.from >= line.from + quote.length && !listItemOfLine(state, line)) {
     if (!quote) return false
     let inList = false

@@ -80,7 +80,7 @@ export const letteredListSyntax = {
         lastBlankLineEnd.set(cx, cx.lineStart + line.text.length)
         return true
       }
-      if (line.indent > line.baseIndent) return true
+      if (line.depth + 1 < cx.stack.length && line.indent >= cx.stack[line.depth + 1].value + line.baseIndent) return true
       if (line.indent >= line.baseIndent + 4) return false
       const marker = markerAt(line.text, line.pos)
       if (!marker || !continuesList(marker, value)) return false
@@ -158,7 +158,7 @@ function toRoman(value) {
 // The marker of item number `value` (1-based) of a list of this type
 // (`prefix`: what comes before the last number of a dotted one, "2.1.")
 export function formatListMarker(type, value, delim, prefix = '') {
-  if (type === 'number') return value + '.'
+  if (type === 'number') return value + (delim || '.')
   if (type === 'dotted') return prefix + value + '.'
   if (type === 'bullet') return '-'
   const upper = type.startsWith('upper')
@@ -196,15 +196,15 @@ export function listItemOfNode(state, node) {
     return m ? { ...base, type: 'number', value: parseInt(m[1], 10), delim: m[2] } : null
   }
   if (list.name !== 'LetteredList') return null
-  const first = list.firstChild && list.firstChild.getChild('ListMark')
-  const firstLetters = first ? state.doc.sliceString(first.from, first.to).slice(0, -1) : 'a'
-  const upper = firstLetters === firstLetters.toUpperCase()
-  const type = (/^[aA]$/.test(firstLetters) ? 'alpha' : 'roman')
   const letters = markerText.slice(0, -1)
   if (isDotted(letters)) {
     const last = letters.lastIndexOf('.') + 1
     return { ...base, type: 'dotted', value: parseInt(letters.slice(last), 10), delim: '.', prefix: letters.slice(0, last) }
   }
+  const first = list.firstChild && list.firstChild.getChild('ListMark')
+  const firstLetters = first ? state.doc.sliceString(first.from, first.to).slice(0, -1) : 'a'
+  const upper = firstLetters === firstLetters.toUpperCase()
+  const type = (/^[aA]$/.test(firstLetters) ? 'alpha' : 'roman')
   const value = type === 'alpha'
     ? letters.toLowerCase().charCodeAt(0) - 96
     : (ROMAN_RE.test(letters) ? romanValue(letters) : 1)
@@ -226,6 +226,23 @@ const isLettered = item => !!item && /alpha|roman|dotted/.test(item.type)
 
 // --- Enter ---------------------------------------------------------------
 
+function renumberDottedChildren(state, itemNode, parentLabel, changes) {
+  for (const list of itemNode.getChildren('LetteredList')) {
+    let index = 1
+    for (const child of list.getChildren('ListItem')) {
+      const nested = listItemOfNode(state, child)
+      if (!nested || nested.type !== 'dotted') break
+      const label = parentLabel + '.' + index
+      const marker = label + '.'
+      if (nested.markerText !== marker) {
+        changes.push({ from: nested.markFrom, to: nested.markTo, insert: marker })
+      }
+      renumberDottedChildren(state, child, label, changes)
+      index++
+    }
+  }
+}
+
 // The items after this one in its list (same level, nested lists untouched)
 // take the values from `value` on, as CodeMirror renumbers a numbered list on
 // Enter: only while they follow on from it (e. f. g. after d.), so a list
@@ -242,6 +259,9 @@ function renumberFollowing(state, item, value, changes) {
     if (value < 1 || (next.type.endsWith('alpha') && value > 26)) return
     if (value !== next.value) {
       changes.push({ from: mark.from, to: mark.to, insert: formatListMarker(next.type, value, next.delim, next.prefix) })
+      if (next.type === 'number' || next.type === 'dotted') {
+        renumberDottedChildren(state, next.node, (next.prefix || '') + value, changes)
+      }
     }
     prev = next.value
     value++
@@ -265,6 +285,7 @@ export function continueLetteredList(view) {
   const text = state.doc.sliceString(item.textFrom, line.to)
   const box = /^\[[ xX]\](?:[ \t]+|$)/.exec(text)
   if (text.slice(box ? box[0].length : 0).trim() === '') {
+    if (liftEmptyItem(view, line)) return true
     const changes = [{ from: line.from + item.quote.length, to: line.to, insert: '' }]
     renumberFollowing(state, item, item.value, changes)
     view.dispatch({
@@ -394,11 +415,13 @@ export function liftEmptyItem(view, line) {
   const spacing = /[ \t]*$/.exec(state.doc.sliceString(parent.markTo, parent.textFrom))[0] || ' '
   const insert = parent.indent + marker + spacing + (holder.getChild('Task') ? '[ ] ' : '')
   const from = line.from + item.quote.length
+  const changes = [
+    { from, to: line.to, insert },
+    ...shiftNestedLines(state, item, indentColumns(parent.indent) - indentColumns(item.indent))
+  ]
+  if (parent.type !== 'bullet') renumberFollowing(state, parent, parent.value + 2, changes)
   view.dispatch({
-    changes: [
-      { from, to: line.to, insert },
-      ...shiftNestedLines(state, item, indentColumns(parent.indent) - indentColumns(item.indent))
-    ],
+    changes,
     selection: { anchor: from + insert.length },
     userEvent: 'delete.dedent',
     scrollIntoView: true
@@ -424,7 +447,10 @@ export function indentLetteredItems(view, outdent, live = false) {
   for (let n = fromLine; n <= toLine; n++) {
     const line = state.doc.line(n)
     const item = listItemOfLine(state, line)
-    if (!isLettered(item) && !(live && item)) continue
+    // In the source view (!live), dotted numbers (1.1.) are handled alongside
+    // plain numbered items by handleMarkdownOrderedListTab so the whole list
+    // renumbers consistently.
+    if (!(live ? item : (item && /alpha|roman/.test(item.type)))) continue
     const above = previousSibling(state, n, indentColumns(item.indent))
     let newIndent
     if (outdent) {

@@ -4884,6 +4884,7 @@ function joinAlignedLineOnDelete(view) {
 // A list item line: a bullet or a number, or a letter or a roman numeral the
 // syntax tree reads as a list marker ("M. Dupont" is a paragraph)
 function opensListItem(state, line) {
+  if (isListMarkerLine(state, line)) return true
   const prefix = LIST_ITEM_PREFIX_REGEX.exec(line.text)
   if (!prefix) return false
   if (/^\s*(?:[-*+]|\d)/.test(line.text)) return true

@@ -10,26 +10,43 @@
 function renumberMarkdownOrderedListLines(lines) {
     var renumberedLines = lines.slice();
     var orderedContexts = [];
-    var fencePattern = /^[ \t]*```/;
-    var orderedLinePattern = /^([ \t]*)(\d+(?:\.\d+)*)(\.\s+.*)$/;
-    var unorderedLinePattern = /^([ \t]*)(?:[\*\-\+]\s+(?:\[[ xX]\]\s+)?.*)$/;
+    var fencePattern = /^[ \t]*(?:`{3,}|~{3,})/;
+    var orderedLinePattern = /^([ \t]*)(\d+(?:\.\d+)*)(\.(?:\s+.*|$))$/;
+    var unorderedLinePattern = /^([ \t]*)(?:[*+-](?:\s+(?:\[[ xX]\]\s*)?.*|$))$/;
     var inFencedCodeBlock = false;
+    var blankLines = 0;
 
     for (var i = 0; i < renumberedLines.length; i++) {
         var line = renumberedLines[i];
         if (fencePattern.test(line)) {
             inFencedCodeBlock = !inFencedCodeBlock;
             orderedContexts = [];
+            blankLines = 0;
             continue;
         }
 
-        if (inFencedCodeBlock || line.trim() === '') {
+        if (inFencedCodeBlock) {
+            continue;
+        }
+
+        if (line.trim() === '') {
+            blankLines++;
             continue;
         }
 
         var orderedMatch = line.match(orderedLinePattern);
         if (orderedMatch) {
             var orderedIndentWidth = getMarkdownIndentWidth(orderedMatch[1]);
+            // Two top-level numbered lists separated by blank line(s), where the
+            // second restarts at "1." (same rule as markdown-parser.js and list-numbers.js)
+            if (blankLines > 0 && orderedIndentWidth === 0 && orderedMatch[2] === '1' && orderedContexts.length > 0) {
+                var rootContext = orderedContexts[0];
+                if (blankLines >= 2 || (rootContext.indent === 0 && rootContext.count >= 2)) {
+                    orderedContexts = [];
+                }
+            }
+            blankLines = 0;
+
             while (orderedContexts.length > 0 && orderedContexts[orderedContexts.length - 1].indent > orderedIndentWidth) {
                 orderedContexts.pop();
             }
@@ -48,6 +65,7 @@ function renumberMarkdownOrderedListLines(lines) {
             continue;
         }
 
+        blankLines = 0;
         var unorderedMatch = line.match(unorderedLinePattern);
         if (unorderedMatch) {
             var unorderedIndentWidth = getMarkdownIndentWidth(unorderedMatch[1]);
@@ -592,6 +610,72 @@ function handleMarkdownTableEnter(event, editorDiv, noteEntry, noteId) {
     return true;
 }
 
+function _mdFindParentListIndentBeforeLine(lines, targetLineIndex, currentIndentWidth) {
+    var listLinePattern = /^([ \t]*)(?:\d+(?:\.\d+)*\.|[-*+])(?:\s+|$)/;
+    for (var i = targetLineIndex - 1; i >= 0; i--) {
+        var candidate = lines[i];
+        if (!candidate || candidate.trim() === '') {
+            continue;
+        }
+        var leading = candidate.match(/^([ \t]*)/);
+        var width = getMarkdownIndentWidth(leading ? leading[1] : '');
+        if (width < currentIndentWidth && listLinePattern.test(candidate)) {
+            return leading ? leading[1] : '';
+        }
+        if (width === 0 && !listLinePattern.test(candidate)) {
+            return null;
+        }
+    }
+    return null;
+}
+
+function _mdHasPrecedingSiblingListItem(lines, targetLineIndex, currentIndentWidth) {
+    var listLinePattern = /^([ \t]*)(?:\d+(?:\.\d+)*\.|[-*+])(?:\s+|$)/;
+    for (var i = targetLineIndex - 1; i >= 0; i--) {
+        var candidate = lines[i];
+        if (!candidate || candidate.trim() === '') {
+            continue;
+        }
+        var leading = candidate.match(/^([ \t]*)/);
+        var width = getMarkdownIndentWidth(leading ? leading[1] : '');
+        if (width < currentIndentWidth) {
+            return false;
+        }
+        if (width === currentIndentWidth) {
+            return listLinePattern.test(candidate);
+        }
+    }
+    return false;
+}
+
+function _mdFindNestedItemEndLine(lines, itemLineIndex, itemIndentWidth) {
+    var end = itemLineIndex;
+    var inFence = false;
+    var fencePattern = /^[ \t]*(?:`{3,}|~{3,})/;
+    for (var i = itemLineIndex + 1; i < lines.length; i++) {
+        var candidate = lines[i];
+        if (fencePattern.test(candidate)) {
+            inFence = !inFence;
+            end = i;
+            continue;
+        }
+        if (inFence) {
+            end = i;
+            continue;
+        }
+        if (candidate.trim() === '') {
+            continue;
+        }
+        var leading = candidate.match(/^([ \t]*)/);
+        var width = getMarkdownIndentWidth(leading ? leading[1] : '');
+        if (width <= itemIndentWidth) {
+            break;
+        }
+        end = i;
+    }
+    return end;
+}
+
 function handleMarkdownOrderedListTab(event, editorDiv, noteEntry, noteId) {
     if (!event || event.key !== 'Tab' || !editorDiv || !noteEntry) {
         return false;
@@ -607,7 +691,7 @@ function handleMarkdownOrderedListTab(event, editorDiv, noteEntry, noteId) {
         return false;
     }
 
-    var orderedLinePattern = /^([ \t]*)(\d+(?:\.\d+)*)(\.\s+.*)$/;
+    var orderedLinePattern = /^([ \t]*)(\d+(?:\.\d+)*)(\.(?:\s+.*|$))$/;
     var oldLines = content.split('\n');
     var lines = oldLines.slice();
     var oldLineStarts = getMarkdownLineStartOffsets(content);
@@ -624,25 +708,54 @@ function handleMarkdownOrderedListTab(event, editorDiv, noteEntry, noteId) {
     var endLine = getMarkdownLineIndexForOffset(oldLineStarts, selectionEndForLineLookup);
 
     for (var lineIndex = startLine; lineIndex <= endLine; lineIndex++) {
-        var line = lines[lineIndex];
+        var line = oldLines[lineIndex];
         var orderedMatch = line.match(orderedLinePattern);
         if (!orderedMatch) {
             continue;
         }
 
         handled = true;
+        var itemIndentWidth = getMarkdownIndentWidth(orderedMatch[1]);
+        var nestedEnd = _mdFindNestedItemEndLine(oldLines, lineIndex, itemIndentWidth);
+        var shiftColumns = 0;
 
         if (event.shiftKey) {
-            var removableIndentMatch = orderedMatch[1].match(/^( {1,4}|\t)/);
-            if (!removableIndentMatch) {
+            var parentIndent = _mdFindParentListIndentBeforeLine(oldLines, lineIndex, itemIndentWidth);
+            if (parentIndent !== null) {
+                shiftColumns = getMarkdownIndentWidth(parentIndent) - itemIndentWidth;
+                lines[lineIndex] = parentIndent + orderedMatch[2] + orderedMatch[3];
+                modified = true;
+            } else {
+                var removableIndentMatch = orderedMatch[1].match(/^( {1,4}|\t)/);
+                if (!removableIndentMatch) {
+                    continue;
+                }
+                shiftColumns = -getMarkdownIndentWidth(removableIndentMatch[1]);
+                lines[lineIndex] = orderedMatch[1].slice(removableIndentMatch[1].length) + orderedMatch[2] + orderedMatch[3];
+                modified = true;
+            }
+        } else {
+            // Do not indent the first item at its level: with no sibling item
+            // above it to nest under, 4 spaces would turn it into a code block.
+            if (!_mdHasPrecedingSiblingListItem(oldLines, lineIndex, itemIndentWidth)) {
                 continue;
             }
-
-            lines[lineIndex] = orderedMatch[1].slice(removableIndentMatch[1].length) + orderedMatch[2] + orderedMatch[3];
-            modified = true;
-        } else {
+            shiftColumns = 4;
             lines[lineIndex] = '    ' + line;
             modified = true;
+        }
+
+        if (shiftColumns !== 0 && nestedEnd > lineIndex) {
+            for (var childIdx = lineIndex + 1; childIdx <= nestedEnd; childIdx++) {
+                if (oldLines[childIdx].trim() === '') {
+                    continue;
+                }
+                var childLeading = (oldLines[childIdx].match(/^([ \t]*)/) || ['', ''])[1];
+                var childRest = oldLines[childIdx].slice(childLeading.length);
+                var newChildWidth = Math.max(0, getMarkdownIndentWidth(childLeading) + shiftColumns);
+                lines[childIdx] = ' '.repeat(newChildWidth) + childRest;
+            }
+            lineIndex = Math.max(lineIndex, nestedEnd);
         }
     }
 
@@ -666,8 +779,8 @@ function handleMarkdownOrderedListTab(event, editorDiv, noteEntry, noteId) {
             continue;
         }
 
-        var oldPrefixMatch = oldLines[transformIndex].match(/^[ \t]*\d+(?:\.\d+)*\.\s+/);
-        var newPrefixMatch = lines[transformIndex].match(/^[ \t]*\d+(?:\.\d+)*\.\s+/);
+        var oldPrefixMatch = oldLines[transformIndex].match(/^[ \t]*\d+(?:\.\d+)*\.\s*/);
+        var newPrefixMatch = lines[transformIndex].match(/^[ \t]*\d+(?:\.\d+)*\.\s*/);
 
         lineTransforms[transformIndex] = {
             oldPrefixLength: oldPrefixMatch ? oldPrefixMatch[0].length : 0,
@@ -765,11 +878,24 @@ function handleMarkdownOrderedListEnter(event, editorDiv, noteEntry, noteId) {
     // Ordered list: "1. ", "2.1. ", etc.
     var orderedMatch = currentLine.match(/^([ \t]*)(\d+(?:\.\d+)*)(\.\s+)(.*)$/);
     if (orderedMatch) {
-        // Empty item -> exit the list
+        // Empty item -> lift one level up if nested, otherwise exit the list
         if (orderedMatch[4].trim() === '') {
             event.preventDefault();
             event.stopPropagation();
+            var currentIndentWidth = getMarkdownIndentWidth(orderedMatch[1]);
+            var parentIndent = currentIndentWidth > 0 ? _mdFindParentListIndentBeforeLine(lines, lineIndex, currentIndentWidth) : null;
+            if (parentIndent !== null) {
+                lines[lineIndex] = parentIndent + '1. ';
+                lines = renumberMarkdownOrderedListLines(lines);
+                var liftedContent = lines.join('\n');
+                var liftedStarts = getMarkdownLineStartOffsets(liftedContent);
+                var liftedLine = lines[lineIndex] || '';
+                var liftedCaret = (liftedStarts[lineIndex] || 0) + liftedLine.length;
+                updateMarkdownEditorContent(editorDiv, noteEntry, noteId, liftedContent, liftedCaret, liftedCaret);
+                return true;
+            }
             lines[lineIndex] = '';
+            lines = renumberMarkdownOrderedListLines(lines);
             var newContentE = lines.join('\n');
             var caretE = (getMarkdownLineStartOffsets(newContentE)[lineIndex] || 0);
             updateMarkdownEditorContent(editorDiv, noteEntry, noteId, newContentE, caretE, caretE);
@@ -795,10 +921,20 @@ function handleMarkdownOrderedListEnter(event, editorDiv, noteEntry, noteId) {
     // Unordered list: "- ", "* ", "+ "
     var unorderedMatch = currentLine.match(/^([ \t]*)([-*+])(\s+)(.*)$/);
     if (unorderedMatch) {
-        // Empty item -> exit the list
+        // Empty item -> lift one level up if nested, otherwise exit the list
         if (unorderedMatch[4].trim() === '') {
             event.preventDefault();
             event.stopPropagation();
+            var currentUnorderedWidth = getMarkdownIndentWidth(unorderedMatch[1]);
+            var parentUnorderedIndent = currentUnorderedWidth > 0 ? _mdFindParentListIndentBeforeLine(lines, lineIndex, currentUnorderedWidth) : null;
+            if (parentUnorderedIndent !== null) {
+                lines[lineIndex] = parentUnorderedIndent + unorderedMatch[2] + unorderedMatch[3];
+                var liftedContentU = lines.join('\n');
+                var liftedStartsU = getMarkdownLineStartOffsets(liftedContentU);
+                var liftedCaretU = (liftedStartsU[lineIndex] || 0) + lines[lineIndex].length;
+                updateMarkdownEditorContent(editorDiv, noteEntry, noteId, liftedContentU, liftedCaretU, liftedCaretU);
+                return true;
+            }
             lines[lineIndex] = '';
             var newContentU0 = lines.join('\n');
             var caretU0 = (getMarkdownLineStartOffsets(newContentU0)[lineIndex] || 0);
