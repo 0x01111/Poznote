@@ -11,6 +11,9 @@ function initTextSelectionHandlers() {
     var pendingMobileCaretRevealTimer = null;
     // Room kept under the caret once it is brought above the keyboard
     var MOBILE_CARET_REVEAL_MARGIN = 24;
+    // Long enough for the scroll that follows a tap (watchMobileTapScroll)
+    var MOBILE_TAP_SCROLL_MS = 500;
+    var mobileTapScroll = null;
     var pendingKeyboardCloseBlurTimer = null;
     var plainCodeBlockedButtonClasses = ['btn-link', 'btn-text-height', 'btn-quote', 'btn-inline-code', 'btn-code'];
 
@@ -371,6 +374,24 @@ function initTextSelectionHandlers() {
         return { rect: rect, element: element };
     }
 
+    // What scrolls the note around an element, or null
+    function getMobileCaretScroller(element) {
+        var scroller = element;
+        while (scroller && scroller !== document.body) {
+            var overflowY = window.getComputedStyle(scroller).overflowY;
+            if ((overflowY === 'auto' || overflowY === 'scroll') && scroller.scrollHeight > scroller.clientHeight) return scroller;
+            scroller = scroller.parentElement;
+        }
+        return null;
+    }
+
+    // Where the part of it above the keyboard ends
+    function getMobileVisibleBottom(scroller) {
+        var visualViewport = window.visualViewport;
+        var bottom = scroller.getBoundingClientRect().bottom;
+        return visualViewport ? Math.min(bottom, visualViewport.offsetTop + visualViewport.height) : bottom;
+    }
+
     /**
      * Scroll the note so the caret shows above the keyboard. The browser brings
      * the caret into view as the keyboard opens, but #right_pane only shrinks to
@@ -383,20 +404,10 @@ function initTextSelectionHandlers() {
         var caret = getMobileCaretRect();
         if (!caret) return;
 
-        var scroller = caret.element;
-        while (scroller && scroller !== document.body) {
-            var overflowY = window.getComputedStyle(scroller).overflowY;
-            if ((overflowY === 'auto' || overflowY === 'scroll') && scroller.scrollHeight > scroller.clientHeight) break;
-            scroller = scroller.parentElement;
-        }
-        if (!scroller || scroller === document.body) return;
+        var scroller = getMobileCaretScroller(caret.element);
+        if (!scroller) return;
 
-        var visualViewport = window.visualViewport;
-        var visibleBottom = scroller.getBoundingClientRect().bottom;
-        if (visualViewport) {
-            visibleBottom = Math.min(visibleBottom, visualViewport.offsetTop + visualViewport.height);
-        }
-
+        var visibleBottom = getMobileVisibleBottom(scroller);
         var overflow = caret.rect.bottom + MOBILE_CARET_REVEAL_MARGIN - visibleBottom;
         if (overflow > 0) {
             scroller.scrollTop += overflow;
@@ -412,6 +423,55 @@ function initTextSelectionHandlers() {
             pendingMobileCaretRevealTimer = null;
             revealMobileCaretAboveKeyboard();
         }, 150);
+    }
+
+    /**
+     * The keyboard open and the caret scrolled out of view, a tap elsewhere in
+     * the note made it jump: Chrome on Android brings the caret of the focused
+     * editor into view on every tap, and does it (about 10ms after the click)
+     * for the place the caret had before the tap. No script takes part in it,
+     * so it cannot be prevented: the tapped line is put back at its height in
+     * the scroll event, which comes before that frame is drawn.
+     */
+    function watchMobileTapScroll(event) {
+        mobileTapScroll = null;
+        if (!document.body.classList.contains('mobile-keyboard-open')) return;
+
+        var target = event.target;
+        if (!target || !target.closest || !target.closest('.noteentry')) return;
+        // A link may scroll the note to one of its sections
+        if (target.closest('a, [data-live-href]')) return;
+
+        // Still the caret from before the tap
+        var caret = getMobileCaretRect();
+        var scroller = caret ? getMobileCaretScroller(caret.element) : null;
+        if (!scroller || !scroller.contains(target)) return;
+        if (caret.rect.top >= scroller.getBoundingClientRect().top
+            && caret.rect.bottom <= getMobileVisibleBottom(scroller)) return;
+
+        var line = target.closest('.cm-line') || target;
+        mobileTapScroll = {
+            scroller: scroller,
+            line: line,
+            top: line.getBoundingClientRect().top,
+            until: Date.now() + MOBILE_TAP_SCROLL_MS
+        };
+    }
+
+    function undoMobileTapScroll(event) {
+        var tap = mobileTapScroll;
+        if (!tap || event.target !== tap.scroller) return;
+        if (Date.now() > tap.until || !tap.line.isConnected) {
+            mobileTapScroll = null;
+            return;
+        }
+        // (nothing to undo when the editor scrolled to keep its lines in place)
+        var moved = tap.line.getBoundingClientRect().top - tap.top;
+        if (Math.abs(moved) > 1) tap.scroller.scrollTop += moved;
+    }
+
+    function forgetMobileTapScroll() {
+        mobileTapScroll = null;
     }
 
     function syncMobileNoteHeaderMetrics() {
@@ -452,6 +512,11 @@ function initTextSelectionHandlers() {
         }
 
         window.addEventListener('resize', syncMobileViewportToolbarState);
+        window.addEventListener('mousedown', watchMobileTapScroll, true);
+        document.addEventListener('scroll', undoMobileTapScroll, { capture: true, passive: true });
+        ['touchstart', 'keydown', 'beforeinput'].forEach(function (type) {
+            window.addEventListener(type, forgetMobileTapScroll, { capture: true, passive: true });
+        });
         window.addEventListener('orientationchange', function () {
             window.__poznoteMobileViewportBaselineHeight = 0;
             setTimeout(syncMobileViewportToolbarState, 250);
