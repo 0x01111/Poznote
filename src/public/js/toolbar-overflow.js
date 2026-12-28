@@ -264,12 +264,33 @@
     menu.style.right = Math.max(8, window.innerWidth - rect.right) + 'px';
     menu.style.left = 'auto';
     fitMenuHeight(menu, rect.bottom + 4);
+    // The toolbar of a note that was left is gone, with its menus
+    placedMenus.forEach(function (button, placed) {
+      if (!placed.isConnected) placedMenus.delete(placed);
+    });
+    placedMenus.set(menu, trigger);
   };
 
+  // The height of the screen changes under an open menu: tapping its button
+  // closes the keyboard of a phone, which gives the room back once the menu
+  // is measured. It stayed as short as it was above the keyboard.
+  var placedMenus = new Map();      // menu -> button it was last opened from
+  var refitQueued = false;
+  window.addEventListener('resize', function () {
+    if (refitQueued || !placedMenus.size) return;
+    refitQueued = true;
+    requestAnimationFrame(function () {
+      refitQueued = false;
+      Array.from(placedMenus).forEach(function (placed) {
+        if (placed[0].getClientRects().length) window.positionToolbarDropdown(placed[0], placed[1]);
+        else placedMenus.delete(placed[0]);
+      });
+    });
+  });
+
   // The menu ends MENU_MARGIN above the bottom of the screen and scrolls
-  // inside. The limit is in dvh, so it follows a rotation or the browser's
-  // address bar. A menu that has to scroll stops halfway down an entry:
-  // cut between two of them, it looked complete.
+  // inside. A menu that has to scroll stops halfway down an entry: cut
+  // between two of them, it looked complete.
   function fitMenuHeight(menu, top) {
     var wasHidden = menu.hidden;
     menu.hidden = false;
