@@ -517,6 +517,8 @@ window.PoznoteAccountSwitch = <?php echo json_encode($iconSidebarAccountSwitch, 
 <?php // Read by the logout dialog: changes made offline a logout would erase ?>
 <script src="<?php echo $iconSidebarAsset('js/offline-store.js'); ?>" defer></script>
 <script src="<?php echo $iconSidebarAsset('js/profile.js'); ?>" defer></script>
+<?php // A note tapped on any page is shown on a phone, not left behind the list ?>
+<script src="<?php echo $iconSidebarAsset('js/mobile-note-link.js'); ?>" defer></script>
 <?php
 // Display profiles (js/display-profiles.js): the rail button's menu, and the
 // dialog of Settings > Display. Strings rendered here because half the pages

@@ -345,7 +345,7 @@
         'open-kanban-view': function(folder) {
             // The inline Kanban view needs index.php's right column, so open
             // the folder's board on index.php instead
-            window.location.href = 'index.php?kanban=' + encodeURIComponent(folder.id) + workspaceQuery('&');
+            window.location.href = window.poznoteOpenedUrl('index.php?kanban=' + encodeURIComponent(folder.id) + workspaceQuery('&'));
         },
         'show-only-folder': function(folder) {
             if (!folder.name) return;
@@ -517,7 +517,7 @@
         // Row click opens the folder's Kanban board
         if (action === 'open-folder-kanban') {
             const url = actionElement.getAttribute('data-kanban-url');
-            if (url) window.location.href = url;
+            if (url) window.location.href = window.poznoteOpenedUrl(url);
             return;
         }
 

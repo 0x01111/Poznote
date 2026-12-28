@@ -1671,7 +1671,7 @@
         const urlParams = new URLSearchParams(window.location.search);
         const kanbanFolderId = urlParams.get('kanban');
         if (kanbanFolderId && typeof window.openKanbanView === 'function') {
-            window.openKanbanView(parseInt(kanbanFolderId, 10), undefined, { noMobileSlide: true });
+            window.openKanbanView(parseInt(kanbanFolderId, 10), undefined, { noMobileSlide: urlParams.get('scroll') !== '1' });
         }
 
         // Initialize tasklists and markdown notes
@@ -2280,9 +2280,9 @@
      * stayed in the URL after going back to the list, so a reload or a tab
      * Chrome restored after Android killed it slid to the note). Only
      * scroll=1 slides: a link from one note to another that reloads the
-     * page (js/note-reference.js), a note opened from the speed dial
-     * (js/speed-dial.js), and the paths that open a note just created (note
-     * creation fallback, share target).
+     * page (js/note-reference.js), a note opened from another page
+     * (js/mobile-note-link.js), and the paths that open a note just created
+     * (note creation fallback, share target).
      */
     function checkAndScrollToNote() {
         const isMobile = window.innerWidth <= 800;

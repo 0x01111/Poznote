@@ -1087,7 +1087,7 @@
             // meta=1: the title and the tags come back with the content
             api('/snapshot/restore?meta=1&snapshot_key=' + encodeURIComponent(key), { method: 'POST' }).then(function (data) {
                 if (!data.success) throw new Error(data.error || '');
-                window.location.href = config.backUrl || 'index.php';
+                window.location.href = window.poznoteOpenedUrl(config.backUrl || 'index.php');
             }).catch(function (error) {
                 els.restoreBtn.disabled = false;
                 showError((error && error.message) || tr('errors.restore_failed', 'Could not restore this revision'));

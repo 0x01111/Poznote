@@ -201,11 +201,11 @@
 
         var workspace = document.body ? document.body.getAttribute('data-workspace') || '' : '';
         if (typeof window.buildUrl === 'function') {
-            window.location.href = window.buildUrl('index.php', { note: noteId, workspace: workspace });
+            window.location.href = window.poznoteOpenedUrl(window.buildUrl('index.php', { note: noteId, workspace: workspace }));
             return;
         }
 
-        window.location.href = buildIndexUrl(noteId, workspace);
+        window.location.href = window.poznoteOpenedUrl(buildIndexUrl(noteId, workspace));
     }
 
     function buildIndexUrl(noteId, workspace) {

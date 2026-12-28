@@ -153,7 +153,7 @@
     }
 
     function noteUrl(noteId) {
-        return new URL('index.php?note=' + encodeURIComponent(noteId), window.location.href).href;
+        return window.poznoteOpenedUrl(new URL('index.php?note=' + encodeURIComponent(noteId), window.location.href).href);
     }
 
     function openReminder(reminder) {

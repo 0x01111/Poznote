@@ -34,7 +34,7 @@ if ($authUserId > 0
     && poznoteWorkspaceActivityLinkIsValid(WorkspaceActivityEmailService::linkKey(), $_GET)
     && (switchActiveAccount($ownerUserId) || openSharedWorkspace($ownerUserId, $workspace))) {
     $location .= $noteId > 0
-        ? '?note=' . $noteId
+        ? '?note=' . $noteId . '&scroll=1' // a phone shows the note, not the list (js/mobile-note-link.js)
         : '?workspace=' . rawurlencode($workspace);
 }
 
