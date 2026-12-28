@@ -15,6 +15,21 @@
         "html": "<p data-line=\"0\"><strong>bold</strong> <em>italic</em> <del>gone</del> <mark>marked</mark> <code>a &lt; b</code> *plain*</p>"
     },
     {
+        "name": "italic words inside bold",
+        "markdown": "**one *two* three** and **a *b* c *d* e**",
+        "html": "<p data-line=\"0\"><strong>one <em>two</em> three</strong> and <strong>a <em>b</em> c <em>d</em> e</strong></p>"
+    },
+    {
+        "name": "bold starting with an italic word, bold inside italic",
+        "markdown": "***one* two** and *one **two** three*",
+        "html": "<p data-line=\"0\"><strong><em>one</em> two</strong> and <em>one <strong>two</strong> three</em></p>"
+    },
+    {
+        "name": "a star between two spaces in bold",
+        "markdown": "**2 * 3** is six",
+        "html": "<p data-line=\"0\"><strong>2 * 3</strong> is six</p>"
+    },
+    {
         "name": "links",
         "markdown": "[Site](https://example.com) and https://example.com/a?b=1&c=2",
         "html": "<p data-line=\"0\"><a href=\"https://example.com\" target=\"_blank\" rel=\"noopener\">Site</a> and <a href=\"https://example.com/a?b=1&amp;c=2\" target=\"_blank\" rel=\"noopener\">https://example.com/a?b=1&amp;c=2</a></p>"

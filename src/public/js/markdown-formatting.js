@@ -8,6 +8,7 @@
      * Check if the current selection is within a markdown editor
      */
     function isInMarkdownEditor() {
+        if (getSelectedCellsEditor()) return true;
         var sel = window.getSelection();
         if (sel && sel.rangeCount > 0) {
             var range = sel.getRangeAt(0);
@@ -25,6 +26,16 @@
 
         return !!getFallbackCodeMirrorEditor(false);
     }
+
+    // The editor whose table has several cells selected (a drag from one to
+    // another, rich text). The browser has no selection then: the editor knows
+    // the cells, and formats the text of each.
+    function getSelectedCellsEditor() {
+        var api = window.PoznoteMarkdownCodeMirror;
+        var cells = api && typeof api.getSelectedCells === 'function' ? api.getSelectedCells() : null;
+        return cells ? cells.host : null;
+    }
+    window.getSelectedCellsEditor = getSelectedCellsEditor;
 
     function getMarkdownEditorElement(range) {
         if (!range) return null;
@@ -300,6 +311,11 @@
     }
 
     function wrapSelectionWithMarkdown(prefix, suffix) {
+        var cellsEditor = getSelectedCellsEditor();
+        if (cellsEditor) {
+            window.PoznoteMarkdownCodeMirror.wrapSelection(cellsEditor, prefix, suffix);
+            return;
+        }
         if (prefix !== '`') leaveMarkdownInlineCodeAtCaret();
         var context = getCurrentMarkdownEditContext();
         var sel = context.selection;
@@ -1318,6 +1334,8 @@
     // is out of the table then, so the palettes must not read it: they hand
     // the format to the editor, which puts it around the text of the cell.
     function getEditingTableCellEditor() {
+        var cellsEditor = getSelectedCellsEditor();
+        if (cellsEditor) return cellsEditor;
         var sel = window.getSelection();
         if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return null;
         var range = sel.getRangeAt(0);

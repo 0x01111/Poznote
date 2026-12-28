@@ -412,6 +412,11 @@ function _mdNeutralizeTagPlaceholders(html, resolve) {
     return out;
 }
 
+// **bold**, and bold with italic words in it ("**one *two* three**") or a star
+// between two spaces ("**2 * 3**"). Text with stars in it only counts when the
+// markers touch it, so that "2 ** 3 *a* **b**" does not start a bold there.
+const _MD_BOLD_REGEX = /\*\*([^*]+|(?=\S)[^*]*(?:(?:\*(?=[^\s*])[^*]+\*|(?<=\s)\*(?=\s))[^*]*)+(?<=\S))\*\*/g;
+
 /**
  * Bold, italic, strikethrough and highlight, on text already escaped.
  */
@@ -419,7 +424,7 @@ function _mdApplyInlineEmphasis(text) {
     // Bold and italic
     text = text.replace(/\*\*\*([^\*]+)\*\*\*/g, '<strong><em>$1</em></strong>');
     text = text.replace(/(^|[^A-Za-z0-9_])___(?=\S)([\s\S]*?\S)___(?![A-Za-z0-9_])/g, '$1<strong><em>$2</em></strong>');
-    text = text.replace(/\*\*([^\*]+)\*\*/g, '<strong>$1</strong>');
+    text = text.replace(_MD_BOLD_REGEX, '<strong>$1</strong>');
     text = text.replace(/(^|[^A-Za-z0-9_])__(?=\S)([\s\S]*?\S)__(?![A-Za-z0-9_])/g, '$1<strong>$2</strong>');
     text = text.replace(/\*([^\*]+)\*/g, '<em>$1</em>');
     text = text.replace(/(^|[^A-Za-z0-9_])_(?=\S)([\s\S]*?\S)_(?![A-Za-z0-9_])/g, '$1<em>$2</em>');

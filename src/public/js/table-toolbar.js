@@ -200,7 +200,7 @@
         return bar;
     }
 
-    // Text selected in the table in use (or in the source of it): the
+    // Text, or several cells, selected in the table in use (or in the source of it): the
     // formatting bar shows over the selection, the table bar would cover it
     function hasTextSelected() {
         if (!active) return false;
@@ -209,6 +209,8 @@
             const offsets = api && typeof api.getSelectionOffsets === 'function' ? api.getSelectionOffsets(active.editor) : null;
             return !!offsets && offsets.end > offsets.start;
         }
+        const cellsApi = getApi();
+        if (cellsApi && typeof cellsApi.getSelectedCells === 'function' && cellsApi.getSelectedCells()) return true;
         const sel = window.getSelection();
         const table = getActiveTableElement();
         return !!(sel && !sel.isCollapsed && sel.rangeCount && table && sel.getRangeAt(0).intersectsNode(table));

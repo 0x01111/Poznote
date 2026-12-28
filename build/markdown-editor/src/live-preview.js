@@ -2604,6 +2604,9 @@ class RenderedBlockWidget extends WidgetType {
     if (dom.querySelector('.math-block, .math-inline')) renderMath(dom)
     const redrawn = dom.querySelector('.markdown-table-scroll')
     if (redrawn) redrawn.scrollLeft = scrollLeft
+    // (selected cells stay selected: a format, an undo, the columns lined up
+    // again when the note is saved)
+    if (cellRange && cellRange.block === dom) paintCellRange()
     return true
   }
 
@@ -3186,17 +3189,12 @@ function startTableCellEdit(view, block, cell, select, point) {
     if (result && result.changes.length) view.dispatch({ changes: result.changes, userEvent: 'input' })
     return true
   }
-  // The format shortcuts of the editor (main.js), and Ctrl + Space (#1753)
   const cellFormatShortcut = event => {
-    if (!(event.ctrlKey || event.metaKey) || event.altKey) return null
-    if (event.ctrlKey && !event.metaKey && !event.shiftKey && (event.key === ' ' || event.code === 'Space')) {
-      return (state, from, to) => clearSpanChanges(state, from, to, '')
-    }
-    const key = event.key.toLowerCase()
-    const pair = event.shiftKey
-      ? (key === 's' ? ['~~', '~~'] : null)
-      : ({ b: ['**', '**'], i: ['*', '*'], u: ['<u>', '</u>'] })[key]
-    return pair ? (state, from, to) => wrapSelectionChanges(state, from, to, pair[0], pair[1]) : null
+    const format = formatShortcutOf(event)
+    if (!format) return null
+    return format.clear
+      ? (state, from, to) => clearSpanChanges(state, from, to, '')
+      : (state, from, to) => wrapSelectionChanges(state, from, to, format.pair[0], format.pair[1])
   }
   const onKeyDown = event => {
     // Nothing typed in a cell is for the editor or for the page's shortcuts
@@ -3269,6 +3267,18 @@ function startTableCellEdit(view, block, cell, select, point) {
   const selection = window.getSelection()
   selection.removeAllRanges()
   selection.addRange(range)
+}
+
+// The format shortcuts of the editor (main.js), and Ctrl + Space (#1753), for
+// the cells, which the editor's own keys do not reach: { pair } or { clear }
+function formatShortcutOf(event) {
+  if (!(event.ctrlKey || event.metaKey) || event.altKey) return null
+  if (event.ctrlKey && !event.metaKey && !event.shiftKey && (event.key === ' ' || event.code === 'Space')) return { clear: true }
+  const key = (event.key || '').toLowerCase()
+  const pair = event.shiftKey
+    ? (key === 's' ? ['~~', '~~'] : null)
+    : ({ b: ['**', '**'], i: ['*', '*'], u: ['<u>', '</u>'] })[key]
+  return pair ? { pair } : null
 }
 
 function setupTableEditing(view, block) {
@@ -3346,8 +3356,9 @@ function setupTableEditing(view, block) {
 // A drag from one cell to another selects the rectangle of cells between
 // them. Ctrl/Cmd+C copies them (an HTML table, each cell carrying its
 // Markdown in data-md, plus tab-separated text, so a spreadsheet takes them), Ctrl/Cmd+X cuts them,
-// Delete/Backspace empties them, Ctrl/Cmd+Z and Y undo and redo, Escape or a
-// click drops the selection. Cells
+// Delete/Backspace empties them, Ctrl/Cmd+Z and Y undo and redo, the format
+// buttons and shortcuts format the text of each (formatSelectedCells), Escape
+// or a click drops the selection. Cells
 // copied this way, from a web page table or from a spreadsheet, pasted in a cell
 // being typed in fill the cells from there, rows and columns added as needed.
 // The selection is kept as row and column indexes: the cells themselves are
@@ -3398,6 +3409,13 @@ function paintCellRange() {
 function clearCellRange() {
   cellRange = null
   paintCellRange()
+  announceCellRange()
+}
+
+// The page shows its format buttons for a selection
+// (js/events-text-selection.js): the browser has none for these cells
+function announceCellRange() {
+  document.dispatchEvent(new Event('selectionchange'))
 }
 
 // The selection still stands for what is drawn: the table may have been drawn
@@ -3451,6 +3469,72 @@ function writeTableSource(view, tableBlock, source) {
     changes: { from: tableBlock.from, to: tableBlock.to, insert: lines.join('\n') },
     userEvent: 'input'
   })
+}
+
+// Where the text of the selected cells is in the source, empty cells left out
+function cellRangeTextRanges() {
+  const tableBlock = cellRange ? tableBlockOfElement(cellRange.view, cellRange.block) : null
+  if (!tableBlock) return []
+  const doc = cellRange.view.state.doc
+  const first = doc.lineAt(tableBlock.from).number
+  const last = doc.lineAt(tableBlock.to).number
+  const rect = cellRangeRect(cellRange)
+  const ranges = []
+  for (let r = rect.r1; r <= rect.r2; r++) {
+    // (row 0 is the header, the |---| line comes after it)
+    const number = first + (r === 0 ? 0 : r + 1)
+    if (number > last) break
+    const line = doc.line(number)
+    getTableLineCells(line.text).slice(rect.c1, rect.c2 + 1).forEach(cell => {
+      if (cell.to > cell.from) ranges.push({ from: line.from + cell.from, to: line.from + cell.to })
+    })
+  }
+  return ranges
+}
+
+// The cells selected in that editor, for the page: where they are on screen.
+// null when there are none, or when some text is selected instead.
+export function getSelectedCells(view) {
+  if (!cellRangeIsLive() || cellRange.view !== view || view.state.readOnly) return null
+  const selection = window.getSelection()
+  if (selection && !selection.isCollapsed) return null
+  const boxes = cellRangeCells(cellRange).map(cell => cell.getBoundingClientRect())
+  const left = Math.min(...boxes.map(box => box.left))
+  const top = Math.min(...boxes.map(box => box.top))
+  const right = Math.max(...boxes.map(box => box.right))
+  const bottom = Math.max(...boxes.map(box => box.bottom))
+  return { left, top, right, bottom, width: right - left, height: bottom - top }
+}
+
+// A format over the selected cells, around the text of each. As over several
+// lines, it goes off when every cell has it and on otherwise. One change, so
+// one undo; the cells stay selected. `format`: { pair: [prefix, suffix] }, or
+// { clear: property } (see clearSpanChanges). False when no cell is selected.
+export function formatSelectedCells(view, format) {
+  if (!getSelectedCells(view)) return false
+  const { state } = view
+  const ranges = cellRangeTextRanges()
+  let results
+  if (format.pair) {
+    const wrapCells = onOnly => ranges
+      .map(range => wrapSelectionLines(state, range.from, range.to, format.pair[0], format.pair[1], onOnly))
+      .filter(Boolean)
+    results = wrapCells(false)
+    if (results.some(result => result.off) && results.some(result => result.on)) results = wrapCells(true)
+  } else {
+    results = ranges.map(range => clearSpanChanges(state, range.from, range.to, format.clear)).filter(Boolean)
+  }
+  const changes = results.flatMap(result => result.changes)
+  if (changes.length) view.dispatch({ changes, userEvent: 'input' })
+  announceCellRange()
+  return true
+}
+
+// Whether every selected cell is in that format; null when no cell is selected
+export function areSelectedCellsFormatted(view, prefix) {
+  if (!getSelectedCells(view)) return null
+  const ranges = cellRangeTextRanges()
+  return ranges.length > 0 && ranges.every(range => isRangeInFormat(view.state, range, prefix))
 }
 
 // Empties the selected cells (Delete, Backspace, Cut)
@@ -3594,7 +3678,10 @@ function pasteCellGrid(view, block, cell, grid) {
     anchor: at,
     focus: [at[0] + grid.length - 1, at[1] + Math.max(...grid.map(values => values.length)) - 1]
   }
-  requestAnimationFrame(paintCellRange)
+  requestAnimationFrame(() => {
+    paintCellRange()
+    announceCellRange()
+  })
   return true
 }
 
@@ -3602,9 +3689,12 @@ function ensureCellRangeListeners() {
   if (cellRangeListening) return
   cellRangeListening = true
 
-  // A left click anywhere drops the selection (a drag may start a new one)
+  // A left click anywhere drops the selection (a drag may start a new one),
+  // but on the format buttons and their palettes, which are for these cells
   window.addEventListener('mousedown', event => {
-    if (event.button === 0 && cellRange) clearCellRange()
+    if (event.button !== 0 || !cellRange) return
+    if (event.target.closest && event.target.closest('.text-format-btn, .floating-format-toolbar, .color-palette-popup')) return
+    clearCellRange()
   }, true)
 
   document.addEventListener('mouseover', event => {
@@ -3660,7 +3750,15 @@ function ensureCellRangeListeners() {
       event.stopPropagation()
       if (key === 'y' || event.shiftKey) redo(cellRange.view)
       else undo(cellRange.view)
-      requestAnimationFrame(paintCellRange)
+      requestAnimationFrame(() => {
+        paintCellRange()
+        announceCellRange()
+      })
+    } else if (formatShortcutOf(event)) {
+      event.preventDefault()
+      event.stopPropagation()
+      const format = formatShortcutOf(event)
+      formatSelectedCells(cellRange.view, format.pair ? format : { clear: '' })
     } else if (key === 'escape') {
       event.preventDefault()
       event.stopPropagation()
@@ -4490,14 +4588,17 @@ function leaveQuoteOnArrowDown(view) {
 // line broken there. The two functions below find the hidden markers the caret
 // is standing against, on the inside: the closing ones in front of it
 // (returns where they end) and the opening ones behind it (where they start).
-const HIGHLIGHT_REGEX = /==(?=\S)([^\n]*?\S)==/g
+const HIGHLIGHT_REGEX = /==(?=\S)([\s\S]*?\S)==/g
 
 function isPairMark(node) {
   return node.name === 'EmphasisMark' || node.name === 'StrikethroughMark'
 }
 
 function findHighlightEdges(state, pos) {
-  const line = state.doc.lineAt(pos)
+  return highlightEdgesIn(state.doc.lineAt(pos))
+}
+
+function highlightEdgesIn(line) {
   const edges = []
   if (line.text.indexOf('==') === -1) return edges
   HIGHLIGHT_REGEX.lastIndex = 0
@@ -5068,15 +5169,18 @@ export function stripPlainCodeFormatting(code) {
   }).join('\n')
 }
 
-// <u> and <span style> pairs of a line, as format pieces
+// <u> and <span style> pairs of a line, as format pieces (those written in
+// inline code are text)
 function pushInlineTagConstructs(line, constructs) {
   if (line.text.indexOf('<') === -1) return
   const tagRegex = /<(\/?)(u|span)\b[^<>]*>/gi
   const open = []
+  const codes = constructs.filter(construct => construct.kind === 'code')
   let match
   while ((match = tagRegex.exec(line.text))) {
     const name = match[2].toLowerCase()
     const from = line.from + match.index
+    if (codes.some(code => from >= code.from && from < code.to)) continue
     if (!match[1]) {
       open.push({ name, from, to: from + match[0].length })
       continue
@@ -5090,6 +5194,8 @@ function pushInlineTagConstructs(line, constructs) {
 }
 // --- Formatting in plain code blocks (end) ---
 
+// `line` may also be a whole paragraph ({ from, to, text }): bold and the
+// others go on over a line break inside it
 function findInlineConstructs(state, line) {
   const constructs = []
   if (plainCodeBlockOfLine(state, line)) {
@@ -5131,7 +5237,9 @@ function findInlineConstructs(state, line) {
       }
     }
   })
-  findHighlightEdges(state, line.from).forEach(highlight => {
+  const codes = constructs.filter(construct => construct.kind === 'code')
+  highlightEdgesIn(line).forEach(highlight => {
+    if (codes.some(code => highlight.from >= code.from && highlight.from < code.to)) return
     constructs.push({ from: highlight.from, to: highlight.to, openTo: highlight.from + 2, closeFrom: highlight.to - 2, kind: 'mark' })
   })
   pushInlineTagConstructs(line, constructs)
@@ -5362,38 +5470,50 @@ export function isFormatActiveAt(view, prefix, suffix) {
   const { state } = view
   const main = state.selection.main
   const livePlugin = view.plugin(livePreviewPlugin)
+  if (!main.empty) return isRangeInFormat(state, main, prefix)
   const spanKind = prefix === 'color' || prefix === 'background-color' ? prefix : ''
-  if (main.empty) {
-    const held = heldPendingSpace(view)
-    if (held && closingMarksHold(held.marks, prefix)) return true
-    const waiting = livePlugin ? livePlugin.pendingFormat : null
-    if (waiting && waiting.pos === main.head) {
-      // "*" italic, "**" bold, "***" both; several formats carried over a
-      // line break wait together ("**<u>")
-      if (waiting.prefix === prefix || pendingFormatHolds(waiting, prefix)) return true
-    }
-    const pair = findUntypedPair(state)
-    if (pair && pair.marker === 'tag') {
-      const opening = pair.text.slice(0, pair.pos - pair.from)
-      if (spanKind ? spanStyleProperty(opening) === spanKind : opening.toLowerCase() === prefix) return true
-    } else if (pair && /^[*_]{1,2}$/.test(prefix) && '*_'.indexOf(pair.marker) !== -1) {
-      const width = pair.text.length / 2
-      if (prefix.length === 2 ? width >= 2 : width % 2 === 1) return true
-      // (italic at the end of a bold word: the bold is still on)
-      if (pair.nested && prefix.length === 2 && pair.outerTo - pair.outerFrom >= 2) return true
-      if (pair.nested && prefix.length === 1 && (pair.outerTo - pair.outerFrom) % 2 === 1) return true
-    } else if (pair && pair.text === prefix + suffix) {
-      return true
-    }
-    return findInlineFormatEnd(state, prefix) !== null
+  const held = heldPendingSpace(view)
+  if (held && closingMarksHold(held.marks, prefix)) return true
+  const waiting = livePlugin ? livePlugin.pendingFormat : null
+  if (waiting && waiting.pos === main.head) {
+    // "*" italic, "**" bold, "***" both; several formats carried over a
+    // line break wait together ("**<u>")
+    if (waiting.prefix === prefix || pendingFormatHolds(waiting, prefix)) return true
   }
-  const line = state.doc.lineAt(main.from)
-  if (main.to > line.to) return false
-  return findInlineConstructs(state, line).some(construct => {
-    const opening = state.sliceDoc(construct.from, construct.openTo)
-    if (spanKind ? spanStyleProperty(opening) !== spanKind : opening.toLowerCase() !== prefix) return false
-    return (construct.openTo <= main.from && main.to <= construct.closeFrom) || (construct.from === main.from && construct.to === main.to)
-  })
+  const pair = findUntypedPair(state)
+  if (pair && pair.marker === 'tag') {
+    const opening = pair.text.slice(0, pair.pos - pair.from)
+    if (spanKind ? spanStyleProperty(opening) === spanKind : opening.toLowerCase() === prefix) return true
+  } else if (pair && /^[*_]{1,2}$/.test(prefix) && '*_'.indexOf(pair.marker) !== -1) {
+    const width = pair.text.length / 2
+    if (prefix.length === 2 ? width >= 2 : width % 2 === 1) return true
+    // (italic at the end of a bold word: the bold is still on)
+    if (pair.nested && prefix.length === 2 && pair.outerTo - pair.outerFrom >= 2) return true
+    if (pair.nested && prefix.length === 1 && (pair.outerTo - pair.outerFrom) % 2 === 1) return true
+  } else if (pair && pair.text === prefix + suffix) {
+    return true
+  }
+  return findInlineFormatEnd(state, prefix) !== null
+}
+
+// Whether all the text of a selection is in a format: its opening marker, or
+// 'color' / 'background-color' for a span of that kind
+function isRangeInFormat(state, range, prefix) {
+  const spanKind = prefix === 'color' || prefix === 'background-color' ? prefix : ''
+  const line = state.doc.lineAt(range.from)
+  const unit = inlineUnitOf(state, line)
+  if (range.to > unit.to) return false
+  // (what the buttons format: neither the bullet or the "##" of the line, nor
+  // the space a double-click takes with the word)
+  let from = plainCodeBlockOfLine(state, line) ? range.from : Math.max(range.from, line.from + LINE_BLOCK_PREFIX_REGEX.exec(line.text)[0].length)
+  let to = range.to
+  while (from < to && /\s/.test(state.sliceDoc(from, from + 1))) from++
+  while (to > from && /\s/.test(state.sliceDoc(to - 1, to))) to--
+  const constructs = findInlineConstructs(state, unit)
+  if (!spanKind) return !!pieceAround(state, constructs, prefix, from, to)
+  const text = selectedTextBounds(constructs, from, to)
+  return text.from < text.to && constructs.some(construct => construct.openTo <= text.from && text.to <= construct.closeFrom &&
+    spanStyleProperty(state.sliceDoc(construct.from, construct.openTo)) === spanKind)
 }
 
 const SPAN_PROPERTY_REGEX = /^<span\s+style\s*=\s*["']\s*(background-color|color)\s*:/i
@@ -5407,50 +5527,314 @@ function spanFamilyOf(state, construct) {
   return match ? match[1].toLowerCase() : ''
 }
 
+// What the inline formats of a line are read in: the line, or the whole
+// paragraph when it has several lines, bold going on from one to the next
+function inlineUnitOf(state, line) {
+  for (let node = syntaxTree(state).resolveInner(line.from + /^\s*/.exec(line.text)[0].length, 1); node; node = node.parent) {
+    if (node.name !== 'Paragraph') continue
+    const start = state.doc.lineAt(node.from)
+    const end = state.doc.lineAt(node.to)
+    if (end.number > start.number) return { from: start.from, to: end.to, text: state.sliceDoc(start.from, end.to) }
+    break
+  }
+  return line
+}
+
+// "__" and "_" are bold and italic as much as "**" and "*"
+function sameFormatMarker(marker) {
+  return marker.toLowerCase().replace(/_/g, '*')
+}
+
+// The text a selection covers, off the markers at its two ends: in rich text
+// they are not shown, and it may start or end on either side of any of them
+function selectedTextBounds(constructs, from, to) {
+  for (let moved = true; moved && from < to;) {
+    moved = false
+    for (const { from: start, openTo, closeFrom, to: end } of constructs) {
+      const nextFrom = from >= start && from < openTo ? openTo : (from >= closeFrom && from < end ? end : from)
+      const nextTo = to > closeFrom && to <= end ? closeFrom : (to > start && to <= openTo ? start : to)
+      if (nextFrom === from && nextTo === to) continue
+      from = nextFrom
+      to = nextTo
+      moved = true
+    }
+  }
+  return { from, to }
+}
+
+// The piece of a format all the selected text lies in, nested in others or not
+function pieceAround(state, constructs, prefix, from, to) {
+  const text = selectedTextBounds(constructs, from, to)
+  if (text.from >= text.to) return null
+  return constructs.find(construct => sameFormatMarker(state.sliceDoc(construct.from, construct.openTo)) === sameFormatMarker(prefix) &&
+    construct.openTo <= text.from && text.to <= construct.closeFrom) || null
+}
+
 // The selection is the whole piece: its markers are not shown, so it may
 // start and end on either side of them
 function selectsWholeConstruct(construct, start, end) {
   return start >= construct.from && start <= construct.openTo && end >= construct.closeFrom && end <= construct.to
 }
 
-// "None" in the colour palettes: the colour (or the highlight) leaves the
-// selected text, and only it. A coloured stretch the selection cuts into
-// closes before the selection and opens again after it.
-export function clearSpanChanges(state, from, to, property) {
-  const changes = []
-  const firstLine = state.doc.lineAt(from).number
-  const lastLine = state.doc.lineAt(to).number
-  if (lastLine - firstLine > 2000) return null
-  for (let number = firstLine; number <= lastLine; number++) {
-    const line = state.doc.line(number)
-    const start = Math.max(from, line.from)
-    const end = Math.min(to, line.to)
-    if (start >= end) continue
-    for (const construct of findInlineConstructs(state, line)) {
-      // (no property: every inline format goes, "Clear formatting"; a link
-      // is not a format)
-      if (property ? spanFamilyOf(state, construct) !== property : construct.kind === 'link') continue
-      if (construct.to <= start || construct.from >= end) continue
-      const opening = state.sliceDoc(construct.from, construct.openTo)
-      const closing = state.sliceDoc(construct.closeFrom, construct.to)
-      const fromInside = start > construct.openTo
-      const toInside = end < construct.closeFrom
-      // (markers never against a space on their inner side: Markdown would
-      // not read "**one **" as bold)
-      let closeAt = start
-      while (closeAt > construct.openTo && /\s/.test(state.sliceDoc(closeAt - 1, closeAt))) closeAt--
-      let openAt = end
-      while (openAt < construct.closeFrom && /\s/.test(state.sliceDoc(openAt, openAt + 1))) openAt++
-      if (fromInside && closeAt > construct.openTo) changes.push({ from: closeAt, insert: closing })
-      else changes.push({ from: construct.from, to: construct.openTo })
-      if (toInside && openAt < construct.closeFrom) changes.push({ from: openAt, insert: opening })
-      else changes.push({ from: construct.closeFrom, to: construct.to })
+// --- Clear formatting (start) ---
+// What cannot be cut in two: part of it selected is all of it selected
+const UNCUTTABLE_NODES = ['Image', 'Escape', 'Autolink', 'HTMLTag', 'Entity']
+
+// Bold, italic and strikethrough are only read as such by Markdown when their
+// markers stand against text in the right way; the others work anywhere
+function isFlankingFormat(construct) {
+  return /^[*_~]/.test(construct.opening)
+}
+
+function isStarFormat(construct) {
+  return /^[*_]/.test(construct.opening)
+}
+
+function isPunctuation(character) {
+  return /[\p{P}\p{S}]/u.test(character)
+}
+
+function commonStart(one, other) {
+  let length = 0
+  while (length < one.length && length < other.length && one[length] === other[length]) length++
+  return one.slice(0, length)
+}
+
+// Formatted text that ends, or starts, right against the letter of `plain`:
+// the format whose markers Markdown would not read there, if any. "**(a)**b"
+// is not bold, its closing stars have a bracket on one side and a letter on
+// the other; nor is "**<u>a</u>**b", for the tag. `inner`: the format in the
+// way, inside it (none when it is the text itself).
+function findUnreadFormat(char, plain) {
+  if (plain.blank || isPunctuation(plain.character)) return null
+  const formats = char.after
+  const kept = commonStart(formats, plain.after).length
+  // (the marker of another format comes first on that side)
+  if (plain.after.length > kept && !isFlankingFormat(plain.after[kept])) return null
+  for (let index = kept; index < formats.length; index++) {
+    const format = formats[index]
+    if (!isFlankingFormat(format)) return null
+    let next = index + 1
+    while (next < formats.length && isStarFormat(format) && isStarFormat(formats[next])) next++
+    if (next < formats.length) return { format, inner: formats[next] }
+    if (isPunctuation(char.character)) return { format, inner: null }
+  }
+  return null
+}
+
+// The changes that take the formats `isTarget` accepts off the selected text
+// of one line (or paragraph). Every character is given the list of the formats
+// it is in, outermost first; the selected ones lose theirs, and the markers are
+// written again wherever two neighbours no longer agree. So nested formats
+// close and open in order around the selection, and text selected between
+// hidden markers clears the same on whichever side of them it was selected.
+// `ranges`: the selected text, as [{ from, to }]. `escapeCode`: inline code that
+// goes keeps showing the text it showed, its stars and dollars escaped.
+function clearUnitChanges(state, unit, ranges, isTarget, escapeCode) {
+  const constructs = findInlineConstructs(state, unit)
+    .map(construct => ({
+      ...construct,
+      opening: state.sliceDoc(construct.from, construct.openTo),
+      closing: state.sliceDoc(construct.closeFrom, construct.to)
+    }))
+    .sort((a, b) => a.from - b.from || b.to - a.to)
+  const targets = new Set(constructs.filter(isTarget))
+  if (!Array.from(targets).some(construct => ranges.some(range => construct.from < range.to && construct.to > range.from))) return null
+  ranges = ranges.map(range => ({ from: range.from, to: range.to }))
+
+  const isMarker = new Uint8Array(unit.text.length)
+  for (const construct of constructs) {
+    if (construct.openTo === construct.closeFrom && !targets.has(construct)) continue
+    isMarker.fill(1, construct.from - unit.from, construct.openTo - unit.from)
+    isMarker.fill(1, construct.closeFrom - unit.from, construct.to - unit.from)
+  }
+  syntaxTree(state).iterate({
+    from: unit.from,
+    to: unit.to,
+    enter(node) {
+      if (!UNCUTTABLE_NODES.includes(node.name) || node.from < unit.from || node.to > unit.to || isMarker[node.from - unit.from]) return
+      for (const range of ranges) {
+        if (node.from < range.from && node.to > range.from) range.from = node.from
+        if (node.from < range.to && node.to > range.to) range.to = node.to
+      }
+    }
+  })
+
+  // The text, one entry per character
+  const chars = []
+  let atLineStart = false // (in the "> " or the spaces a following line starts with)
+  for (let index = 0; index < unit.text.length;) {
+    const character = String.fromCodePoint(unit.text.codePointAt(index))
+    if (!isMarker[index]) {
+      const pos = unit.from + index
+      if (character === '\n') atLineStart = true
+      else if (atLineStart && !/[ \t>]/.test(character)) atLineStart = false
+      const before = constructs.filter(construct => construct.openTo <= pos && pos < construct.closeFrom)
+      chars.push({
+        pos,
+        end: pos + character.length,
+        character,
+        blank: atLineStart || /\s/.test(character),
+        selected: ranges.some(range => pos >= range.from && pos < range.to),
+        before,
+        after: before
+      })
+    } else {
+      atLineStart = false
+    }
+    index += character.length
+  }
+
+  const selected = chars.filter(char => char.selected)
+  if (!selected.length) return null
+  selected.forEach(char => { char.after = char.after.filter(construct => !targets.has(construct)) })
+
+  // A link cut by the selection stays one link: what is left of the formats
+  // around it goes inside
+  for (const link of constructs.filter(construct => construct.kind === 'link' && !targets.has(construct))) {
+    const inside = chars.filter(char => char.before.includes(link))
+    const formats = inside.map(char => char.after.filter(construct => construct.from < link.from && construct.to > link.to))
+    if (formats.every(list => list.length === formats[0].length)) continue
+    inside.forEach(char => { char.after = [link].concat(char.after.filter(construct => construct !== link)) })
+  }
+
+  // Where the formatted text left is glued to the cleared text, its markers
+  // must still be read there. A tag in the way goes around the format instead
+  // of inside it; failing that, the format gives up the punctuation it ends
+  // (or starts) with, or the word.
+  const settleEdge = (index, step) => {
+    for (let guard = 0; guard < 2000; guard++) {
+      const plain = chars[index]
+      const edge = chars[index + step]
+      if (!edge || edge.blank) return
+      const unread = findUnreadFormat(edge, plain)
+      if (!unread) {
+        if (!unreadBefore) return
+        unreadBefore = false
+        index += step
+        continue
+      }
+      const { format, inner } = unread
+      if (inner && inner.kind !== 'code' && !isFlankingFormat(inner)) {
+        for (const char of chars) {
+          if (!char.after.includes(format) || !char.after.includes(inner)) continue
+          char.after = char.after.filter(construct => construct !== format)
+          char.after.splice(char.after.indexOf(inner) + 1, 0, format)
+        }
+        continue
+      }
+      unreadBefore = true
+      const strip = char => { char.after = char.after.filter(construct => construct !== format) }
+      if (inner) {
+        for (let at = index + step; chars[at] && !chars[at].blank && chars[at].after.includes(format); at += step) strip(chars[at])
+      } else {
+        strip(edge)
+      }
     }
   }
+  let unreadBefore = false
+  chars.forEach((char, index) => {
+    if (!char.selected) return
+    for (const step of [-1, 1]) {
+      if (!chars[index + step] || chars[index + step].selected) continue
+      unreadBefore = false
+      settleEdge(index, step)
+    }
+  })
+
+  // Markers never stand against a space on their inner side ("**one **" is
+  // not bold): the spaces between two characters only keep what both have
+  const changed = char => !!char && (char.after.length !== char.before.length || char.after.some((construct, index) => construct !== char.before[index]))
+  for (let index = 0; index < chars.length; index++) {
+    if (!chars[index].blank) continue
+    let end = index
+    while (end < chars.length && chars[end].blank) end++
+    const previous = chars[index - 1]
+    const next = chars[end]
+    if (changed(previous) || changed(next)) {
+      const kept = previous && next ? commonStart(previous.after, next.after) : []
+      for (let blank = index; blank < end; blank++) chars[blank].after = kept
+    }
+    index = end
+  }
+
+  // Against a letter, "_" is text and "*" is not: what is left of an italic
+  // word cut in its middle is written with stars
+  const isWord = char => !!char && /[\p{L}\p{N}_]/u.test(char.character)
+  const usesStars = new Set()
+  const markerOf = (construct, marker) => usesStars.has(construct) ? marker.replace(/_/g, '*') : marker
+  const chooseMarkers = (index, depth) => {
+    const formats = chars[index].after
+    for (let level = depth; level < formats.length; level++) {
+      const construct = formats[level]
+      usesStars.delete(construct)
+      if (construct.opening.charAt(0) !== '_') continue
+      let end = index + 1
+      while (end < chars.length && commonStart(chars[end].after, formats).length > level) end++
+      if (isWord(chars[index - 1]) || isWord(chars[end])) usesStars.add(construct)
+    }
+  }
+
+  const changes = []
+  const inTable = !!tableCellRanges(state, state.doc.lineAt(unit.from))
+  let open = []
+  let gapFrom = unit.from
+  let line = ''
+  const writeGap = (gapTo, index) => {
+    const formats = index < chars.length ? chars[index].after : []
+    const kept = commonStart(open, formats).length
+    let written = open.slice(kept).reverse().map(construct => markerOf(construct, construct.closing)).join('')
+    if (index < chars.length) chooseMarkers(index, kept)
+    written += formats.slice(kept).map(construct => markerOf(construct, construct.opening)).join('')
+    if (written !== state.sliceDoc(gapFrom, gapTo)) changes.push({ from: gapFrom, to: gapTo, insert: written })
+    line += written
+    open = formats
+  }
+  chars.forEach((char, index) => {
+    writeGap(char.pos, index)
+    // What was inline code is read as Markdown from here on: its stars, its
+    // dollars... are escaped, as when they are typed
+    const wasCode = char.before.some(construct => construct.kind === 'code' && !char.after.includes(construct))
+    const pipeEscape = inTable && char.character === '\\' && chars[index + 1] && chars[index + 1].character === '|'
+    if (escapeCode && wasCode && !pipeEscape && needsEscape(char.character, line)) {
+      changes.push({ from: char.pos, to: char.end, insert: '\\' + char.character })
+      line += '\\'
+    }
+    line = char.character === '\n' ? '' : line + char.character
+    gapFrom = char.end
+  })
+  writeGap(unit.to, chars.length)
   if (!changes.length) return null
-  changes.sort((a, b) => a.from - b.from || (a.to || a.from) - (b.to || b.from))
-  return { changes, from, to }
+  return { changes, from: selected[0].pos, to: selected[selected.length - 1].end }
 }
+
+// "None" in the colour palettes (`property`: 'color' or 'background-color'):
+// the colour, or the highlight, leaves the selected text, and only it. No
+// property: every inline format goes, "Clear formatting"; a link is not a
+// format.
+export function clearSpanChanges(state, from, to, property) {
+  const lastLine = state.doc.lineAt(to).number
+  let number = state.doc.lineAt(from).number
+  const changes = []
+  let clearedFrom = from
+  let clearedTo = to
+  while (number <= lastLine) {
+    const line = state.doc.line(number)
+    const unit = inlineUnitOf(state, line)
+    const cleared = clearUnitChanges(state, unit, [{ from, to }], construct =>
+      property ? spanFamilyOf(state, construct) === property : construct.kind !== 'link', true)
+    if (cleared) {
+      changes.push(...cleared.changes)
+      // (the selection is put back on the text, off the markers around it)
+      if (unit.from <= from) clearedFrom = cleared.from
+      if (unit.to >= to) clearedTo = cleared.to
+    }
+    number = state.doc.lineAt(unit.to).number + 1
+  }
+  if (!changes.length) return null
+  return { changes, from: clearedFrom, to: clearedTo }
+}
+// --- Clear formatting (end) ---
 
 // Over several lines the format goes on or off for all of them: off when
 // every line already has it, on otherwise (the lines that have it are left
@@ -5497,6 +5881,12 @@ function wrapSelectionLines(state, from, to, prefix, suffix, onOnly) {
   const firstLine = state.doc.lineAt(from).number
   const lastLine = state.doc.lineAt(to).number
   if (lastLine - firstLine > 2000) return null
+  let unit = null
+  let lineConstructs = []
+  // (where the format was last written up to: bold taken whole may end on a
+  // following line)
+  let coveredTo = 0
+  const removals = new Map()
 
   for (let number = firstLine; number <= lastLine; number++) {
     const line = state.doc.line(number)
@@ -5529,10 +5919,13 @@ function wrapSelectionLines(state, from, to, prefix, suffix, onOnly) {
       }
       segments = [{ from: contentFrom, to: contentTo }]
     }
-    const lineConstructs = findInlineConstructs(state, line)
+    if (!unit || line.from > unit.to) {
+      unit = inlineUnitOf(state, line)
+      lineConstructs = findInlineConstructs(state, unit)
+    }
 
     for (const segment of segments) {
-      let start = Math.max(from, segment.from)
+      let start = Math.max(from, segment.from, coveredTo)
       let end = Math.min(to, segment.to)
       while (start < end && /\s/.test(state.sliceDoc(start, start + 1))) start++
       while (end > start && /\s/.test(state.sliceDoc(end - 1, end))) end--
@@ -5542,6 +5935,18 @@ function wrapSelectionLines(state, from, to, prefix, suffix, onOnly) {
       const constructs = cells
         ? lineConstructs.filter(construct => construct.from >= segment.from && construct.to <= segment.to)
         : lineConstructs
+      // (nothing but syntax selected, the address of a link or a marker: no
+      // text to format)
+      const text = selectedTextBounds(constructs, start, end)
+      if (text.from >= text.to) continue
+      // Inline code holds no format, markers written in it are shown as typed:
+      // the format goes around the whole of it
+      const code = prefix === '`' ? null : constructs.find(construct => construct.kind === 'code' &&
+        construct.openTo <= text.from && text.to <= construct.closeFrom)
+      if (code) {
+        start = code.from
+        end = code.to
+      }
       let handled = false
       // A colour over text that already has one replaces it: the spans of the
       // same kind that lie inside the selection go
@@ -5563,44 +5968,36 @@ function wrapSelectionLines(state, from, to, prefix, suffix, onOnly) {
           construct.melted = true
         }
       }
+      // Overlapping pieces of the same format melt into the new one
+      let meltSame = () => false
       if (isMarker) {
-        const same = constructs.filter(construct =>
-          state.sliceDoc(construct.from, construct.openTo).toLowerCase() === prefix && state.sliceDoc(construct.closeFrom, construct.to).toLowerCase() === suffix)
-        // The selection with its own markers, or text inside the format: off
-        // (its markers are not shown: the selection may start or end on either
-        // side of them, it is the whole piece all the same)
-        const exact = same.find(construct =>
-          start >= construct.from && start <= construct.openTo && end >= construct.closeFrom && end <= construct.to)
-        const inside = exact || same.find(construct => construct.openTo <= start && end <= construct.closeFrom)
+        const same = constructs.filter(construct => !construct.melted &&
+          sameFormatMarker(state.sliceDoc(construct.from, construct.openTo)) === sameFormatMarker(prefix))
+        // Text inside the format: off, whatever other formats are around it
+        const inside = pieceAround(state, constructs.filter(construct => !construct.melted), prefix, start, end)
         if (inside && onOnly) {
           stretches.push({ from: start, to: end })
           handled = true
         } else if (inside) {
           off++
-          const innerStart = exact ? inside.openTo : start
-          const innerEnd = exact ? inside.closeFrom : end
-          // (the markers that close the format before the selection and open
-          // it again after it never against a space on their inner side:
-          // "**bold** text" made of "**bold text**", not "bold** text**")
-          let closeAt = innerStart
-          while (closeAt > inside.openTo && /\s/.test(state.sliceDoc(closeAt - 1, closeAt))) closeAt--
-          let openAt = innerEnd
-          while (openAt < inside.closeFrom && /\s/.test(state.sliceDoc(openAt, openAt + 1))) openAt++
-          if (closeAt === inside.openTo) changes.push({ from: inside.from, to: inside.openTo })
-          else changes.push({ from: closeAt, insert: suffix })
-          if (openAt === inside.closeFrom) changes.push({ from: inside.closeFrom, to: inside.to })
-          else changes.push({ from: openAt, insert: prefix })
-          stretches.push({ from: innerStart, to: innerEnd })
+          if (!removals.has(unit)) removals.set(unit, { ranges: [], pieces: new Set() })
+          removals.get(unit).ranges.push({ from: start, to: end })
+          removals.get(unit).pieces.add(inside.from)
           handled = true
         } else {
-          // Overlapping pieces of the same format melt into the new one
-          for (const construct of same) {
-            if (construct.from >= end || construct.to <= start) continue
-            start = Math.min(start, construct.from)
-            end = Math.max(end, construct.to)
-            changes.push({ from: construct.from, to: construct.openTo }, { from: construct.closeFrom, to: construct.to })
-            construct.melted = true
+          meltSame = () => {
+            let melted = false
+            for (const construct of same) {
+              if (construct.melted || construct.from >= end || construct.to <= start) continue
+              start = Math.min(start, construct.from)
+              end = Math.max(end, construct.to)
+              changes.push({ from: construct.from, to: construct.openTo }, { from: construct.closeFrom, to: construct.to })
+              construct.melted = true
+              melted = true
+            }
+            return melted
           }
+          meltSame()
         }
       }
       if (handled) continue
@@ -5632,13 +6029,23 @@ function wrapSelectionLines(state, from, to, prefix, suffix, onOnly) {
             widened = true
           }
         }
+        if (meltSame()) widened = true
       }
       changes.push({ from: start, insert: prefix }, { from: end, insert: suffix })
       stretches.push({ from: start, to: end })
+      coveredTo = end
       on++
     }
   }
+  removals.forEach(({ ranges, pieces }, inUnit) => {
+    const cleared = clearUnitChanges(state, inUnit, ranges, construct => pieces.has(construct.from) &&
+      sameFormatMarker(state.sliceDoc(construct.from, construct.openTo)) === sameFormatMarker(prefix), false)
+    if (!cleared) return
+    changes.push(...cleared.changes)
+    stretches.push({ from: cleared.from, to: cleared.to })
+  })
   if (!stretches.length) return null
+  stretches.sort((a, b) => a.from - b.from)
   changes.sort((a, b) => a.from - b.from || (a.to || a.from) - (b.to || b.from))
   return { changes, from: stretches[0].from, to: stretches[stretches.length - 1].to, off, on }
 }

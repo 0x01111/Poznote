@@ -813,6 +813,12 @@
                 var clearNode = clearSelection && clearSelection.rangeCount ? clearSelection.getRangeAt(0).startContainer : null;
                 if (clearNode && clearNode.nodeType === 3) clearNode = clearNode.parentElement;
                 var clearHost = clearNode && clearNode.closest ? clearNode.closest('.markdown-editor') : null;
+                // Several table cells selected: the formats of their text go
+                var clearCells = typeof window.getSelectedCellsEditor === 'function' ? window.getSelectedCellsEditor() : null;
+                if (clearCells) {
+                    clearApi.clearSpanFormat(clearCells, '');
+                    break;
+                }
                 if (clearHost && clearSelection.isCollapsed && clearApi && typeof clearApi.leaveInlineFormat === 'function' &&
                     clearApi.isCodeMirrorEditor(clearHost)) {
                     clearApi.leaveInlineFormat(clearHost);

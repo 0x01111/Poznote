@@ -824,6 +824,22 @@ function initTextSelectionHandlers() {
         });
     }
 
+    // Several cells of a table selected in the rich text view: the browser has
+    // no selection then, the editor says which cells and where they are
+    function getSelectedTableCells() {
+        var api = window.PoznoteMarkdownCodeMirror;
+        return api && typeof api.getSelectedCells === 'function' ? api.getSelectedCells() : null;
+    }
+
+    // What can be done to the text of several cells at once: the formats of
+    // text, not a link, a list, a heading or a block
+    var CELL_FORMAT_BUTTONS = ['btn-bold', 'btn-italic', 'btn-underline', 'btn-strikethrough',
+        'btn-color', 'btn-highlight', 'btn-inline-code', 'btn-eraser'];
+
+    function isCellFormatButton(button) {
+        return CELL_FORMAT_BUTTONS.some(function (name) { return button.classList.contains(name); });
+    }
+
     function getSelectionClientRects(range) {
         var rects = Array.prototype.filter.call(range.getClientRects(), function (rect) {
             return rect.width > 0 || rect.height > 0;
@@ -841,9 +857,15 @@ function initTextSelectionHandlers() {
         var bar = floatingFormatToolbar;
         if (!bar || bar.hidden) return;
 
-        var selection = window.getSelection ? window.getSelection() : null;
-        if (!selection || selection.rangeCount === 0) return;
-        var rects = getSelectionClientRects(selection.getRangeAt(0));
+        var cells = getSelectedTableCells();
+        var rects = null;
+        if (cells) {
+            rects = { first: cells.rect, last: cells.rect, bounds: cells.rect };
+        } else {
+            var selection = window.getSelection ? window.getSelection() : null;
+            if (!selection || selection.rangeCount === 0) return;
+            rects = getSelectionClientRects(selection.getRangeAt(0));
+        }
         if (!rects) return;
 
         var area = getFloatingArea(bar);
@@ -955,6 +977,20 @@ function initTextSelectionHandlers() {
                 document.querySelectorAll('.note-action-btn.hide-on-selection').forEach(function (button) {
                     button.classList.remove('hide-on-selection');
                 });
+            }
+
+            // Several table cells: the buttons that format text, for all of them
+            var selectedCells = mobileMode ? null : getSelectedTableCells();
+            if (selectedCells) {
+                textFormatButtons.forEach(function (button) {
+                    button.classList.toggle('show-on-selection', isCellFormatButton(button));
+                });
+                noteActionButtons.forEach(function (button) {
+                    button.classList.add('hide-on-selection');
+                });
+                updateFormatActiveStates(selectedCells.host);
+                if (floatingMode) showFloatingFormatToolbar(selectedCells.host);
+                return;
             }
 
             // Check if the selection contains text
