@@ -1056,8 +1056,8 @@ function openKanbanFromIconModal() {
         return;
     }
     const workspace = typeof window.getSelectedWorkspace === 'function' ? window.getSelectedWorkspace() : '';
-    window.location.href = 'index.php?kanban=' + encodeURIComponent(folderId)
-        + (workspace ? '&workspace=' + encodeURIComponent(workspace) : '');
+    window.location.href = window.poznoteOpenedUrl('index.php?kanban=' + encodeURIComponent(folderId)
+        + (workspace ? '&workspace=' + encodeURIComponent(workspace) : ''));
 }
 
 /**

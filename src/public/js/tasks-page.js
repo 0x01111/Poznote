@@ -821,7 +821,7 @@
         // controls) opens the task's note
         row.addEventListener('click', function (e) {
             if (e.target.closest('a, button, input')) return;
-            window.location.href = buildNoteUrl(note.id);
+            window.location.href = window.poznoteOpenedUrl(buildNoteUrl(note.id));
         });
 
         // Agenda rows mix tasks from several notes; show which note each

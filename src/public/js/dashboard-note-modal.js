@@ -521,7 +521,7 @@
                     // Converted since the board was drawn: the full editor
                     // is the only one that knows this type now
                     closeNow();
-                    window.location.href = note.url;
+                    window.location.href = window.poznoteOpenedUrl(note.url);
                     return;
                 }
                 current.version = fresh.version || '';

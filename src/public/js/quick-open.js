@@ -465,11 +465,18 @@
                 close(true);
             }
         });
+        // Hidden since the opening, the pointer is back once the mouse moves.
+        // A browser also reports a move when the page changes under a still
+        // mouse: that one covers no distance.
+        overlay.addEventListener('mousemove', function (e) {
+            if (e.movementX || e.movementY) overlay.classList.remove('is-pointer-hidden');
+        }, true);
         // The input keeps the focus: a click on a row must not take it
         list.addEventListener('mousedown', function (e) {
             e.preventDefault();
         });
         list.addEventListener('mousemove', function (e) {
+            if (overlay.classList.contains('is-pointer-hidden')) return;
             var row = e.target.closest('.quick-open-item');
             if (!row) return;
             var index = parseInt(row.getAttribute('data-index'), 10);
@@ -522,6 +529,7 @@
             return;
         }
         returnFocus = document.activeElement;
+        overlay.classList.add('is-pointer-hidden');
         overlay.hidden = false;
         document.body.classList.add('quick-open-shown');
         input.value = '';

@@ -866,7 +866,7 @@
         if (!folder || typeof window.openKanbanView !== 'function' || (targetWorkspace && targetWorkspace !== workspace)) {
             // index.php puts the board in the folder's own workspace
             const query = targetWorkspace ? `workspace=${encodeURIComponent(targetWorkspace)}&` : '';
-            window.location.href = `index.php?${query}kanban=${encodeURIComponent(id)}`;
+            window.location.href = window.poznoteOpenedUrl(`index.php?${query}kanban=${encodeURIComponent(id)}`);
             return;
         }
 

@@ -558,7 +558,7 @@ function openDiaryEntryForDate(date, workspace, openEntry) {
         openEntry = function (noteId, ws) {
             var url = 'index.php?note=' + encodeURIComponent(noteId) + '&newtab=1';
             if (ws) url += '&workspace=' + encodeURIComponent(ws);
-            window.location.href = url;
+            window.location.href = window.poznoteOpenedUrl(url);
         };
     }
 

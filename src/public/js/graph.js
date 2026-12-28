@@ -1864,10 +1864,10 @@
     function openNode(node) {
         var workspace = getPageWorkspace();
         if (node.isFolder) {
-            window.location.href = buildNoteNavigationUrl('', workspace, { kanban: node.id.slice(1) });
+            window.location.href = window.poznoteOpenedUrl(buildNoteNavigationUrl('', workspace, { kanban: node.id.slice(1) }));
             return;
         }
-        window.location.href = buildNoteNavigationUrl(node.id, workspace);
+        window.location.href = window.poznoteOpenedUrl(buildNoteNavigationUrl(node.id, workspace));
     }
 
     function handleHover(e) {

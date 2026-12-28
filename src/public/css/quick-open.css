@@ -17,6 +17,13 @@
     display: none;
 }
 
+/* Opened from the keyboard: no mouse pointer over the results until the
+ * mouse moves (js/quick-open.js) */
+.quick-open-overlay.is-pointer-hidden,
+.quick-open-overlay.is-pointer-hidden * {
+    cursor: none;
+}
+
 .quick-open {
     display: flex;
     flex-direction: column;

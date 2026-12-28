@@ -5,7 +5,7 @@ import { autocompletion, closeBrackets, closeBracketsKeymap, completionKeymap, s
 const filteredCompletionKeymap = completionKeymap.filter(binding => binding.key !== 'Ctrl-Space')
 import { defaultKeymap, history, historyKeymap, indentLess, indentMore, redo, undo } from '@codemirror/commands'
 import { markdown, markdownLanguage, insertNewlineContinueMarkup } from '@codemirror/lang-markdown'
-import { bracketMatching, HighlightStyle, LanguageDescription, LanguageSupport, StreamLanguage, syntaxHighlighting, syntaxTree } from '@codemirror/language'
+import { bracketMatching, ensureSyntaxTree, forceParsing, HighlightStyle, LanguageDescription, LanguageSupport, StreamLanguage, syntaxHighlighting, syntaxTree, syntaxTreeAvailable } from '@codemirror/language'
 import { cpp } from '@codemirror/lang-cpp'
 import { css } from '@codemirror/lang-css'
 import { go } from '@codemirror/lang-go'
@@ -25,6 +25,7 @@ import { ruby } from '@codemirror/legacy-modes/mode/ruby'
 import { shell } from '@codemirror/legacy-modes/mode/shell'
 import { hclMode, tomlMode } from './config-languages.js'
 import { listMoveKeymap } from './list-move.js'
+import { listNumbersFilter } from './list-numbers.js'
 import { continueLetteredList, indentLetteredItems, letteredListSyntax, listItemOfLine, quotePrefix } from './lettered-list.js'
 import { previewListSyntax } from './list-grammar.js'
 import { isMarkdownTableSourceLine, sidewaysScroll } from './sideways-scroll.js'
@@ -36,7 +37,7 @@ import { Annotation, ChangeSet, CharCategory, Compartment, EditorSelection, Edit
 import { Decoration, EditorView, ViewPlugin, WidgetType, drawSelection, highlightActiveLine, keymap, placeholder } from '@codemirror/view'
 import { tags as syntaxTags } from '@lezer/highlight'
 import './selection-inset.js'
-import { armPendingFormat, dropPendingFormat, insertTabSpacesInText, drawsLive, swallowShiftTabInText, clearSpanChanges, leavePendingSpace, isFormatActiveAt, findInlineFormatEnd, findInlineFormatExit, findUntypedPair, wrapSelectionChanges, leaveInlineFormat, livePreview, stepCaretPastHiddenStart, refreshLivePreviewEffect, sourceLinkClicks, getEditingTableRange, getTableCellAt, getTableCellAtSelection, getTableCellTarget, getTableBlockElement, finishTableCellEdit, formatEditingTableCell, focusTableCell, moveTableCell, insertTableLineBreak, openNoteReferenceAtCaret } from './live-preview.js'
+import { areSelectedCellsFormatted, armPendingFormat, dropPendingFormat, insertTabSpacesInText, drawsLive, swallowShiftTabInText, clearSpanChanges, leavePendingSpace, isFormatActiveAt, findInlineFormatEnd, findInlineFormatExit, findUntypedPair, wrapSelectionChanges, leaveInlineFormat, livePreview, stepCaretPastHiddenStart, refreshLivePreviewEffect, sourceLinkClicks, getEditingTableRange, getTableCellAt, getTableCellAtSelection, getTableCellTarget, getTableBlockElement, finishTableCellEdit, formatEditingTableCell, formatSelectedCells, getSelectedCells, focusTableCell, moveTableCell, insertTableLineBreak, openNoteReferenceAtCaret } from './live-preview.js'
 import { copyKeepsLinks } from './copy-links.js'
 import { blockReferenceMarks } from './block-reference.js'
 
@@ -1568,6 +1569,7 @@ function leaveInlineFormatAt(host, marker) {
 function wrapSelectionAt(host, prefix, suffix) {
   const instance = getInstance(host)
   if (!instance) return false
+  if (formatSelectedCells(instance.view, { pair: [prefix, suffix] })) return true
   // Text selected in a table cell being typed in (rich text): the format
   // goes around it in that cell, not at the editor's own caret (#1781)
   if (formatEditingTableCell(instance.view, (state, from, to) => wrapSelectionChanges(state, from, to, prefix, suffix))) {
@@ -1585,6 +1587,7 @@ function wrapSelectionAt(host, prefix, suffix) {
 function clearSpanFormatAt(host, property) {
   const instance = getInstance(host)
   if (!instance) return false
+  if (formatSelectedCells(instance.view, { clear: property })) return true
   if (formatEditingTableCell(instance.view, (state, from, to) => clearSpanChanges(state, from, to, property))) {
     notifyFormatStateChanged()
     return true
@@ -1596,6 +1599,10 @@ function clearSpanFormatAt(host, property) {
 }
 
 function clearSpanFormatInView(view, property) {
+  // Past the part of a long note that is on screen, the syntax may not have
+  // been read yet: its formats would stay
+  const selectedTo = view.state.selection.main.to
+  if (!syntaxTreeAvailable(view.state, selectedTo)) forceParsing(view, selectedTo, 5000)
   const main = view.state.selection.main
   const cleared = main.empty ? null : clearSpanChanges(view.state, main.from, main.to, property)
   if (cleared) {
@@ -1607,6 +1614,43 @@ function clearSpanFormatInView(view, property) {
     })
   }
   return !!cleared
+}
+
+// Clear formatting, and the format buttons (prefix, suffix), on a text without
+// an editor (tests/js/inline-formatting.test.js)
+function changeText(text, change) {
+  const state = EditorState.create({ doc: text, extensions: noteMarkdown() })
+  ensureSyntaxTree(state, state.doc.length, 5000)
+  const result = change(state)
+  return result ? state.changes(result.changes).apply(state.doc).toString() : text
+}
+
+function clearFormattingInText(text, from, to, property) {
+  return changeText(text, state => clearSpanChanges(state, from, to, property || ''))
+}
+
+function toggleFormatInText(text, from, to, prefix, suffix) {
+  return changeText(text, state => wrapSelectionChanges(state, from, to, prefix, suffix))
+}
+
+// Steps on the lists of a text without an editor, the numbers following as in
+// Rich text (tests/js/list-move.test.js). A step is a key of listMoveKeymap,
+// or { from, insert } for typed text. Returns the text after each step.
+function editListsInText(text, from, to, steps) {
+  let state = EditorState.create({
+    doc: text,
+    selection: EditorSelection.range(from, to),
+    extensions: [noteMarkdown(), listNumbersFilter]
+  })
+  const view = {
+    get state() { return state },
+    dispatch(...specs) { state = state.update(...specs).state }
+  }
+  return steps.map(step => {
+    if (typeof step === 'string') listMoveKeymap.find(binding => binding.key === step).run(view)
+    else view.dispatch({ changes: { from: step.from, insert: step.insert }, userEvent: 'input.type' })
+    return state.doc.toString()
+  })
 }
 
 // Ctrl + Space (discussion #1753): the formatting of the selected text goes
@@ -1649,7 +1693,9 @@ function toggleCodeBlockAt(host) {
 
 function isFormatActive(host, prefix, suffix) {
   const instance = getInstance(host)
-  return !!instance && isFormatActiveAt(instance.view, prefix, suffix || prefix)
+  if (!instance) return false
+  const cells = areSelectedCellsFormatted(instance.view, prefix)
+  return cells === null ? isFormatActiveAt(instance.view, prefix, suffix || prefix) : cells
 }
 
 function isLivePreview(host) {
@@ -2256,6 +2302,18 @@ function leaveFirstClickToBrowser(host, view) {
   return () => host.removeEventListener('mousedown', onMouseDown, true)
 }
 
+// The Markdown of a note, as every view of the editor reads it
+function noteMarkdown() {
+  return markdown({
+    base: markdownLanguage,
+    codeLanguages,
+    extensions: [alignedParagraphSyntax, bracketsInLinkTextSyntax, letteredListSyntax, previewListSyntax],
+    // (pasteUrlOverSelection does it)
+    pasteURLAsLink: false,
+    addKeymap: false
+  })
+}
+
 function createEditor(host, options = {}) {
   if (!host) return null
 
@@ -2357,14 +2415,7 @@ function createEditor(host, options = {}) {
         brackets: ['(', '[', '{', "'", '"']
       }),
       markdownMarkerPairs,
-      markdown({
-        base: markdownLanguage,
-        codeLanguages,
-        extensions: [alignedParagraphSyntax, bracketsInLinkTextSyntax, letteredListSyntax, previewListSyntax],
-        // (pasteUrlOverSelection below does it)
-        pasteURLAsLink: false,
-        addKeymap: false
-      }),
+      noteMarkdown(),
       pasteUrlOverSelection,
       scrollPastHiddenSyntax,
       scrollSettlesAfterLateContent,
@@ -2500,6 +2551,16 @@ function destroyEditorsWithin(root) {
   return destroyed
 }
 
+// The table cells selected by a drag from one to another (rich text), for the
+// format buttons: { host, rect }, or null
+function getSelectedCellsOf() {
+  const cells = document.querySelector('.cm-live-block-table .pz-cell-selected')
+  const host = cells ? cells.closest('.markdown-codemirror-host') : null
+  const instance = host ? getInstance(host) : null
+  const rect = instance ? getSelectedCells(instance.view) : null
+  return rect ? { host, rect } : null
+}
+
 window.PoznoteMarkdownCodeMirror = {
   createEditor,
   destroyEditor,
@@ -2521,6 +2582,10 @@ window.PoznoteMarkdownCodeMirror = {
   wrapSelection: wrapSelectionAt,
   isFormatActive,
   clearSpanFormat: clearSpanFormatAt,
+  clearFormattingInText,
+  toggleFormatInText,
+  editListsInText,
+  getSelectedCells: getSelectedCellsOf,
   toggleCodeBlock: toggleCodeBlockAt,
   leaveInlineFormat: leaveInlineFormatAt,
   focus,

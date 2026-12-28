@@ -38,3 +38,16 @@ for (const [name, character] of Object.entries(LINE_BREAKS)) {
         }
     });
 }
+
+// The preview only: the PHP parser closes the first of these crosswise
+test('bold and italic that end together', () => {
+    assert.equal(parseMarkdown('**one *two***'), '<p data-line="0"><strong>one <em>two</em></strong></p>');
+    assert.equal(parseMarkdown('*one **two***'), '<p data-line="0"><em>one <strong>two</strong></em></p>');
+});
+
+test('stars that never close do not slow the parser down', () => {
+    // (parseMarkdown gives up after two seconds)
+    for (const text of ['**' + 'a *b* '.repeat(3000), '** * '.repeat(3000), '**a * '.repeat(3000)]) {
+        assert.ok(parseMarkdown(text).length > 0);
+    }
+});

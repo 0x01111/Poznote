@@ -438,7 +438,7 @@
         }
         var back = document.querySelector('.poznote-back-to-note-btn');
         var href = back && back.getAttribute('href');
-        window.location.href = href || ('index.php?note=' + encodeURIComponent(noteId));
+        window.location.href = window.poznoteOpenedUrl(href || ('index.php?note=' + encodeURIComponent(noteId)));
     }
 
     // Display attachments

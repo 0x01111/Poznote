@@ -1759,7 +1759,7 @@
         if (data.pageWorkspace) {
             url += '&workspace=' + encodeURIComponent(data.pageWorkspace);
         }
-        window.location.href = url;
+        window.location.href = window.poznoteOpenedUrl(url);
     }
 
     function showError(message) {
