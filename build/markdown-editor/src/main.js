@@ -25,6 +25,7 @@ import { ruby } from '@codemirror/legacy-modes/mode/ruby'
 import { shell } from '@codemirror/legacy-modes/mode/shell'
 import { hclMode, tomlMode } from './config-languages.js'
 import { listMoveKeymap } from './list-move.js'
+import { listNumbersFilter } from './list-numbers.js'
 import { continueLetteredList, indentLetteredItems, letteredListSyntax, listItemOfLine, quotePrefix } from './lettered-list.js'
 import { previewListSyntax } from './list-grammar.js'
 import { isMarkdownTableSourceLine, sidewaysScroll } from './sideways-scroll.js'
@@ -1632,6 +1633,26 @@ function toggleFormatInText(text, from, to, prefix, suffix) {
   return changeText(text, state => wrapSelectionChanges(state, from, to, prefix, suffix))
 }
 
+// Steps on the lists of a text without an editor, the numbers following as in
+// Rich text (tests/js/list-move.test.js). A step is a key of listMoveKeymap,
+// or { from, insert } for typed text. Returns the text after each step.
+function editListsInText(text, from, to, steps) {
+  let state = EditorState.create({
+    doc: text,
+    selection: EditorSelection.range(from, to),
+    extensions: [noteMarkdown(), listNumbersFilter]
+  })
+  const view = {
+    get state() { return state },
+    dispatch(...specs) { state = state.update(...specs).state }
+  }
+  return steps.map(step => {
+    if (typeof step === 'string') listMoveKeymap.find(binding => binding.key === step).run(view)
+    else view.dispatch({ changes: { from: step.from, insert: step.insert }, userEvent: 'input.type' })
+    return state.doc.toString()
+  })
+}
+
 // Ctrl + Space (discussion #1753): the formatting of the selected text goes
 // (bold, italic, colours, inline code...), the text and its links stay, like
 // the eraser button and "Clear formatting" of the command menu. A bare caret
@@ -2563,6 +2584,7 @@ window.PoznoteMarkdownCodeMirror = {
   clearSpanFormat: clearSpanFormatAt,
   clearFormattingInText,
   toggleFormatInText,
+  editListsInText,
   getSelectedCells: getSelectedCellsOf,
   toggleCodeBlock: toggleCodeBlockAt,
   leaveInlineFormat: leaveInlineFormatAt,

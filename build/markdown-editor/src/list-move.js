@@ -15,9 +15,11 @@
 // Alt+ArrowUp / Alt+ArrowDown stays CodeMirror's line move, which knows
 // nothing of lists, but a numbered or lettered marker keeps its row there
 // too (#1871): a lettered list only starts at a, A, i or I, so a moved
-// "b." landing first would turn the whole list back into text.
+// "b." landing first would turn the whole list back into text. An item moved
+// out of its list starts one of its own, at 1 or a (#1903, list-numbers.js).
 import { EditorSelection } from '@codemirror/state'
 import { moveLineDown, moveLineUp } from '@codemirror/commands'
+import { lineMove } from './list-numbers.js'
 
 const QUOTE_RE = /^(?: {0,3}>[ \t]?)*/
 // (a lettered or roman marker keeps its place like a number: lettered-list.js)
@@ -291,6 +293,33 @@ function markerClass(marker) {
   return marker === marker.toLowerCase() ? 'lower' : 'upper'
 }
 
+// Where each line of a line move goes (the lineMove of list-numbers.js), from
+// the blocks of selected lines, two that touch being one for CodeMirror
+function describeLineMove(doc, blocks, down) {
+  const rows = new Map()
+  const emptied = []
+  const tops = []
+  const merged = []
+  for (const [first, last] of [...blocks].sort((a, b) => a[0] - b[0])) {
+    const previous = merged[merged.length - 1]
+    if (previous && first <= previous[1] + 1) previous[1] = Math.max(previous[1], last)
+    else merged.push([first, last])
+  }
+  const step = down ? 1 : -1
+  for (const [first, last] of merged) {
+    const passed = down ? last + 1 : first - 1
+    if (passed < 1 || passed > doc.lines) continue
+    for (let row = first; row <= last; row++) rows.set(row, row + step)
+    const landed = down ? first : last
+    rows.set(passed, landed)
+    if (/^[\s>]*$/.test(doc.line(passed).text)) {
+      emptied.push(landed)
+      tops.push(first + step)
+    }
+  }
+  return { rowOf: row => rows.has(row) ? rows.get(row) : row, emptied, tops }
+}
+
 // The line move, then on each row of the moved span that held an ordered
 // item and still does (same list level, same kind of marker), the marker
 // that row had before the move
@@ -307,18 +336,23 @@ function moveLinesKeepingMarkers(view, down) {
 
   // The rows a line move touches: each block of selected lines and the line
   // it passes (the line count does not change, so a row keeps its number)
+  // (passing a line that is no item, they keep their own markers)
   const startDoc = moved.startState.doc
+  const before = createLineReader(startDoc)
   const rows = new Set()
+  const blocks = []
   for (const range of moved.startState.selection.ranges) {
     const first = startDoc.lineAt(range.from).number
     let last = startDoc.lineAt(range.to).number
     if (!range.empty && last > first && startDoc.line(last).from === range.to) last--
+    blocks.push([first, last])
+    const passed = down ? last + 1 : first - 1
+    if (passed < 1 || passed > startDoc.lines || !before.isItemLine(passed)) continue
     for (let row = down ? first : first - 1; row <= (down ? last + 1 : last); row++) {
       if (row >= 1 && row <= startDoc.lines) rows.add(row)
     }
   }
 
-  const before = createLineReader(startDoc)
   const after = createLineReader(moved.state.doc)
   const fixes = []
   for (const row of [...rows].sort((a, b) => a - b)) {
@@ -333,7 +367,13 @@ function moveLinesKeepingMarkers(view, down) {
   }
 
   view.dispatch(
-    { changes: moved.changes, selection: moved.selection, scrollIntoView: true, userEvent: 'move.line' },
+    {
+      changes: moved.changes,
+      selection: moved.selection,
+      scrollIntoView: true,
+      userEvent: 'move.line',
+      annotations: lineMove.of(describeLineMove(startDoc, blocks, down))
+    },
     ...(fixes.length ? [{ changes: fixes, sequential: true }] : [])
   )
   return true

@@ -11,18 +11,26 @@
 // What a list starts at:
 // - the number of its first item, so that a list started at 12 stays there
 //   (#1831), also when that first item is deleted;
-// - 1 when it is the second half of a list just cut in two;
+// - 1 when it is the second half of a list just cut in two, by a paragraph
+//   typed or moved between two items as well, or when Alt+Arrow moved an item
+//   away from its list, one empty line being enough;
 // - the next number when only bullets lie in between ("1. 2. - 3."): the
 //   preview draws them as a list inside item 2 and goes on counting.
 
 import { ensureSyntaxTree, syntaxTree } from '@codemirror/language'
-import { EditorState } from '@codemirror/state'
+import { Annotation, EditorState } from '@codemirror/state'
 import { formatListMarker, listItemOfNode, quotePrefix } from './lettered-list.js'
 
 const LIST_NAMES = ['BulletList', 'OrderedList', 'LetteredList']
 const ITEM_LINE_RE = /^[ \t>]*(?:[-*+]|\d{1,9}[.)]|\d{1,9}(?:\.\d{1,9})+\.|[a-zA-Z][.)]|[ivxlcdm]{2,8}[.)]|[IVXLCDM]{2,8}[.)])(?:[ \t]+|$)/
 // Lists below the change are read this far (the grammar parses the rest later)
 const PARSE_AHEAD = 20000
+
+// Set by Alt+ArrowUp / Alt+ArrowDown (list-move.js), which only change the
+// order of the lines: `rowOf` gives the new number of a line, `emptied` the
+// new numbers of the empty lines the moved ones passed, `tops` the first line
+// of each block that passed one.
+export const lineMove = Annotation.define()
 
 const isBlank = text => /^[\s>]*$/.test(text)
 const markerOf = (type, value, delim, prefix) => type === 'number' ? value + delim : formatListMarker(type, value, delim, prefix)
@@ -37,7 +45,8 @@ function changedRanges(changes) {
   return ranges
 }
 
-// Whether a change adds, removes or moves lines, or touches a list marker
+// Whether a change adds, removes or moves lines, touches a list marker, or
+// writes on an empty line (text there may cut a list in two) or empties one
 function changesListItems(transaction, ranges) {
   const before = transaction.startState.doc
   const after = transaction.newDoc
@@ -49,7 +58,9 @@ function changesListItems(transaction, ranges) {
       if (line.to >= to || line.number === doc.lines) return false
     }
   }
-  return ranges.some(range => touchesMarker(before, range.fromA, range.toA) || touchesMarker(after, range.fromB, range.toB))
+  const blankAt = (doc, pos) => isBlank(doc.lineAt(pos).text)
+  return ranges.some(range => blankAt(before, range.fromA) !== blankAt(after, range.fromB) ||
+    touchesMarker(before, range.fromA, range.toA) || touchesMarker(after, range.fromB, range.toB))
 }
 
 // The lists holding the lines of a range, and the lists they are in
@@ -71,7 +82,10 @@ function collectLists(state, tree, from, to, lists) {
 // Two lists that were apart before the change (`kept`) and still have empty
 // lines in between stay two, also when the "1." the second one started with was
 // taken away: read by its next item, "2.", it carried on the first (#1903).
-function listRuns(state, list, kept) {
+// A line of text at the margin ends a list for the preview, where the grammar
+// reads it as more text of the item above: what follows is a list of its own
+// (`cut`). `move`: the lineMove of the change, if it is one.
+function listRuns(state, list, kept, move) {
   const runs = []
   let previous = null
   for (let node = list.firstChild; node; node = node.nextSibling) {
@@ -84,15 +98,31 @@ function listRuns(state, list, kept) {
     const run = runs[runs.length - 1]
     const before = kept && kept.get(item.markFrom)
     const beforeAbove = kept && previous && kept.get(previous.markFrom)
-    item.apart = !!before && !!beforeAbove && before.run !== beforeAbove.run
+    item.apart = (!!before && !!beforeAbove && before.run !== beforeAbove.run) ||
+      (!!move && blanks > 0 && (move.tops.includes(item.line.number) ||
+        move.emptied.some(row => row < item.line.number && row >= item.line.number - blanks)))
+    item.cut = !!previous && textAtMargin(state.doc, previous.line.number + 1, item.line.number - blanks, previous)
     const restarts = previous && item.type !== 'bullet' && item.type !== 'dotted' && (item.value === 1 || item.apart) && blanks > 0 &&
       item.markFrom === item.line.from &&
       (blanks > 1 || (item.type === 'number' ? previous.value > 1 : run.length > 1))
-    if (!run || restarts) runs.push([item])
+    // (one empty line only: the preview needs a number past 1 above it)
+    item.close = !item.cut && blanks === 1 && item.type === 'number'
+    if (!run || item.cut || restarts) runs.push([item])
     else run.push(item)
     previous = item
   }
   return runs
+}
+
+// Whether one of these lines is text no more set in than the marker of `item`
+function textAtMargin(doc, from, before, item) {
+  const width = text => /^[ \t]*/.exec(text.slice(quotePrefix(text).length))[0].length
+  const margin = width(item.line.text)
+  for (let number = from; number < before; number++) {
+    const text = doc.line(number).text
+    if (!isBlank(text) && !ITEM_LINE_RE.test(text) && width(text) <= margin) return true
+  }
+  return false
 }
 
 // The number the preview counts on from when only bullets, with no empty
@@ -152,13 +182,16 @@ function widenItems(startState, state, changes, kept, written) {
 
 // The items a change left where they were, by their place after it: the list
 // (its run) each was in, and its rank there
-function survivors(startState, changes, ranges, lists) {
+// (a line move takes lines out and writes them back: they are followed too)
+function survivors(startState, newDoc, changes, ranges, lists, move) {
   const kept = new Map()
   for (const list of lists.values()) {
     for (const run of listRuns(startState, list)) {
       run.forEach((item, index) => {
-        if (ranges.some(range => range.fromA <= item.markFrom && range.toA > item.markTo)) return
-        const at = changes.mapPos(item.markFrom, 1)
+        if (!move && ranges.some(range => range.fromA <= item.markFrom && range.toA > item.markTo)) return
+        const at = move
+          ? newDoc.line(move.rowOf(item.line.number)).from + item.markFrom - item.line.from
+          : changes.mapPos(item.markFrom, 1)
         item.keptAt = at
         kept.set(at, { run, index })
       })
@@ -293,7 +326,7 @@ function pullBackItems(startState, oldTree, transaction, state, ranges) {
   return changes
 }
 
-function renumber(state, tree, places, kept, written) {
+function renumber(state, tree, places, kept, written, move) {
   const lists = new Map()
   for (const { from, to } of places) collectLists(state, tree, from, to, lists)
   const changes = []
@@ -303,7 +336,8 @@ function renumber(state, tree, places, kept, written) {
   const numberList = list => {
     if (list.name === 'BulletList' || done.has(list.from)) return
     done.add(list.from)
-    listRuns(state, list, kept).forEach((run, runIndex) => {
+    let last = 0
+    listRuns(state, list, kept, move).forEach((run, runIndex) => {
       const head = run[0]
       const before = kept.get(head.markFrom)
       let value = head.value
@@ -311,12 +345,19 @@ function renumber(state, tree, places, kept, written) {
       const above = runIndex ? null : countsOnFrom(state, list, written)
       if (above !== null) {
         value = above + 1
-      } else if (runIndex && head.apart) {
+      } else if (runIndex && head.close && last === 1) {
+        value = 2
+      } else if (runIndex && !head.cut && head.apart) {
         value = 1
-      } else if (!runIndex && before && before.index > 0) {
+      } else if ((!runIndex || head.cut) && before && before.index > 0) {
+        // (the first item may only have changed places with this one)
         const oldHead = before.run[0]
-        const oldHeadStands = oldHead.keptAt !== undefined && tree.resolveInner(oldHead.keptAt, 1).name === 'ListMark'
+        const oldHeadStands = oldHead.keptAt !== undefined && tree.resolveInner(oldHead.keptAt, 1).name === 'ListMark' &&
+          !run.some(item => item.markFrom === oldHead.keptAt)
         value = oldHeadStands ? 1 : oldHead.value
+      } else if (move && (!runIndex || head.cut) && before) {
+        // (it may have the marker of the row it landed on)
+        value = before.run[0].value
       }
       const prefix = head.type === 'dotted' ? prefixOf(state, list, head, labels) : ''
       for (const item of run) {
@@ -330,7 +371,7 @@ function renumber(state, tree, places, kept, written) {
         }
         // ("2.1." under an item that was number 2, or another's)
         item.node.getChildren('LetteredList').forEach(numberList)
-        value++
+        last = value++
       }
     })
     // The list that goes on after this one, past the bullets in between
@@ -352,7 +393,8 @@ export const listNumbersFilter = EditorState.transactionFilter.of(transaction =>
   const oldLists = new Map()
   const oldTree = treeOf(startState, ranges[ranges.length - 1].toA)
   for (const range of ranges) collectLists(startState, oldTree, range.fromA, range.toA, oldLists)
-  let kept = survivors(startState, transaction.changes, ranges, oldLists)
+  const move = transaction.annotation(lineMove)
+  let kept = survivors(startState, transaction.newDoc, transaction.changes, ranges, oldLists, move)
 
   let state = transaction.state
   const lastPlace = ranges[ranges.length - 1].toB
@@ -386,7 +428,7 @@ export const listNumbersFilter = EditorState.transactionFilter.of(transaction =>
   if (letters.length) add(letters)
 
   const written = new Map()
-  const numbers = renumber(state, tree, places, kept, written)
+  const numbers = renumber(state, tree, places, kept, written, move)
   // (a list has one kind of marker: no letters were touched when numbers grow)
   if (!letters.length && !pulled.length) numbers.push(...widenItems(startState, state, transaction.changes, kept, written))
   if (numbers.length) specs.push({ changes: numbers, sequential: true })
